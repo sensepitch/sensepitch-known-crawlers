@@ -27,13 +27,20 @@ The tag uses the committer timestamp in the commit's recorded time zone. For exa
 
 Check for an existing release with `gh release view "$tag" --repo "$repo"`. If it finds a draft for the same commit, resume it as described below. If a release is already published or the tag exists separately, inspect it and stop. Two commits in the same recorded hour can produce the same tag.
 
+The notes list each list changed since the latest published release with its new, removed and unmodified prefixes, linked to its update commits. `release-notes.sh` needs the history back to that release, so fetch it first in a shallow clone. For the first release, leave out the previous commit.
+
 ```bash
 refs=$(gh api "repos/$repo/git/matching-refs/tags/$tag")
 jq -e --arg ref "refs/tags/$tag" 'all(.[]; .ref != $ref)' <<< "$refs"
 
+latest=$(gh api "repos/$repo/releases/latest" --jq .tag_name)
+previous=$(gh api "repos/$repo/commits/$latest" --jq .sha)
+notes=$(mktemp)
+./release-notes.sh "$repo" "$sha" "$previous" > "$notes"
+
 gh release create "$tag" "${assets[@]}" --repo "$repo" --target "$sha" \
   --title "Crawler IP lists $tag" \
-  --notes 'Crawler and service IP lists packaged as three tier ZIPs and a complete ZIP for edge proxies.' \
+  --notes-file "$notes" \
   --draft
 ```
 

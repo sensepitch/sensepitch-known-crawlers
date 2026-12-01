@@ -18,7 +18,7 @@ setup_case() {
   CASE_DIR=$(mktemp -d)
   trap 'rm -rf "$CASE_DIR"' EXIT
   mkdir -p "$CASE_DIR/repo/lib" "$CASE_DIR/bin"
-  cp "$ROOT/update.sh" "$ROOT/build.sh" "$ROOT/commit-updates.sh" "$ROOT/LICENSE-DATA" "$CASE_DIR/repo/"
+  cp "$ROOT/update.sh" "$ROOT/build.sh" "$ROOT/commit-updates.sh" "$ROOT/release-notes.sh" "$ROOT/LICENSE-DATA" "$CASE_DIR/repo/"
   cp "$ROOT/lib/iplist.py" "$ROOT/lib/registry.py" "$ROOT/lib/release.py" "$CASE_DIR/repo/lib/"
   export MOCK_CERT="$CASE_DIR/cert.pem"
   openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -noenc \
@@ -140,7 +140,7 @@ t_text_download() {
   registry $'text\tone/good\thttps://example.test/good\thttps://example.test/docs'
   run_update
   assert_eq 'https://example.test/good' "$(cat "$CALLS")"
-  assert_update_log 'one/good: updated (raw and list): 0 -> 13 bytes / 0 -> 256 IPs' provenance/one/good.json '192.0.2.1' 'direct' 'https://example.test/good' 'https://example.test/good/redirected'
+  assert_update_log 'one/good: updated (raw and list): 0 -> 13 bytes / 0 -> 256 IPs / 1 new, 0 removed, 0 unmodified prefixes' provenance/one/good.json '192.0.2.1' 'direct' 'https://example.test/good' 'https://example.test/good/redirected'
   assert_eq '192.0.2.0/24' "$(cat raw-data/one/good)"
   jq -e '.prefixes[0].ipv4Prefix == "192.0.2.0/24"' lists/one/good.json >/dev/null || fail 'incorrect converted list'
 }
@@ -201,7 +201,7 @@ t_changed_data_provenance() {
   cp lists/one/good.json "$CASE_DIR/list"
   export MOCK_BODY=$'192.0.2.0/25\n192.0.2.128/25'
   run_update
-  assert_update_log 'one/good: updated (raw): 13 -> 28 bytes / 256 -> 256 IPs' provenance/one/good.json '192.0.2.1' 'direct' 'https://example.test/good' 'https://example.test/good/redirected'
+  assert_update_log 'one/good: updated (raw): 13 -> 28 bytes / 256 -> 256 IPs / 0 new, 0 removed, 1 unmodified prefixes' provenance/one/good.json '192.0.2.1' 'direct' 'https://example.test/good' 'https://example.test/good/redirected'
   cmp "$CASE_DIR/list" lists/one/good.json || fail 'equivalent list changed'
   jq -e '.fetched_at != "2000-01-01T00:00:00Z"' provenance/one/good.json >/dev/null || fail 'changed data not recorded'
 }
@@ -227,7 +227,7 @@ t_changed_converted_list() {
   cp lists/one/good.json "$CASE_DIR/previous"
   registry 'text one/good https://example.test/larger'
   run_update
-  assert_update_log 'one/good: updated (raw and list): 13 -> 13 bytes / 256 -> 512 IPs' provenance/one/good.json '192.0.2.1' 'direct' 'https://example.test/larger' 'https://example.test/larger/redirected'
+  assert_update_log 'one/good: updated (raw and list): 13 -> 13 bytes / 256 -> 512 IPs / 1 new, 1 removed, 0 unmodified prefixes' provenance/one/good.json '192.0.2.1' 'direct' 'https://example.test/larger' 'https://example.test/larger/redirected'
   if cmp -s "$CASE_DIR/previous" lists/one/good.json; then fail 'changed list was retained'; fi
   jq -e '.prefixes[0].ipv4Prefix == "192.0.2.0/23"' lists/one/good.json >/dev/null || fail 'changed network missing'
 }
@@ -238,10 +238,10 @@ t_coverage_log() {
   registry 'text one/good https://example.test/good'
   export MOCK_BODY=$'192.0.2.0/24\n192.0.2.0/25\n2001:db8::/64\n2001:db8::/65'
   run_update
-  assert_update_log 'one/good: updated (raw and list): 0 -> 54 bytes / 0 -> 18.45 quintillion IPs' provenance/one/good.json '192.0.2.1' 'direct' 'https://example.test/good' 'https://example.test/good/redirected'
+  assert_update_log 'one/good: updated (raw and list): 0 -> 54 bytes / 0 -> 18.45 quintillion IPs / 2 new, 0 removed, 0 unmodified prefixes' provenance/one/good.json '192.0.2.1' 'direct' 'https://example.test/good' 'https://example.test/good/redirected'
   export MOCK_BODY=$'192.0.2.0/23\n2001:db8::/63'
   run_update
-  assert_update_log 'one/good: updated (raw and list): 54 -> 27 bytes / 18.45 quintillion -> 36.89 quintillion IPs' provenance/one/good.json '192.0.2.1' 'direct' 'https://example.test/good' 'https://example.test/good/redirected'
+  assert_update_log 'one/good: updated (raw and list): 54 -> 27 bytes / 18.45 quintillion -> 36.89 quintillion IPs / 2 new, 2 removed, 0 unmodified prefixes' provenance/one/good.json '192.0.2.1' 'direct' 'https://example.test/good' 'https://example.test/good/redirected'
 }
 
 t_same_size_changes() {
@@ -251,10 +251,10 @@ t_same_size_changes() {
   run_update
   export MOCK_BODY='192.0.3.0/24'
   run_update
-  assert_update_log 'one/good: updated (raw and list): 13 -> 13 bytes / 256 -> 256 IPs' provenance/one/good.json '192.0.2.1' 'direct' 'https://example.test/good' 'https://example.test/good/redirected'
+  assert_update_log 'one/good: updated (raw and list): 13 -> 13 bytes / 256 -> 256 IPs / 1 new, 1 removed, 0 unmodified prefixes' provenance/one/good.json '192.0.2.1' 'direct' 'https://example.test/good' 'https://example.test/good/redirected'
   export MOCK_BODY='192.0.3.1/24'
   run_update
-  assert_update_log 'one/good: updated (raw): 13 -> 13 bytes / 256 -> 256 IPs' provenance/one/good.json '192.0.2.1' 'direct' 'https://example.test/good' 'https://example.test/good/redirected'
+  assert_update_log 'one/good: updated (raw): 13 -> 13 bytes / 256 -> 256 IPs / 0 new, 0 removed, 1 unmodified prefixes' provenance/one/good.json '192.0.2.1' 'direct' 'https://example.test/good' 'https://example.test/good/redirected'
 }
 
 t_coverage_rounding() {
@@ -535,7 +535,7 @@ t_proxy_unknown() {
   setup_case
   registry 'text one/good https://example.test/unknown'
   run_update
-  assert_update_log 'one/good: updated (raw and list): 0 -> 13 bytes / 0 -> 256 IPs' provenance/one/good.json '192.0.2.1' 'direct' 'https://example.test/unknown' 'https://example.test/unknown/redirected'
+  assert_update_log 'one/good: updated (raw and list): 0 -> 13 bytes / 0 -> 256 IPs / 1 new, 0 removed, 0 unmodified prefixes' provenance/one/good.json '192.0.2.1' 'direct' 'https://example.test/unknown' 'https://example.test/unknown/redirected'
   jq -e '.proxy_used == false' provenance/one/good.json >/dev/null || fail 'proxy use should be false'
 }
 
@@ -544,7 +544,7 @@ t_proxy_not_used() {
   setup_case
   registry 'text one/good https://example.test/direct'
   run_update
-  assert_update_log 'one/good: updated (raw and list): 0 -> 13 bytes / 0 -> 256 IPs' provenance/one/good.json '192.0.2.1' 'direct' 'https://example.test/direct' 'https://example.test/direct'
+  assert_update_log 'one/good: updated (raw and list): 0 -> 13 bytes / 0 -> 256 IPs / 1 new, 0 removed, 0 unmodified prefixes' provenance/one/good.json '192.0.2.1' 'direct' 'https://example.test/direct' 'https://example.test/direct'
   jq -e '.proxy_used == false' provenance/one/good.json >/dev/null || fail 'proxy use should be false'
 }
 
@@ -974,6 +974,43 @@ t_commit_only_data() {
   run_commit
   assert_eq 2 "$(commit_count)"
   assert_eq ' M registry/one/good.yaml' "$(git status --porcelain -- registry)"
+}
+
+t_prefix_delta() {
+  echo '# prefix deltas count new, removed and unmodified prefixes of published lists'
+  setup_case
+  printf '{"prefixes":[{"ipv4Prefix":"192.0.2.0/24"},{"ipv6Prefix":"2001:db8::/64"}]}' > "$CASE_DIR/old.json"
+  printf '{"prefixes":[{"ipv4Prefix":"192.0.2.1/24"},{"ipv4Prefix":"198.51.100.0/24"},{"ipv4Prefix":"203.0.113.0/24"}]}' > "$CASE_DIR/new.json"
+  assert_eq '2 new, 1 removed, 1 unmodified prefixes' "$(python3 lib/iplist.py --prefix-delta "$CASE_DIR/old.json" "$CASE_DIR/new.json")"
+  assert_eq '3 new, 0 removed, 0 unmodified prefixes' "$(python3 lib/iplist.py --prefix-delta - "$CASE_DIR/new.json")"
+  assert_eq '0 new, 2 removed, 0 unmodified prefixes' "$(python3 lib/iplist.py --prefix-delta "$CASE_DIR/old.json" "$CASE_DIR/missing.json")"
+}
+
+t_release_notes() {
+  echo '# release notes give each changed list its net prefix delta and links to its commits'
+  setup_case
+  registry 'text one/good https://example.test/good' 'text two/good https://example.test/good'
+  git_init
+  run_update
+  run_commit
+  local previous url=https://github.com/o/r/commit
+  previous=$(git rev-parse HEAD)
+  assert_eq $'Crawler and service IP lists packaged as three tier ZIPs and a complete ZIP for edge proxies.\n\nNo list changed since the previous release.' \
+    "$(bash release-notes.sh o/r "$previous" "$previous")"
+  export MOCK_BODY='192.0.3.0/24'
+  run_update
+  run_commit
+  local first=$(git rev-parse HEAD~1) second=$(git rev-parse HEAD)
+  export MOCK_BODY=$'192.0.3.0/24\n198.51.100.0/24'
+  rm registry/two/good.yaml
+  run_update
+  run_commit
+  local third=$(git rev-parse HEAD)
+  bash release-notes.sh o/r "$third" "$previous" > "$CASE_DIR/notes"
+  assert_eq "- **one/good**: 2 new, 1 removed, 0 unmodified prefixes ([1]($url/$first), [2]($url/$third))" "$(grep one/good "$CASE_DIR/notes")"
+  assert_eq "- **two/good**: [1 new, 1 removed, 0 unmodified prefixes]($url/$second)" "$(grep two/good "$CASE_DIR/notes")"
+  assert_eq "Compare: https://github.com/o/r/compare/$previous...$third" "$(tail -n 1 "$CASE_DIR/notes")"
+  grep -Fq '1 new, 0 removed, 0 unmodified prefixes' <(bash release-notes.sh o/r "$previous") || fail 'first release should list all prefixes as new'
 }
 
 testsuite_main "$@"

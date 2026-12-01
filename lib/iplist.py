@@ -121,9 +121,25 @@ def format_coverage(before, after):
     return f'{left} -> {right}'
 
 
+def published_prefixes(path):
+    """Return the set of prefixes in a published list; '-' or a missing file is empty."""
+    if path == '-' or not pathlib.Path(path).exists():
+        return set()
+    prefixes = json.loads(pathlib.Path(path).read_bytes())['prefixes']
+    return {ipaddress.ip_network(next(iter(p.values())), strict=False) for p in prefixes}
+
+
+def format_prefix_delta(old, new):
+    return (f'{len(new - old)} new, {len(old - new)} removed, '
+            f'{len(old & new)} unmodified prefixes')
+
+
 try:
     if len(sys.argv) == 4 and sys.argv[1] == '--format-coverage':
         print(format_coverage(int(sys.argv[2]), int(sys.argv[3])))
+        sys.exit(0)
+    if len(sys.argv) == 4 and sys.argv[1] == '--prefix-delta':
+        print(format_prefix_delta(published_prefixes(sys.argv[2]), published_prefixes(sys.argv[3])))
         sys.exit(0)
     kind, source, output, previous = sys.argv[1:]
     source_data = pathlib.Path(source).read_bytes()

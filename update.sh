@@ -147,7 +147,7 @@ file_metadata_matches() {
 
 update_source() {
   local format=$1 name=$2 url=$3 volatile_raw=$4 tmp=$5 legacy_state=$6 force_provenance=$7
-  local raw meta dest failure legacy_failure now raw_changed=0 list_changed=0 coverage old_ips new_ips old_size=0 new_size provenance changes
+  local raw meta dest failure legacy_failure now raw_changed=0 list_changed=0 coverage old_ips new_ips old_size=0 new_size provenance changes delta
   local validator= cached_url= cached_sha= status deadline body observed refresh=0 digest
   raw="raw-data/$name"; meta="provenance/$name.json"
   dest="lists/$name.json"
@@ -212,6 +212,9 @@ update_source() {
   if (( raw_changed || list_changed || refresh )); then
     provenance=$(jq -r '"\(.fetched_at) \(.connected_peer_ip) direct \(.source_url)\(if .final_url != .source_url then " -> \(.final_url)" else "" end)"' "$observed") || return 1
   fi
+  if (( raw_changed || list_changed )); then
+    delta=$(python3 lib/iplist.py --prefix-delta "$dest" "$tmp/result") || return 1
+  fi
   if (( raw_changed )); then cp "$body" "$raw" || return 1; fi
   if (( list_changed )); then cp "$tmp/result" "$dest" || return 1; fi
   if (( refresh )); then cp "$observed" "$meta" || return 1; fi
@@ -219,7 +222,7 @@ update_source() {
   if (( raw_changed || list_changed )); then
     if (( raw_changed && list_changed )); then changes='raw and list'; elif (( raw_changed )); then changes=raw; else changes=list; fi
     coverage=$(python3 lib/iplist.py --format-coverage "$old_ips" "$new_ips") || return 1
-    printf '%s: updated (%s): %s -> %s bytes / %s IPs / %s\n' "$name" "$changes" "$old_size" "$new_size" "$coverage" "$provenance"
+    printf '%s: updated (%s): %s -> %s bytes / %s IPs / %s / %s\n' "$name" "$changes" "$old_size" "$new_size" "$coverage" "$delta" "$provenance"
   elif (( refresh )); then
     printf '%s: updated (provenance): %s\n' "$name" "$provenance"
   else
