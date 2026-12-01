@@ -7,7 +7,7 @@
 # Needs BUNNY_STORAGE_KEY, the storage zone password. BUNNY_STORAGE_URL
 # overrides the storage zone endpoint.
 set -euo pipefail
-cd "$(dirname "${BASH_SOURCE[0]}")"
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 if (( $# )); then
   echo 'Usage: bunny-upload.sh' >&2
   exit 2
@@ -56,7 +56,7 @@ upload() {
 }
 
 for file in "${assets[@]}"; do
-  [[ -f $file ]] || { echo "bunny-upload.sh: missing $file; run build.sh" >&2; exit 1; }
+  [[ -f $file ]] || { echo "bunny-upload.sh: missing $file; run scripts/build.sh" >&2; exit 1; }
 done
 
 listing=$(list_root)

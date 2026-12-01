@@ -12,7 +12,7 @@
 
 set -euo pipefail
 updates=$(cat -- "${1:-/dev/null}")
-cd "$(dirname "${BASH_SOURCE[0]}")"
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 declare -A paths=()
 while IFS= read -r -d '' entry; do

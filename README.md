@@ -296,7 +296,7 @@ prefixes.
 
 ## Updates
 
-Run `bash update.sh` to refresh the data base and fetch new IPs from the known sources.
+Run `bash scripts/update.sh` to refresh the data base and fetch new IPs from the known sources.
 
 The process prints what happens with one line per source. Example output:
 
@@ -329,7 +329,7 @@ or `(download ignored: volatile raw data, list unchanged)` for a
 `volatile_raw` source.
 
 Unchanged publisher data is re-checked with a conditional request and leaves
-the repository untouched. Run `bash update.sh --force-update-provenance` to
+the repository untouched. Run `bash scripts/update.sh --force-update-provenance` to
 fetch every source in full and refresh its provenance.
 
 Set `REGISTRY_DIR` to use a different registry directory. The updater
@@ -338,7 +338,7 @@ certificates in JSON write-out, OpenSSL 3 or later, jq, and Python 3.11 or
 later with PyYAML installed (`python3 -m pip install PyYAML`). The script can
 also be sourced from Bash; call `update_main` to update without changing the
 caller's directory or shell settings. Implementation notes are at the top of
-`update.sh`.
+`scripts/update.sh`.
 
 Run the test suite with `knockout.sh`. To run an individual case, use, for
 example, `bash knockout-tests/update.turbo.suite.sh text_download`.
@@ -373,9 +373,9 @@ successful update removes the record.
 
 ### Scheduled updates
 
-The GitHub Actions workflow `.github/workflows/update.yml` runs `update.sh`
+The GitHub Actions workflow `.github/workflows/update.yml` runs `scripts/update.sh`
 every six hours and can be started manually, optionally with
-`--force-update-provenance`. It then runs `commit-updates.sh`, which commits
+`--force-update-provenance`. It then runs `scripts/commit-updates.sh`, which commits
 each changed source separately, using the source's line from the update
 output as the commit message, and pushes the commits. Only files below
 `raw-data/`, `lists/` and `provenance/` are committed.
@@ -389,11 +389,11 @@ errors and failures persisting for 24 hours fail the run with their records
 already committed.
 
 To commit a local run the same way, use
-`bash update.sh > update.log; bash commit-updates.sh update.log`.
+`bash scripts/update.sh > update.log; bash scripts/commit-updates.sh update.log`.
 
 ## Building releases
 
-Run `bash build.sh` to build the three tier archives and the complete
+Run `bash scripts/build.sh` to build the three tier archives and the complete
 archive from the saved lists and registry, in the format described in
 [Release format](#release-format).
 
@@ -417,7 +417,7 @@ publishes them as a GitHub release; see [RELEASE.md](RELEASE.md).
 
 ## Regular checks
 
-- **Every six hours**, the scheduled workflow runs `update.sh` from a GitHub
+- **Every six hours**, the scheduled workflow runs `scripts/update.sh` from a GitHub
   runner (see [Scheduled updates](#scheduled-updates)). This allows several
   attempts within the 24-hour retrieval failure window. Review failed runs and
   any active `.failure` records.

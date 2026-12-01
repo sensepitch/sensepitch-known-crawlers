@@ -4,7 +4,7 @@
 # commits, linked to each commit that changed it on GitHub.
 # Without <previous>, every list counts as new.
 set -euo pipefail
-cd "$(dirname "${BASH_SOURCE[0]}")"
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 if (( $# < 2 || $# > 3 )); then
   echo 'Usage: release-notes.sh <owner/repo> <commit> [<previous>]' >&2
   exit 2

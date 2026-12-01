@@ -240,7 +240,7 @@ update_source() {
 
 update_main() (
   set -uo pipefail
-  cd "$(dirname "${BASH_SOURCE[0]}")" || return 1
+  cd "$(dirname "${BASH_SOURCE[0]}")/.." || return 1
   local registry=${REGISTRY_DIR:-registry} legacy_state=${STATE_DIR:-.state}
   local tmp status=0 force_provenance=0 format name url volatile_raw
   if [[ $# == 1 && $1 == --force-update-provenance ]]; then

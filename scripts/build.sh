@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build one edge proxy ZIP per tier and a complete ZIP under output/.
 set -euo pipefail
-cd "$(dirname "${BASH_SOURCE[0]}")"
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 if (( $# )); then
   echo 'Usage: build.sh' >&2
   exit 2

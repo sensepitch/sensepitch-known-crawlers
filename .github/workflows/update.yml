@@ -49,7 +49,7 @@ jobs:
         run: |
           # Stream progress to the log while keeping copies for the commit step.
           set +e
-          bash update.sh $FORCE \
+          bash scripts/update.sh $FORCE \
             > >(tee "$RUNNER_TEMP/update.out") \
             2> >(tee "$RUNNER_TEMP/update.err" >&2)
           status=$?
@@ -67,7 +67,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
-          bash commit-updates.sh "$RUNNER_TEMP/update.out"
+          bash scripts/commit-updates.sh "$RUNNER_TEMP/update.out"
 
       - name: Push
         run: |

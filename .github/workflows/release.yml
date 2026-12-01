@@ -50,7 +50,7 @@ jobs:
 
           test -z "$(git status --porcelain)"
           test "$(gh api "repos/$repo/branches/main" --jq .commit.sha)" = "$sha"
-          bash build.sh
+          bash scripts/build.sh
           printf 'Release %s targets %s\n' "$tag" "$sha"
           printf 'sha=%s\ntag=%s\n' "$sha" "$tag" >> "$GITHUB_ENV"
 
@@ -69,7 +69,7 @@ jobs:
           if [[ $previous == "$sha" ]]; then
             previous=
           fi
-          ./release-notes.sh "$repo" "$sha" $previous > "$RUNNER_TEMP/notes.md"
+          ./scripts/release-notes.sh "$repo" "$sha" $previous > "$RUNNER_TEMP/notes.md"
           cat "$RUNNER_TEMP/notes.md"
 
       # Decide between creating a draft, resuming a draft for this commit, or
@@ -165,5 +165,5 @@ jobs:
             echo "$tag is not the latest release ($latest); skipping."
             exit 0
           fi
-          bash bunny-upload.sh
+          bash scripts/bunny-upload.sh
           echo "Uploaded $tag to https://storage.sensepitch.org/." >> "$GITHUB_STEP_SUMMARY"

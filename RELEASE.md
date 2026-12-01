@@ -17,7 +17,7 @@ assets=(output/sensepitch-known-crawlers-{tier1,tier2,tier3,complete}.zip)
 
 test -z "$(git status --porcelain)"
 test "$(gh api "repos/$repo/branches/main" --jq .commit.sha)" = "$sha"
-bash build.sh
+bash scripts/build.sh
 printf 'Release %s targets %s\n' "$tag" "$sha"
 ```
 
@@ -27,7 +27,7 @@ The tag uses the committer timestamp in the commit's recorded time zone. For exa
 
 Check for an existing release with `gh release view "$tag" --repo "$repo"`. If it finds a draft for the same commit, resume it as described below. If a release is already published or the tag exists separately, inspect it and stop. Two commits in the same recorded hour can produce the same tag.
 
-The notes list each list changed since the latest published release with its new, removed and unmodified prefixes, linked to its update commits. `release-notes.sh` needs the history back to that release, so fetch it first in a shallow clone. For the first release, leave out the previous commit.
+The notes list each list changed since the latest published release with its new, removed and unmodified prefixes, linked to its update commits. `scripts/release-notes.sh` needs the history back to that release, so fetch it first in a shallow clone. For the first release, leave out the previous commit.
 
 ```bash
 refs=$(gh api "repos/$repo/git/matching-refs/tags/$tag")
@@ -36,7 +36,7 @@ jq -e --arg ref "refs/tags/$tag" 'all(.[]; .ref != $ref)' <<< "$refs"
 latest=$(gh api "repos/$repo/releases/latest" --jq .tag_name)
 previous=$(gh api "repos/$repo/commits/$latest" --jq .sha)
 notes=$(mktemp)
-./release-notes.sh "$repo" "$sha" "$previous" > "$notes"
+./scripts/release-notes.sh "$repo" "$sha" "$previous" > "$notes"
 
 gh release create "$tag" "${assets[@]}" --repo "$repo" --target "$sha" \
   --title "Crawler IP lists $tag" \
@@ -90,7 +90,7 @@ Upload the four ZIPs to the root of the `data-sensepitch-org` storage zone, repl
 ```bash
 test "$(gh api "repos/$repo/releases/latest" --jq .tag_name)" = "$tag"
 read -rs BUNNY_STORAGE_KEY && export BUNNY_STORAGE_KEY
-./bunny-upload.sh
+./scripts/bunny-upload.sh
 ```
 
-`bunny-upload.sh` skips each ZIP whose bytes are already stored, so a rerun for the same release leaves their `Last-Modified` unchanged for polling clients. It uploads the others with their SHA-256, so Bunny rejects corrupted uploads, and uploads the complete archive last. It then checks the stored checksums and downloads each file through the storage API to compare it with the local ZIP. It doesn't check `storage.sensepitch.org` or purge the CDN; the pull zone uses a short cache time, so the CDN may serve the previous release until it expires. A rerun after an interruption is safe.
+`scripts/bunny-upload.sh` skips each ZIP whose bytes are already stored, so a rerun for the same release leaves their `Last-Modified` unchanged for polling clients. It uploads the others with their SHA-256, so Bunny rejects corrupted uploads, and uploads the complete archive last. It then checks the stored checksums and downloads each file through the storage API to compare it with the local ZIP. It doesn't check `storage.sensepitch.org` or purge the CDN; the pull zone uses a short cache time, so the CDN may serve the previous release until it expires. A rerun after an interruption is safe.

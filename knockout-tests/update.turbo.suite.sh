@@ -17,8 +17,9 @@ assert_update_log() {
 setup_case() {
   CASE_DIR=$(mktemp -d)
   trap 'rm -rf "$CASE_DIR"' EXIT
-  mkdir -p "$CASE_DIR/repo/lib" "$CASE_DIR/bin"
-  cp "$ROOT/update.sh" "$ROOT/build.sh" "$ROOT/commit-updates.sh" "$ROOT/release-notes.sh" "$ROOT/LICENSE-DATA" "$CASE_DIR/repo/"
+  mkdir -p "$CASE_DIR/repo/lib" "$CASE_DIR/repo/scripts" "$CASE_DIR/bin"
+  cp "$ROOT/scripts/update.sh" "$ROOT/scripts/build.sh" "$ROOT/scripts/commit-updates.sh" "$ROOT/scripts/release-notes.sh" "$CASE_DIR/repo/scripts/"
+  cp "$ROOT/LICENSE-DATA" "$CASE_DIR/repo/"
   cp "$ROOT/lib/iplist.py" "$ROOT/lib/registry.py" "$ROOT/lib/release.py" "$CASE_DIR/repo/lib/"
   export MOCK_CERT="$CASE_DIR/cert.pem"
   openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -noenc \
@@ -83,7 +84,7 @@ SH
   cd "$CASE_DIR/repo"
 }
 
-run_update() { bash update.sh "$@" > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"; }
+run_update() { bash scripts/update.sh "$@" > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"; }
 expect_failure() { if run_update "$@"; then fail 'update unexpectedly succeeded'; fi; }
 registry() {
   local directory=${REGISTRY_DIR:-registry} source format name url info_url
@@ -102,7 +103,7 @@ git_init() {
   git config user.name test; git config user.email test@example.test; git config commit.gpgsign false
   git add -A; git commit --quiet -m initial
 }
-run_commit() { bash commit-updates.sh "$CASE_DIR/stdout" > "$CASE_DIR/commits" 2> "$CASE_DIR/commit-err"; }
+run_commit() { bash scripts/commit-updates.sh "$CASE_DIR/stdout" > "$CASE_DIR/commits" 2> "$CASE_DIR/commit-err"; }
 commit_count() { git rev-list --count HEAD; }
 assert_clean_data() { assert_eq '' "$(git status --porcelain -- raw-data lists provenance)"; }
 
@@ -115,7 +116,7 @@ t_source_is_inert() {
     set -eu
     trap "echo original > \"$1/trap-fired\"" EXIT
     before=$(set +o); original=$PWD; old_trap=$(trap -p EXIT)
-    source "$2/update.sh"
+    source "$2/scripts/update.sh"
     [[ $PWD == "$original" && $(set +o) == "$before" && $(trap -p EXIT) == "$old_trap" ]]
     declare -F update_main >/dev/null
     [[ ! -e raw-data && ! -e provenance && ! -e lists && ! -e "$CALLS" ]]
@@ -128,7 +129,7 @@ t_sourced_entry_point() {
   setup_case
   registry 'text one/good https://example.test/good'
   cd "$CASE_DIR"
-  source "$CASE_DIR/repo/update.sh"
+  source "$CASE_DIR/repo/scripts/update.sh"
   update_main > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"
   assert_eq "$CASE_DIR" "$PWD"
   assert_file "$CASE_DIR/repo/lists/one/good.json"
@@ -542,7 +543,7 @@ t_force_update_provenance() {
     cp "$CASE_DIR/meta" "provenance/$name.json"
   done
   touch "$CASE_DIR/marker"
-  source ./update.sh
+  source ./scripts/update.sh
   update_main --force-update-provenance > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"
   for name in one/text two/json; do
     [[ "raw-data/$name" -ot "$CASE_DIR/marker" && "lists/$name.json" -ot "$CASE_DIR/marker" ]] || fail "rewrote data for $name"
@@ -791,7 +792,7 @@ t_release() {
   run_update
   init_release_head
   printf '0\n' > provenance/one/good.failure
-  bash build.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"
+  bash scripts/build.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"
   assert_eq $'output/sensepitch-known-crawlers-tier1.zip: 1 lists\noutput/sensepitch-known-crawlers-tier2.zip: 0 lists\noutput/sensepitch-known-crawlers-tier3.zip: 1 lists\noutput/sensepitch-known-crawlers-complete.zip: 2 lists' "$(cat "$CASE_DIR/stdout")"
   grep -Fq 'Warning: two/fail has never been retrieved, skipped' "$CASE_DIR/stderr"
   grep -Fq 'Warning: one/good retrieval failing since 1970-01-01T00:00:00Z, including the saved list' "$CASE_DIR/stderr"
@@ -846,7 +847,7 @@ for tier, feed in expected.items():
 CHECK
   cp -r output "$CASE_DIR/first-build"
   touch -t 199901010101 lists/one/good.json registry/one/good.yaml
-  TZ=UTC+11 bash build.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"
+  TZ=UTC+11 bash scripts/build.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"
   diff -r "$CASE_DIR/first-build" output
 }
 
@@ -856,24 +857,24 @@ t_release_rebuild() {
   registry 'text one/good https://example.test/good'
   run_update
   init_release_head
-  bash build.sh
+  bash scripts/build.sh
   local tier1=output/sensepitch-known-crawlers-tier1.zip
   local tier2=output/sensepitch-known-crawlers-tier2.zip
   sed -i 's/tier: 1/tier: 2/' registry/one/good.yaml
-  bash build.sh
+  bash scripts/build.sh
   unzip -p "$tier2" lists/one/good.json | cmp - lists/one/good.json
   unzip -p output/sensepitch-known-crawlers-complete.zip info/one/good.json | jq -e '.tier == 2' > /dev/null
   python3 -c 'import sys, zipfile; assert zipfile.ZipFile(sys.argv[1]).namelist() == ["meta.json", "LICENSE"]' "$tier1"
   cp -r output "$CASE_DIR/previous"
   mv LICENSE-DATA "$CASE_DIR/LICENSE-DATA"
-  if bash build.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"; then
+  if bash scripts/build.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"; then
     fail 'release without data license unexpectedly built'
   fi
   grep -Fq 'LICENSE-DATA' "$CASE_DIR/stderr"
   diff -r "$CASE_DIR/previous" output
   mv "$CASE_DIR/LICENSE-DATA" LICENSE-DATA
   printf '%s\n' '{"prefixes":[{"ipv6Prefix":"192.0.2.0/24"}]}' > lists/one/good.json
-  if bash build.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"; then
+  if bash scripts/build.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"; then
     fail 'invalid list unexpectedly released'
   fi
   grep -Fq 'lists/one/good.json: invalid ipv6Prefix' "$CASE_DIR/stderr"
@@ -917,14 +918,14 @@ t_invalid_types_file() {
   expect_failure
   grep -Fq 'registry/types.yaml: expected a mapping' "$CASE_DIR/stderr" || fail 'missing diagnostic'
   assert_file lists/one/good.json
-  if bash build.sh > /dev/null 2>&1; then fail 'release unexpectedly succeeded'; fi
+  if bash scripts/build.sh > /dev/null 2>&1; then fail 'release unexpectedly succeeded'; fi
 }
 
 t_release_missing_list() {
   echo '# a release fails when a registered list is missing without a failure record'
   setup_case
   registry 'text one/good https://example.test/good'
-  if bash build.sh > /dev/null 2>&1; then fail 'release unexpectedly succeeded'; fi
+  if bash scripts/build.sh > /dev/null 2>&1; then fail 'release unexpectedly succeeded'; fi
   assert_missing output
 }
 
@@ -1017,7 +1018,7 @@ t_release_notes() {
   local previous url=https://github.com/o/r/commit
   previous=$(git rev-parse HEAD)
   assert_eq $'Crawler and service IP lists packaged as three tier ZIPs and a complete ZIP for edge proxies.\n\nNo list changed since the previous release.' \
-    "$(bash release-notes.sh o/r "$previous" "$previous")"
+    "$(bash scripts/release-notes.sh o/r "$previous" "$previous")"
   export MOCK_BODY='192.0.3.0/24'
   run_update
   run_commit
@@ -1027,11 +1028,11 @@ t_release_notes() {
   run_update
   run_commit
   local third=$(git rev-parse HEAD)
-  bash release-notes.sh o/r "$third" "$previous" > "$CASE_DIR/notes"
+  bash scripts/release-notes.sh o/r "$third" "$previous" > "$CASE_DIR/notes"
   assert_eq "- **one/good**: 2 new, 1 removed, 0 unmodified prefixes ([1]($url/$first), [2]($url/$third))" "$(grep one/good "$CASE_DIR/notes")"
   assert_eq "- **two/good**: [1 new, 1 removed, 0 unmodified prefixes]($url/$second)" "$(grep two/good "$CASE_DIR/notes")"
   assert_eq "Compare: https://github.com/o/r/compare/$previous...$third" "$(tail -n 1 "$CASE_DIR/notes")"
-  grep -Fq '1 new, 0 removed, 0 unmodified prefixes' <(bash release-notes.sh o/r "$previous") || fail 'first release should list all prefixes as new'
+  grep -Fq '1 new, 0 removed, 0 unmodified prefixes' <(bash scripts/release-notes.sh o/r "$previous") || fail 'first release should list all prefixes as new'
 }
 
 testsuite_main "$@"
