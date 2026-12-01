@@ -1,0 +1,131 @@
+# Build the release ZIPs from main and publish them as a GitHub release,
+# following RELEASE.md. A run for a commit that is already released does
+# nothing; a leftover draft for the same commit is resumed.
+name: release
+
+on:
+  # Enable once the manual runs are trusted: twice daily, between update runs.
+  # schedule:
+  #   - cron: '47 7,19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      repo: ${{ github.repository }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install dependencies
+        run: |
+          python3 -c 'import yaml' 2>/dev/null || {
+            sudo apt-get update -q
+            sudo apt-get install -y -q python3-yaml
+          }
+          jq --version
+          gh --version | head -n 1
+
+      - name: Build and identify the snapshot
+        run: |
+          set -euo pipefail
+          sha=$(git rev-parse HEAD)
+          tag=$(git show -s --format=%cd --date=format:%Y.%m.%d.%H "$sha")
+
+          test -z "$(git status --porcelain)"
+          test "$(gh api "repos/$repo/branches/main" --jq .commit.sha)" = "$sha"
+          bash build.sh
+          printf 'Release %s targets %s\n' "$tag" "$sha"
+          printf 'sha=%s\ntag=%s\n' "$sha" "$tag" >> "$GITHUB_ENV"
+
+      # Decide between creating a draft, resuming a draft for this commit, or
+      # stopping because this commit is already published.
+      - name: Upload the draft
+        id: draft
+        run: |
+          set -euo pipefail
+          assets=(output/sensepitch-known-crawlers-{tier1,tier2,tier3,complete}.zip)
+
+          if existing=$(gh release view "$tag" --repo "$repo" \
+              --json isDraft,targetCommitish 2> "$RUNNER_TEMP/view.err"); then
+            target=$(jq -r .targetCommitish <<< "$existing")
+            draft=$(jq -r .isDraft <<< "$existing")
+            if [[ $target != "$sha" ]]; then
+              echo "::error::Release $tag exists for $target, not $sha. Inspect it." >&2
+              exit 1
+            fi
+            if [[ $draft == false ]]; then
+              echo "Release $tag for $sha is already published; nothing to do."
+              echo 'publish=false' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Resuming draft $tag for $sha."
+            gh release upload "$tag" "${assets[@]}" --repo "$repo" --clobber
+          else
+            if ! grep -qi 'release not found' "$RUNNER_TEMP/view.err"; then
+              cat "$RUNNER_TEMP/view.err" >&2
+              exit 1
+            fi
+            refs=$(gh api "repos/$repo/git/matching-refs/tags/$tag")
+            if ! jq -e --arg ref "refs/tags/$tag" 'all(.[]; .ref != $ref)' <<< "$refs" > /dev/null; then
+              echo "::error::Tag $tag exists without a release. Inspect it." >&2
+              exit 1
+            fi
+            gh release create "$tag" "${assets[@]}" --repo "$repo" --target "$sha" \
+              --title "Crawler IP lists $tag" \
+              --notes 'Crawler and service IP lists packaged as three tier ZIPs and a complete ZIP for edge proxies.' \
+              --draft
+          fi
+          echo 'publish=true' >> "$GITHUB_OUTPUT"
+
+      - name: Verify and publish
+        if: steps.draft.outputs.publish == 'true'
+        run: |
+          set -euo pipefail
+          assets=(output/sensepitch-known-crawlers-{tier1,tier2,tier3,complete}.zip)
+
+          draft=$(gh release view "$tag" --repo "$repo" --json databaseId,isDraft,targetCommitish)
+          release_id=$(jq -er --arg sha "$sha" \
+            'select(.isDraft and .targetCommitish == $sha) | .databaseId' <<< "$draft")
+          uploaded=$(gh api "repos/$repo/releases/$release_id/assets")
+          test "$(jq length <<< "$uploaded")" = "${#assets[@]}"
+
+          for file in "${assets[@]}"; do
+            digest=$(jq -er --arg name "${file##*/}" \
+              '.[] | select(.name == $name and .state == "uploaded") | .digest' <<< "$uploaded")
+            local_digest=$(sha256sum "$file")
+            test "$digest" = "sha256:${local_digest%% *}"
+          done
+
+          gh release edit "$tag" --repo "$repo" --draft=false --latest
+
+      - name: Confirm the published release
+        if: steps.draft.outputs.publish == 'true'
+        run: |
+          set -euo pipefail
+          assets=(output/sensepitch-known-crawlers-{tier1,tier2,tier3,complete}.zip)
+
+          test "$(gh api "repos/$repo/git/ref/tags/$tag" --jq .object.sha)" = "$sha"
+          downloads=$(mktemp -d)
+          gh release download "$tag" --repo "$repo" --dir "$downloads" \
+            --pattern 'sensepitch-known-crawlers-*.zip'
+          for file in "${assets[@]}"; do
+            cmp "$file" "$downloads/${file##*/}"
+          done
+          url=$(gh release view "$tag" --repo "$repo" --json url --jq .url)
+          echo "$url"
+          echo "Published [$tag]($url) for \`$sha\`." >> "$GITHUB_STEP_SUMMARY"

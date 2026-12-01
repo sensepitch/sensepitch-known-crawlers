@@ -367,7 +367,7 @@ To commit a local run the same way, use
 
 ## Building releases
 
-Run `bash release.sh` to build the three tier archives and the complete
+Run `bash build.sh` to build the three tier archives and the complete
 archive from the saved lists and registry, in the format described in
 [Release format](#release-format).
 
@@ -385,6 +385,9 @@ sources that have never been retrieved and warns when it includes a saved
 list for a source with an active retrieval failure. Other missing or invalid
 lists fail the build. All inputs are validated and the ZIPs are staged before
 replacing the previous output. The `output/` directory is ignored by Git.
+
+The manually started `release` workflow builds the ZIPs from `main` and
+publishes them as a GitHub release; see [RELEASE.md](RELEASE.md).
 
 ## Regular checks
 

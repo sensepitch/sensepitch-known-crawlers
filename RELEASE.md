@@ -1,5 +1,7 @@
 # Publish the release ZIPs to GitHub
 
+The `release` workflow (`.github/workflows/release.yml`) runs these steps on GitHub for the head of `main`. Start it from the Actions tab or with `gh workflow run release.yml`. It does nothing when that commit is already released and resumes a leftover draft for the same commit. The steps below do the same by hand.
+
 Run these commands in Bash from the repository root. Use a clean checkout of `main` at the commit you want to publish, already pushed to GitHub. You need Python 3 with PyYAML, `jq`, `sha256sum`, and an authenticated GitHub CLI with write access to the repository.
 
 ## Build and identify the snapshot
@@ -15,7 +17,7 @@ assets=(output/sensepitch-known-crawlers-{tier1,tier2,tier3,complete}.zip)
 
 test -z "$(git status --porcelain)"
 test "$(gh api "repos/$repo/branches/main" --jq .commit.sha)" = "$sha"
-bash release.sh
+bash build.sh
 printf 'Release %s targets %s\n' "$tag" "$sha"
 ```
 

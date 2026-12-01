@@ -18,7 +18,7 @@ setup_case() {
   CASE_DIR=$(mktemp -d)
   trap 'rm -rf "$CASE_DIR"' EXIT
   mkdir -p "$CASE_DIR/repo/lib" "$CASE_DIR/bin"
-  cp "$ROOT/update.sh" "$ROOT/release.sh" "$ROOT/commit-updates.sh" "$ROOT/LICENSE-DATA" "$CASE_DIR/repo/"
+  cp "$ROOT/update.sh" "$ROOT/build.sh" "$ROOT/commit-updates.sh" "$ROOT/LICENSE-DATA" "$CASE_DIR/repo/"
   cp "$ROOT/lib/iplist.py" "$ROOT/lib/registry.py" "$ROOT/lib/release.py" "$CASE_DIR/repo/lib/"
   export MOCK_CERT="$CASE_DIR/cert.pem"
   openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -noenc \
@@ -770,7 +770,7 @@ t_release() {
   run_update
   init_release_head
   printf '0\n' > provenance/one/good.failure
-  bash release.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"
+  bash build.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"
   assert_eq $'output/sensepitch-known-crawlers-tier1.zip: 1 lists\noutput/sensepitch-known-crawlers-tier2.zip: 0 lists\noutput/sensepitch-known-crawlers-tier3.zip: 1 lists\noutput/sensepitch-known-crawlers-complete.zip: 2 lists' "$(cat "$CASE_DIR/stdout")"
   grep -Fq 'Warning: two/fail has never been retrieved, skipped' "$CASE_DIR/stderr"
   grep -Fq 'Warning: one/good retrieval failing since 1970-01-01T00:00:00Z, including the saved list' "$CASE_DIR/stderr"
@@ -825,7 +825,7 @@ for tier, feed in expected.items():
 CHECK
   cp -r output "$CASE_DIR/first-build"
   touch -t 199901010101 lists/one/good.json registry/one/good.yaml
-  TZ=UTC+11 bash release.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"
+  TZ=UTC+11 bash build.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"
   diff -r "$CASE_DIR/first-build" output
 }
 
@@ -835,24 +835,24 @@ t_release_rebuild() {
   registry 'text one/good https://example.test/good'
   run_update
   init_release_head
-  bash release.sh
+  bash build.sh
   local tier1=output/sensepitch-known-crawlers-tier1.zip
   local tier2=output/sensepitch-known-crawlers-tier2.zip
   sed -i 's/tier: 1/tier: 2/' registry/one/good.yaml
-  bash release.sh
+  bash build.sh
   unzip -p "$tier2" lists/one/good.json | cmp - lists/one/good.json
   unzip -p output/sensepitch-known-crawlers-complete.zip info/one/good.json | jq -e '.tier == 2' > /dev/null
   python3 -c 'import sys, zipfile; assert zipfile.ZipFile(sys.argv[1]).namelist() == ["meta.json", "LICENSE"]' "$tier1"
   cp -r output "$CASE_DIR/previous"
   mv LICENSE-DATA "$CASE_DIR/LICENSE-DATA"
-  if bash release.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"; then
+  if bash build.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"; then
     fail 'release without data license unexpectedly built'
   fi
   grep -Fq 'LICENSE-DATA' "$CASE_DIR/stderr"
   diff -r "$CASE_DIR/previous" output
   mv "$CASE_DIR/LICENSE-DATA" LICENSE-DATA
   printf '%s\n' '{"prefixes":[{"ipv6Prefix":"192.0.2.0/24"}]}' > lists/one/good.json
-  if bash release.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"; then
+  if bash build.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"; then
     fail 'invalid list unexpectedly released'
   fi
   grep -Fq 'lists/one/good.json: invalid ipv6Prefix' "$CASE_DIR/stderr"
@@ -896,14 +896,14 @@ t_invalid_types_file() {
   expect_failure
   grep -Fq 'registry/types.yaml: expected a mapping' "$CASE_DIR/stderr" || fail 'missing diagnostic'
   assert_file lists/one/good.json
-  if bash release.sh > /dev/null 2>&1; then fail 'release unexpectedly succeeded'; fi
+  if bash build.sh > /dev/null 2>&1; then fail 'release unexpectedly succeeded'; fi
 }
 
 t_release_missing_list() {
   echo '# a release fails when a registered list is missing without a failure record'
   setup_case
   registry 'text one/good https://example.test/good'
-  if bash release.sh > /dev/null 2>&1; then fail 'release unexpectedly succeeded'; fi
+  if bash build.sh > /dev/null 2>&1; then fail 'release unexpectedly succeeded'; fi
   assert_missing output
 }
 
