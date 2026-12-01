@@ -273,6 +273,9 @@ definitions in [Tier levels](#tier-levels).
 Set `volatile_raw: true` on a source whose page embeds per-request values such
 as CSRF tokens or trace IDs. Its saved raw download and provenance are then
 kept until the parsed list changes or `--force-update-provenance` is used.
+`json` sources are treated the same way when the download differs from the
+saved one only in `creationTime`, which Google updates without changing the
+prefixes.
 
 ## Updates
 
@@ -301,6 +304,12 @@ publisher's download), `list` (the published list), `raw and list`, or
 download size and the total unique IPv4 and IPv6 coverage before and after,
 followed by the UTC download time, connected peer, direct status and source
 URL, plus the final URL when a redirect changed it.
+
+A `no change` line notes when a new download was ignored because its
+differences do not matter, for example
+`google/common-crawlers: no change (download ignored: only creationTime changed)`
+or `(download ignored: volatile raw data, list unchanged)` for a
+`volatile_raw` source.
 
 Unchanged publisher data is re-checked with a conditional request and leaves
 the repository untouched. Run `bash update.sh --force-update-provenance` to

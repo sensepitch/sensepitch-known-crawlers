@@ -121,6 +121,15 @@ def format_coverage(before, after):
     return f'{left} -> {right}'
 
 
+def same_except_creation_time(a, b):
+    def strip(data):
+        obj = json.loads(data)
+        if isinstance(obj, dict):
+            obj.pop('creationTime', None)
+        return obj
+    return strip(a) == strip(b)
+
+
 def published_prefixes(path):
     """Return the set of prefixes in a published list; '-' or a missing file is empty."""
     if path == '-' or not pathlib.Path(path).exists():
@@ -157,7 +166,11 @@ try:
             if before and 2 * after <= before:
                 raise ValueError(f'IPv{version} coverage dropped by 50% or more')
     if kind == 'json':
-        pathlib.Path(output).write_bytes(source_data)
+        # Publishers such as Google bump creationTime without changing the list.
+        if previous_data is not None and same_except_creation_time(source_data, previous_data):
+            pathlib.Path(output).write_bytes(previous_data)
+        else:
+            pathlib.Path(output).write_bytes(source_data)
     elif kind == 'json-sanitised':
         source_obj = json.loads(source_data)
         if previous_data is not None and current == old:

@@ -25,7 +25,8 @@
 #   (backfill). Header-only changes, such as rotating ETags or per-server
 #   Last-Modified values for identical bytes, do not trigger a refresh, which
 #   keeps runs byte-idempotent. `volatile_raw` sources keep their raw bytes and
-#   provenance until the parsed list changes.
+#   provenance until the parsed list changes. `json` sources do the same when
+#   only `creationTime` changed, which Google bumps without changing the list.
 # - Download failures written by older versions to `.state/` (or `STATE_DIR`)
 #   are moved to `provenance/` on the next update of that source.
 # - `update_main` runs in a subshell, so sourcing this file and calling it
@@ -147,7 +148,7 @@ file_metadata_matches() {
 
 update_source() {
   local format=$1 name=$2 url=$3 volatile_raw=$4 tmp=$5 legacy_state=$6 force_provenance=$7
-  local raw meta dest failure legacy_failure now raw_changed=0 list_changed=0 coverage old_ips new_ips old_size=0 new_size provenance changes delta
+  local raw meta dest failure legacy_failure now raw_changed=0 list_changed=0 coverage old_ips new_ips old_size=0 new_size provenance changes delta ignored=
   local validator= cached_url= cached_sha= status deadline body observed refresh=0 digest
   raw="raw-data/$name"; meta="provenance/$name.json"
   dest="lists/$name.json"
@@ -192,9 +193,16 @@ update_source() {
   observed=$meta
   if [[ $status == 200 ]]; then
     cmp -s "$body" "$raw" || raw_changed=1
-    # Pages with per-request tokens keep the saved bytes and provenance while the list is unchanged.
+    # Pages with per-request tokens, and JSON feeds whose only change is
+    # creationTime, keep the saved bytes and provenance while the list is unchanged.
+    if [[ $format == json ]]; then volatile_raw=1; fi
     if (( volatile_raw && raw_changed && ! list_changed && ! force_provenance )) && [[ -f $raw && -f $meta ]]; then
       raw_changed=0
+      if [[ $format == json ]]; then
+        ignored=' (download ignored: only creationTime changed)'
+      else
+        ignored=' (download ignored: volatile raw data, list unchanged)'
+      fi
     else
       new_size=$(wc -c < "$body") || return 1
       digest=$(body_sha256 "$body") || return 1
@@ -226,7 +234,7 @@ update_source() {
   elif (( refresh )); then
     printf '%s: updated (provenance): %s\n' "$name" "$provenance"
   else
-    printf '%s: no change\n' "$name"
+    printf '%s: no change%s\n' "$name" "$ignored"
   fi
 }
 

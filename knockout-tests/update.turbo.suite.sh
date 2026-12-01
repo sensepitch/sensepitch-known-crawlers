@@ -408,7 +408,7 @@ t_volatile_raw() {
   cp provenance/one/good.json "$CASE_DIR/meta"
   export MOCK_BODY=$'# token 2\n192.0.2.0/24'
   run_update
-  assert_eq 'one/good: no change' "$(cat "$CASE_DIR/stdout")"
+  assert_eq 'one/good: no change (download ignored: volatile raw data, list unchanged)' "$(cat "$CASE_DIR/stdout")"
   cmp "$CASE_DIR/raw" raw-data/one/good
   cmp "$CASE_DIR/meta" provenance/one/good.json
   run_update --force-update-provenance
@@ -417,6 +417,27 @@ t_volatile_raw() {
   run_update
   grep -Fq 'one/good: updated (raw and list)' "$CASE_DIR/stdout"
   assert_eq "$MOCK_BODY" "$(cat raw-data/one/good)"
+}
+
+t_json_creation_time_only() {
+  echo '# JSON downloads that only change creationTime keep the saved data and provenance'
+  setup_case
+  registry 'json one/good https://example.test/google'
+  export MOCK_BODY='{"creationTime": "2026-11-26T15:45:56.000000", "prefixes": [{"ipv4Prefix": "192.0.2.0/24"}]}'
+  run_update
+  cp raw-data/one/good "$CASE_DIR/raw"
+  cp provenance/one/good.json "$CASE_DIR/meta"
+  export MOCK_BODY='{"creationTime": "2026-11-30T15:45:55.000000", "prefixes": [{"ipv4Prefix": "192.0.2.0/24"}]}'
+  run_update
+  assert_eq 'one/good: no change (download ignored: only creationTime changed)' "$(cat "$CASE_DIR/stdout")"
+  cmp "$CASE_DIR/raw" raw-data/one/good
+  cmp "$CASE_DIR/raw" lists/one/good.json
+  cmp "$CASE_DIR/meta" provenance/one/good.json
+  export MOCK_BODY='{"creationTime": "2026-12-01T15:45:55.000000", "prefixes": [{"ipv4Prefix": "192.0.2.0/24"}, {"ipv4Prefix": "198.51.100.0/24"}]}'
+  run_update
+  grep -Fq 'one/good: updated (raw and list)' "$CASE_DIR/stdout" || fail 'prefix change not recorded'
+  grep -Fq '1 new, 0 removed, 1 unmodified prefixes' "$CASE_DIR/stdout" || fail 'missing prefix delta'
+  cmp raw-data/one/good lists/one/good.json || fail 'JSON download changed'
 }
 
 t_conditional_redirect() {
