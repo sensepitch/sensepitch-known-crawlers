@@ -85,7 +85,7 @@ gh release view "$tag" --repo "$repo" --json url --jq .url
 
 ## Publish to Bunny Storage
 
-Upload the four ZIPs to the root of the `data-sensepitch-org` storage zone, replacing the previous release at the stable URLs `https://storage.sensepitch.org/sensepitch-known-crawlers-<tier>.zip`. Upload only GitHub's latest release, so a rerun for an older release does not replace newer files. You need `curl` and the storage zone password from the Bunny dashboard (Storage › data-sensepitch-org › FTP & API Access).
+Upload the four ZIPs to the root of the `data-sensepitch-org` storage zone, replacing the previous release at the stable URLs `https://data.sensepitch.org/sensepitch-known-crawlers-<tier>.zip`. Upload only GitHub's latest release, so a rerun for an older release does not replace newer files. You need `curl` and the storage zone password from the Bunny dashboard (Storage › data-sensepitch-org › FTP & API Access).
 
 ```bash
 test "$(gh api "repos/$repo/releases/latest" --jq .tag_name)" = "$tag"
@@ -93,4 +93,4 @@ read -rs BUNNY_STORAGE_KEY && export BUNNY_STORAGE_KEY
 ./scripts/bunny-upload.sh
 ```
 
-`scripts/bunny-upload.sh` skips each ZIP whose bytes are already stored, so a rerun for the same release leaves their `Last-Modified` unchanged for polling clients. It uploads the others with their SHA-256, so Bunny rejects corrupted uploads, and uploads the complete archive last. It then checks the stored checksums and downloads each file through the storage API to compare it with the local ZIP. It doesn't check `storage.sensepitch.org` or purge the CDN; the pull zone uses a short cache time, so the CDN may serve the previous release until it expires. A rerun after an interruption is safe.
+`scripts/bunny-upload.sh` skips each ZIP whose bytes are already stored, so a rerun for the same release leaves their `Last-Modified` unchanged for polling clients. It uploads the others with their SHA-256, so Bunny rejects corrupted uploads, and uploads the complete archive last. It then checks the stored checksums and downloads each file through the storage API to compare it with the local ZIP. It doesn't check `data.sensepitch.org` or purge the CDN; the pull zone uses a short cache time, so the CDN may serve the previous release until it expires. A rerun after an interruption is safe.

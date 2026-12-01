@@ -78,7 +78,7 @@ echo
 echo 'The ZIPs are attached to this release. The latest release is also published at stable URLs, for polling with conditional requests:'
 echo
 for archive in tier1 tier2 tier3 complete; do
-  echo "- https://storage.sensepitch.org/sensepitch-known-crawlers-$archive.zip"
+  echo "- https://data.sensepitch.org/sensepitch-known-crawlers-$archive.zip"
 done
 echo
 echo '## Updated lists'

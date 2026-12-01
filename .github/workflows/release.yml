@@ -166,4 +166,4 @@ jobs:
             exit 0
           fi
           bash scripts/bunny-upload.sh
-          echo "Uploaded $tag to https://storage.sensepitch.org/." >> "$GITHUB_STEP_SUMMARY"
+          echo "Uploaded $tag to https://data.sensepitch.org/." >> "$GITHUB_STEP_SUMMARY"

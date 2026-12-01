@@ -98,10 +98,10 @@ contains four ZIP archives, one per tier and one with every feed:
 The latest release's archives are also published at stable URLs, for
 consumers that poll for new releases:
 
-- `https://storage.sensepitch.org/sensepitch-known-crawlers-tier1.zip`
-- `https://storage.sensepitch.org/sensepitch-known-crawlers-tier2.zip`
-- `https://storage.sensepitch.org/sensepitch-known-crawlers-tier3.zip`
-- `https://storage.sensepitch.org/sensepitch-known-crawlers-complete.zip`
+- `https://data.sensepitch.org/sensepitch-known-crawlers-tier1.zip`
+- `https://data.sensepitch.org/sensepitch-known-crawlers-tier2.zip`
+- `https://data.sensepitch.org/sensepitch-known-crawlers-tier3.zip`
+- `https://data.sensepitch.org/sensepitch-known-crawlers-complete.zip`
 
 Each release replaces all four; reruns for the same release leave them, and
 their `Last-Modified` and `ETag`, untouched. Poll with a conditional request, for example
