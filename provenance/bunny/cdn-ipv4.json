@@ -1,8 +1,8 @@
 {
   "source_url": "https://api.bunny.net/system/edgeserverlist/plain",
   "final_url": "https://api.bunny.net/system/edgeserverlist/plain",
-  "fetched_at": "2026-11-28T20:14:02Z",
-  "connected_peer_ip": "37.19.207.37",
+  "fetched_at": "2026-12-01T02:24:53Z",
+  "connected_peer_ip": "143.244.60.196",
   "proxy_used": false,
   "tls_certificate": {
     "subject": "CN=api.bunny.net",
@@ -13,13 +13,13 @@
   },
   "headers": {
     "date": [
-      "Sat, 28 Nov 2026 20:14:02 GMT"
+      "Tue, 01 Dec 2026 02:24:53 GMT"
     ],
     "content-type": [
       "text/plain; charset=utf-8"
     ],
     "content-length": [
-      "9282"
+      "9313"
     ],
     "connection": [
       "close"
@@ -28,7 +28,7 @@
       "Accept-Encoding"
     ],
     "server": [
-      "BunnyCDN-ASB1-1310"
+      "BunnyCDN-IL1-1346"
     ],
     "cdn-pullzone": [
       "308006"
@@ -40,7 +40,7 @@
       "no-cache"
     ],
     "etag": [
-      "\"ef30ef62-ac90-460e-ab3d-9a8ea59a2301\""
+      "\"7810d589-2bb2-4777-85f0-049884e0dd28\""
     ],
     "pragma": [
       "no-cache"
@@ -58,13 +58,13 @@
       "200"
     ],
     "cdn-cachedat": [
-      "11/28/2026 20:14:02"
+      "12/01/2026 02:24:53"
     ],
     "cdn-edgestorageid": [
-      "1310"
+      "1067"
     ],
     "cdn-requestid": [
-      "86b69762e7095bc1dca3759f381de275"
+      "aa7572bdd00b20497567f97cccc8ff8f"
     ],
     "cdn-cache": [
       "BYPASS"
@@ -76,6 +76,6 @@
       "0"
     ]
   },
-  "size_bytes": 9282,
-  "body_sha256": "8cc48dcacc2721b2a15e2e18c9aca3f1ec2c3d6b7708cf3d0ba6304cb97aa195"
+  "size_bytes": 9313,
+  "body_sha256": "abb8576a1403bb8c22aef8bcd06392acafecff337c89e82601118c439086d54e"
 }
