@@ -95,6 +95,21 @@ contains four ZIP archives, one per tier and one with every feed:
 - `sensepitch-known-crawlers-tier3.zip`
 - `sensepitch-known-crawlers-complete.zip`
 
+The latest release's archives are also published at stable URLs, for
+consumers that poll for new releases:
+
+- `https://storage.sensepitch.org/sensepitch-known-crawlers-tier1.zip`
+- `https://storage.sensepitch.org/sensepitch-known-crawlers-tier2.zip`
+- `https://storage.sensepitch.org/sensepitch-known-crawlers-tier3.zip`
+- `https://storage.sensepitch.org/sensepitch-known-crawlers-complete.zip`
+
+Each release replaces all four; reruns for the same release leave them, and
+their `Last-Modified` and `ETag`, untouched. Poll with a conditional request, for example
+`curl -z <local file> -o <local file> <url>`, and read `meta.json` in the
+archive for the `git-sha` it was built from. The CDN may serve the previous
+release until its short cache time expires. GitHub Releases keeps every
+earlier release.
+
 Each tier archive contains only the feeds of its tier, so a consumer loads the
 tiers it wants to allow or label. The complete archive contains the feeds of
 all tiers in one file, for consumers that filter by the tier and tags in each
@@ -207,7 +222,9 @@ update and release process addresses the following risks.
   permissive from specialist feeds (see [Tier levels](#tier-levels)).
 - **Tampered or inconsistent release.** Release ZIPs are reproducible and record
   the full `git-sha` in `meta.json`, and release assets are checked against
-  local digests before publishing (see `RELEASE.md`).
+  local digests before publishing. The stable URLs are updated only from
+  GitHub's latest release, and their stored checksums are verified (see
+  `RELEASE.md`).
 
 **Data minimisation.** Provenance keeps the publisher's response headers but
 omits cookie-setting headers. The project fetches publisher lists only and

@@ -150,3 +150,20 @@ jobs:
           url=$(gh release view "$tag" --repo "$repo" --json url --jq .url)
           echo "$url"
           echo "Published [$tag]($url) for \`$sha\`." >> "$GITHUB_STEP_SUMMARY"
+
+      # Replace the ZIPs at the stable URLs. Also runs when the GitHub release
+      # was already published, so a rerun completes an interrupted upload.
+      # Only GitHub's latest release is uploaded, so a rerun for an older
+      # commit cannot replace newer files.
+      - name: Upload to Bunny Storage
+        env:
+          BUNNY_STORAGE_KEY: ${{ secrets.BUNNY_STORAGE_KEY }}
+        run: |
+          set -euo pipefail
+          latest=$(gh api "repos/$repo/releases/latest" --jq .tag_name)
+          if [[ $latest != "$tag" ]]; then
+            echo "$tag is not the latest release ($latest); skipping."
+            exit 0
+          fi
+          bash bunny-upload.sh
+          echo "Uploaded $tag to https://storage.sensepitch.org/." >> "$GITHUB_STEP_SUMMARY"
