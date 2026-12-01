@@ -55,7 +55,7 @@ jobs:
           printf 'sha=%s\ntag=%s\n' "$sha" "$tag" >> "$GITHUB_ENV"
 
       # List the lists changed since the latest published release, each linked
-      # to its update commit. The first release lists every list commit.
+      # to its update commit. The first release just says "Initial release."
       - name: Write the release notes
         run: |
           set -euo pipefail

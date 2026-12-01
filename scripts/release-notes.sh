@@ -2,7 +2,7 @@
 # Print Markdown release notes for <commit>: one line per list changed since
 # <previous> with its new, removed and unmodified prefixes between the two
 # commits, linked to each commit that changed it on GitHub.
-# Without <previous>, every list counts as new.
+# Without <previous>, the notes say "Initial release." instead.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 if (( $# < 2 || $# > 3 )); then
@@ -81,13 +81,15 @@ for archive in tier1 tier2 tier3 complete; do
   echo "- https://data.sensepitch.org/sensepitch-known-crawlers-$archive.zip"
 done
 echo
+if [[ -z $previous ]]; then
+  echo 'Initial release.'
+  exit 0
+fi
 echo '## Updated lists'
 echo
 if [[ -z $changes ]]; then
   echo 'No list changed since the previous release.'
-elif [[ -n $previous ]]; then
+else
   printf '%s\nCompare: https://github.com/%s/compare/%s...%s\n' \
     "$changes" "$repo" "$previous" "$commit"
-else
-  printf '%s' "$changes"
 fi
