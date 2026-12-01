@@ -52,8 +52,8 @@ where a publisher documents it, reverse DNS verification.
   such as `search-engine-crawler`, `ai-search-crawler`, `ai-training-crawler`,
   `seo-tool`, `monitor`, `webhook` or `cdn`, plus a tier from 1 to 3, so
   consumers can decide how permissive to be (see [Tier levels](#tier-levels)).
-- **Ready to deploy.** Each tier is released as a reproducible ZIP for edge
-  proxies (see [Release format](#release-format)).
+- **Ready to deploy.** Each tier, and all feeds together, is released as a
+  reproducible ZIP for edge proxies (see [Release format](#release-format)).
 
 ## Data format
 
@@ -88,25 +88,30 @@ serve their lists in this format, and infrastructure tooling understands it.
 Releases are published on
 [GitHub Releases](https://github.com/sensepitch/sensepitch-known-crawlers/releases)
 with tags such as `2026.11.26.19` (date and hour of the commit). Each release
-contains three ZIP archives, one per tier:
+contains four ZIP archives, one per tier and one with every feed:
 
 - `sensepitch-known-crawlers-tier1.zip`
 - `sensepitch-known-crawlers-tier2.zip`
 - `sensepitch-known-crawlers-tier3.zip`
+- `sensepitch-known-crawlers-complete.zip`
 
-Each archive contains only the feeds of its tier, so a consumer loads the
-tiers it wants to allow or label. Feeds keep their own prefixes, so an IP can
-match several feeds in one or more tiers.
+Each tier archive contains only the feeds of its tier, so a consumer loads the
+tiers it wants to allow or label. The complete archive contains the feeds of
+all tiers in one file, for consumers that filter by the tier and tags in each
+feed's `info` file. Feeds keep their own prefixes, so an IP can match several
+feeds in one or more tiers.
 
 ```
 meta.json
+LICENSE                          # the data license, same bytes as LICENSE-DATA
 lists/<vendor>/<listname>.json   # the list, same bytes as in lists/
 info/<vendor>/<listname>.json    # metadata for the list
 ```
 
 `meta.json` identifies the snapshot: the archive format `version`
 (currently 1), the `tier`, the full `git-sha` of the commit and
-`last-modified`, that commit's time in UTC.
+`last-modified`, that commit's time in UTC. The complete archive's
+`meta.json` has no `tier`.
 
 ```json
 {
@@ -200,7 +205,7 @@ update and release process addresses the following risks.
 - **Over-broad ranges.** Shared feeds are typed `mixed-pool`, company-wide
   ranges are scoped to the services they describe, and tiers separate
   permissive from specialist feeds (see [Tier levels](#tier-levels)).
-- **Tampered or inconsistent release.** Tier ZIPs are reproducible and record
+- **Tampered or inconsistent release.** Release ZIPs are reproducible and record
   the full `git-sha` in `meta.json`, and release assets are checked against
   local digests before publishing (see `RELEASE.md`).
 
@@ -362,12 +367,14 @@ To commit a local run the same way, use
 
 ## Building releases
 
-Run `bash release.sh` to build all three tier archives from the saved lists
-and registry, in the format described in [Release format](#release-format).
+Run `bash release.sh` to build the three tier archives and the complete
+archive from the saved lists and registry, in the format described in
+[Release format](#release-format).
 
 - `output/sensepitch-known-crawlers-tier1.zip`
 - `output/sensepitch-known-crawlers-tier2.zip`
 - `output/sensepitch-known-crawlers-tier3.zip`
+- `output/sensepitch-known-crawlers-complete.zip`
 
 The build packages the saved files in the working tree. Builds
 with the same HEAD, saved inputs, and compression toolchain produce
@@ -416,7 +423,7 @@ and updates are welcome.
 
 | Project | Coverage (as stated) | Access and formats | Updates | License |
 |---|---|---|---|---|
-| Sensepitch Known Crawlers | ~50 feeds, 30 publishers | Git repo, tier ZIPs; Google JSON | Every 6 hours | Apache-2.0 code, CC0 data |
+| Sensepitch Known Crawlers | ~50 feeds, 30 publishers | Git repo, tier and complete ZIPs; Google JSON | Every 6 hours | Apache-2.0 code, CC0 data |
 | [Verified Bots](https://verifiedbots.dev/) | 223 bots, 120 verifiable (August 2026) | Files and GitHub repo; JSON, `.ips`, RSS | Daily | MIT code, CC BY 4.0 data |
 | [ipverse bot-ip-blocks](https://github.com/ipverse/bot-ip-blocks) | Crawlers and uptime monitors | Git repo; own normalized JSON | — | CC0-1.0 |
 | [Trusted IPs whitelist](https://github.com/sefinek/trusted-ips-whitelist) | 39 services | Git repo; TXT, CSV, JSON | Every 6 hours | MIT |
@@ -478,7 +485,7 @@ project (see [Credits](#credits)).
   crawlers, search crawlers, user-triggered fetchers and other services (see
   [Tier levels](#tier-levels)).
 - **Matches keep their source.** Each publisher feed stays a separate list,
-  and the tier ZIPs carry each feed's vendor, list name, tier and types. An IP
+  and the release ZIPs carry each feed's vendor, list name, tier and types. An IP
   that appears in several feeds matches all of them, so a proxy can tell, for
   example, Google's crawlers from its user-triggered fetchers instead of
   checking one merged allowlist.

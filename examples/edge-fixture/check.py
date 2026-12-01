@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Check that expectations.json matches the prefixes in the fixture ZIPs."""
+"""Check that expectations.json matches the prefixes in the fixture ZIPs.
+
+The tier ZIPs and the complete ZIP are checked separately and must both match."""
 import ipaddress
 import json
 import sys
@@ -9,18 +11,25 @@ from zipfile import ZipFile
 FIXTURE = Path(__file__).resolve().parent
 
 
-def load_feeds(directory):
+def read_feeds(path):
     feeds = []
-    for tier in (1, 2, 3):
-        with ZipFile(directory / f"sensepitch-known-crawlers-tier{tier}.zip") as archive:
-            for name in archive.namelist():
-                if not name.startswith("lists/"):
-                    continue
-                vendor, listname = name[len("lists/"):-len(".json")].split("/")
-                prefixes = json.loads(archive.read(name))["prefixes"]
-                networks = [ipaddress.ip_network(next(iter(p.values()))) for p in prefixes]
-                feeds.append(({"vendor": vendor, "listname": listname, "tier": tier}, networks))
+    with ZipFile(path) as archive:
+        for name in archive.namelist():
+            if not name.startswith("lists/"):
+                continue
+            info = json.loads(archive.read("info/" + name[len("lists/"):]))
+            prefixes = json.loads(archive.read(name))["prefixes"]
+            networks = [ipaddress.ip_network(next(iter(p.values()))) for p in prefixes]
+            feed = {"vendor": info["vendor"], "listname": info["listname"], "tier": info["tier"]}
+            feeds.append((feed, networks))
     return feeds
+
+
+def load_feeds(directory):
+    tiers = [feed for tier in (1, 2, 3)
+             for feed in read_feeds(directory / f"sensepitch-known-crawlers-tier{tier}.zip")]
+    complete = read_feeds(directory / "sensepitch-known-crawlers-complete.zip")
+    return {"tier ZIPs": tiers, "complete ZIP": complete}
 
 
 def matches(feeds, ip):
@@ -31,14 +40,15 @@ def matches(feeds, ip):
 
 
 def main(directory):
-    feeds = load_feeds(directory)
+    sets = load_feeds(directory)
     expected = json.loads((FIXTURE / "expectations.json").read_text())
     failed = False
-    for case in expected:
-        actual = matches(feeds, case["ip"])
-        if actual != case["matches"]:
-            print(f"{case['ip']}: expected {case['matches']}, got {actual}", file=sys.stderr)
-            failed = True
+    for label, feeds in sets.items():
+        for case in expected:
+            actual = matches(feeds, case["ip"])
+            if actual != case["matches"]:
+                print(f"{label}: {case['ip']}: expected {case['matches']}, got {actual}", file=sys.stderr)
+                failed = True
     return 1 if failed else 0
 
 

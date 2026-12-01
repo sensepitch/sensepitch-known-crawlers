@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build one edge proxy ZIP per tier under output/.
+# Build one edge proxy ZIP per tier and a complete ZIP under output/.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 if (( $# )); then

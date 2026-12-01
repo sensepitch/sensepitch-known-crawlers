@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Package saved lists and their registry metadata for the edge proxy."""
+"""Package saved lists and their registry metadata for the edge proxy.
+
+Builds one ZIP per tier and a complete ZIP with every feed."""
 import datetime
 import ipaddress
 import json
@@ -14,6 +16,9 @@ import yaml
 from registry import TYPES_FILE, entry_paths, load_entry, load_types
 
 TIERS = (1, 2, 3)
+COMPLETE = "complete"
+ARCHIVES = (*TIERS, COMPLETE)
+DATA_LICENSE = "LICENSE-DATA"
 PREFIX_FAMILIES = {"ipv4Prefix": 4, "ipv6Prefix": 6}
 
 
@@ -34,7 +39,7 @@ def read_list(path):
 
 
 def collect_lists(registry, paths, known_types):
-    tiers = {tier: [] for tier in TIERS}
+    archives = {archive: [] for archive in ARCHIVES}
     invalid = False
     for path in paths:
         try:
@@ -55,8 +60,14 @@ def collect_lists(registry, paths, known_types):
             continue
         vendor, listname = name.split("/")
         info = {"vendor": vendor, "listname": listname, "tier": entry["tier"], "tags": entry["types"]}
-        tiers[entry["tier"]].append((name, data, info))
-    return None if invalid else tiers
+        archives[entry["tier"]].append((name, data, info))
+        archives[COMPLETE].append((name, data, info))
+    return None if invalid else archives
+
+
+def archive_name(archive):
+    suffix = COMPLETE if archive == COMPLETE else f"tier{archive}"
+    return f"sensepitch-known-crawlers-{suffix}.zip"
 
 
 def commit_metadata():
@@ -81,9 +92,10 @@ def json_bytes(data):
     return (json.dumps(data, indent=2) + "\n").encode("utf-8")
 
 
-def write_archive(path, feeds, metadata):
+def write_archive(path, feeds, metadata, license_text):
     with zipfile.ZipFile(path, "x") as archive:
         write_member(archive, "meta.json", json_bytes(metadata))
+        write_member(archive, "LICENSE", license_text)
         for name, data, info in feeds:
             write_member(archive, f"lists/{name}.json", data)
             write_member(archive, f"info/{name}.json", json_bytes(info))
@@ -99,23 +111,28 @@ def main(registry, output):
     except (OSError, ValueError, yaml.YAMLError) as exc:
         print(f"{registry / TYPES_FILE}: {exc}", file=sys.stderr)
         return 1
-    tiers = collect_lists(registry, paths, known_types)
-    if tiers is None:
+    feeds = collect_lists(registry, paths, known_types)
+    if feeds is None:
         return 1
+    # The lists are released under the data license, shipped as LICENSE in every archive.
+    license_text = Path(DATA_LICENSE).read_bytes()
     commit = commit_metadata()
+    # The complete archive has no tier; each info file carries its feed's tier.
+    metadata = {tier: {"version": 1, "tier": tier, **commit} for tier in TIERS}
+    metadata[COMPLETE] = {"version": 1, **commit}
 
     output.mkdir(parents=True, exist_ok=True)
-    destinations = {tier: output / f"sensepitch-known-crawlers-tier{tier}.zip" for tier in TIERS}
+    destinations = {archive: output / archive_name(archive) for archive in ARCHIVES}
     for destination in destinations.values():
         if destination.is_dir():
             raise IsADirectoryError(f"{destination}: expected a ZIP file")
     with TemporaryDirectory(dir=output) as staging:
-        staged = {tier: Path(staging) / destination.name for tier, destination in destinations.items()}
-        for tier in TIERS:
-            write_archive(staged[tier], tiers[tier], {"version": 1, "tier": tier, **commit})
-        for tier in TIERS:
-            staged[tier].replace(destinations[tier])
-            print(f"{destinations[tier]}: {len(tiers[tier])} lists")
+        staged = {archive: Path(staging) / destination.name for archive, destination in destinations.items()}
+        for archive in ARCHIVES:
+            write_archive(staged[archive], feeds[archive], metadata[archive], license_text)
+        for archive in ARCHIVES:
+            staged[archive].replace(destinations[archive])
+            print(f"{destinations[archive]}: {len(feeds[archive])} lists")
     return 0
 
 

@@ -1,4 +1,4 @@
-# Publish the tier ZIPs to GitHub
+# Publish the release ZIPs to GitHub
 
 Run these commands in Bash from the repository root. Use a clean checkout of `main` at the commit you want to publish, already pushed to GitHub. You need Python 3 with PyYAML, `jq`, `sha256sum`, and an authenticated GitHub CLI with write access to the repository.
 
@@ -11,7 +11,7 @@ set -euo pipefail
 repo=sensepitch/sensepitch-known-crawlers
 sha=$(git rev-parse HEAD)
 tag=$(git show -s --format=%cd --date=format:%Y.%m.%d.%H "$sha")
-assets=(output/sensepitch-known-crawlers-tier{1,2,3}.zip)
+assets=(output/sensepitch-known-crawlers-{tier1,tier2,tier3,complete}.zip)
 
 test -z "$(git status --porcelain)"
 test "$(gh api "repos/$repo/branches/main" --jq .commit.sha)" = "$sha"
@@ -31,11 +31,11 @@ jq -e --arg ref "refs/tags/$tag" 'all(.[]; .ref != $ref)' <<< "$refs"
 
 gh release create "$tag" "${assets[@]}" --repo "$repo" --target "$sha" \
   --title "Crawler IP lists $tag" \
-  --notes 'Crawler and service IP lists packaged as three tier ZIPs for edge proxies.' \
+  --notes 'Crawler and service IP lists packaged as three tier ZIPs and a complete ZIP for edge proxies.' \
   --draft
 ```
 
-If the upload was interrupted, use `gh release view "$tag" --repo "$repo" --json isDraft,targetCommitish,assets` to confirm the draft targets `$sha` and identify missing assets. Upload each missing ZIP with `gh release upload "$tag" "output/<filename>" --repo "$repo"`, substituting its filename. If an uploaded ZIP has the wrong digest, replace that asset in the confirmed draft with the same command and `--clobber`, then recheck all three.
+If the upload was interrupted, use `gh release view "$tag" --repo "$repo" --json isDraft,targetCommitish,assets` to confirm the draft targets `$sha` and identify missing assets. Upload each missing ZIP with `gh release upload "$tag" "output/<filename>" --repo "$repo"`, substituting its filename. If an uploaded ZIP has the wrong digest, replace that asset in the confirmed draft with the same command and `--clobber`, then recheck all four.
 
 ## Verify and publish
 
@@ -58,7 +58,7 @@ done
 gh release edit "$tag" --repo "$repo" --draft=false --latest
 ```
 
-Confirm the published tag, download the three assets into a temporary directory, and compare them with the originals.
+Confirm the published tag, download the four assets into a temporary directory, and compare them with the originals.
 
 ```bash
 test "$(gh api "repos/$repo/git/ref/tags/$tag" --jq .object.sha)" = "$sha"
@@ -66,7 +66,7 @@ test "$(gh api "repos/$repo/git/ref/tags/$tag" --jq .object.sha)" = "$sha"
   downloads=$(mktemp -d)
   trap 'rm -r -- "$downloads"' EXIT
   gh release download "$tag" --repo "$repo" --dir "$downloads" \
-    --pattern 'sensepitch-known-crawlers-tier[123].zip'
+    --pattern 'sensepitch-known-crawlers-*.zip'
   for file in "${assets[@]}"; do
     cmp "$file" "$downloads/${file##*/}"
   done

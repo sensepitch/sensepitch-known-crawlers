@@ -18,7 +18,7 @@ setup_case() {
   CASE_DIR=$(mktemp -d)
   trap 'rm -rf "$CASE_DIR"' EXIT
   mkdir -p "$CASE_DIR/repo/lib" "$CASE_DIR/bin"
-  cp "$ROOT/update.sh" "$ROOT/release.sh" "$ROOT/commit-updates.sh" "$CASE_DIR/repo/"
+  cp "$ROOT/update.sh" "$ROOT/release.sh" "$ROOT/commit-updates.sh" "$ROOT/LICENSE-DATA" "$CASE_DIR/repo/"
   cp "$ROOT/lib/iplist.py" "$ROOT/lib/registry.py" "$ROOT/lib/release.py" "$CASE_DIR/repo/lib/"
   export MOCK_CERT="$CASE_DIR/cert.pem"
   openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -noenc \
@@ -771,7 +771,7 @@ t_release() {
   init_release_head
   printf '0\n' > provenance/one/good.failure
   bash release.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"
-  assert_eq $'output/sensepitch-known-crawlers-tier1.zip: 1 lists\noutput/sensepitch-known-crawlers-tier2.zip: 0 lists\noutput/sensepitch-known-crawlers-tier3.zip: 1 lists' "$(cat "$CASE_DIR/stdout")"
+  assert_eq $'output/sensepitch-known-crawlers-tier1.zip: 1 lists\noutput/sensepitch-known-crawlers-tier2.zip: 0 lists\noutput/sensepitch-known-crawlers-tier3.zip: 1 lists\noutput/sensepitch-known-crawlers-complete.zip: 2 lists' "$(cat "$CASE_DIR/stdout")"
   grep -Fq 'Warning: two/fail has never been retrieved, skipped' "$CASE_DIR/stderr"
   grep -Fq 'Warning: one/good retrieval failing since 1970-01-01T00:00:00Z, including the saved list' "$CASE_DIR/stderr"
   python3 - "$(git rev-parse HEAD)" <<'CHECK'
@@ -785,7 +785,24 @@ expected = {1: ("one", "good", ["search-engine-crawler"]), 2: None,
 output = Path("output")
 assert {path.name for path in output.iterdir()} == {
     f"sensepitch-known-crawlers-tier{tier}.zip" for tier in expected
-}
+} | {"sensepitch-known-crawlers-complete.zip"}
+with ZipFile(output / "sensepitch-known-crawlers-complete.zip") as archive:
+    assert archive.testzip() is None
+    assert json.loads(archive.read("meta.json")) == {
+        "version": 1, "git-sha": sys.argv[1], "last-modified": "2002-03-04T07:06:07Z",
+    }
+    feeds = [(tier, feed) for tier, feed in expected.items() if feed is not None]
+    assert archive.read("LICENSE") == Path("LICENSE-DATA").read_bytes()
+    assert archive.namelist() == ["meta.json", "LICENSE"] + [
+        f"{kind}/{vendor}/{listname}.json"
+        for _, (vendor, listname, _) in feeds for kind in ("lists", "info")
+    ]
+    for tier, (vendor, listname, tags) in feeds:
+        list_path = f"lists/{vendor}/{listname}.json"
+        assert archive.read(list_path) == Path(list_path).read_bytes()
+        assert json.loads(archive.read(f"info/{vendor}/{listname}.json")) == dict(
+            vendor=vendor, listname=listname, tier=tier, tags=tags
+        )
 for tier, feed in expected.items():
     with ZipFile(output / f"sensepitch-known-crawlers-tier{tier}.zip") as archive:
         assert archive.testzip() is None
@@ -793,13 +810,14 @@ for tier, feed in expected.items():
             "version": 1, "tier": tier, "git-sha": sys.argv[1],
             "last-modified": "2002-03-04T07:06:07Z",
         }
+        assert archive.read("LICENSE") == Path("LICENSE-DATA").read_bytes()
         if feed is None:
-            assert archive.namelist() == ["meta.json"]
+            assert archive.namelist() == ["meta.json", "LICENSE"]
             continue
         vendor, listname, tags = feed
         list_path = f"lists/{vendor}/{listname}.json"
         info_path = f"info/{vendor}/{listname}.json"
-        assert sorted(archive.namelist()) == [info_path, list_path, "meta.json"]
+        assert archive.namelist() == ["meta.json", "LICENSE", list_path, info_path]
         assert archive.read(list_path) == Path(list_path).read_bytes()
         assert json.loads(archive.read(info_path)) == dict(
             vendor=vendor, listname=listname, tier=tier, tags=tags
@@ -823,8 +841,16 @@ t_release_rebuild() {
   sed -i 's/tier: 1/tier: 2/' registry/one/good.yaml
   bash release.sh
   unzip -p "$tier2" lists/one/good.json | cmp - lists/one/good.json
-  python3 -c 'import sys, zipfile; assert zipfile.ZipFile(sys.argv[1]).namelist() == ["meta.json"]' "$tier1"
+  unzip -p output/sensepitch-known-crawlers-complete.zip info/one/good.json | jq -e '.tier == 2' > /dev/null
+  python3 -c 'import sys, zipfile; assert zipfile.ZipFile(sys.argv[1]).namelist() == ["meta.json", "LICENSE"]' "$tier1"
   cp -r output "$CASE_DIR/previous"
+  mv LICENSE-DATA "$CASE_DIR/LICENSE-DATA"
+  if bash release.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"; then
+    fail 'release without data license unexpectedly built'
+  fi
+  grep -Fq 'LICENSE-DATA' "$CASE_DIR/stderr"
+  diff -r "$CASE_DIR/previous" output
+  mv "$CASE_DIR/LICENSE-DATA" LICENSE-DATA
   printf '%s\n' '{"prefixes":[{"ipv6Prefix":"192.0.2.0/24"}]}' > lists/one/good.json
   if bash release.sh > "$CASE_DIR/stdout" 2> "$CASE_DIR/stderr"; then
     fail 'invalid list unexpectedly released'
@@ -839,14 +865,15 @@ t_edge_fixture() {
   trap 'rm -rf "$CASE_DIR"' EXIT
   mkdir -p "$CASE_DIR/repo/lib" "$CASE_DIR/repo/examples"
   cp "$ROOT/lib/release.py" "$ROOT/lib/registry.py" "$CASE_DIR/repo/lib/"
+  cp "$ROOT/LICENSE-DATA" "$CASE_DIR/repo/"
   cp -r "$ROOT/examples/edge-fixture" "$CASE_DIR/repo/examples/"
   local fixture=$CASE_DIR/repo/examples/edge-fixture
   rm "$fixture"/*.zip
   (cd "$CASE_DIR" && bash "$fixture/build.sh") > /dev/null
-  local tier
-  for tier in 1 2 3; do
-    cmp "$ROOT/examples/edge-fixture/sensepitch-known-crawlers-tier$tier.zip" \
-      "$fixture/sensepitch-known-crawlers-tier$tier.zip"
+  local archive
+  for archive in tier1 tier2 tier3 complete; do
+    cmp "$ROOT/examples/edge-fixture/sensepitch-known-crawlers-$archive.zip" \
+      "$fixture/sensepitch-known-crawlers-$archive.zip"
   done
   python3 -I "$fixture/check.py"
 }

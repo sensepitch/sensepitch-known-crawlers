@@ -27,12 +27,15 @@ The feeds cover multiple tags, IPv4-only and IPv6-only lists, host routes
 
 ## Files
 
-- `sensepitch-known-crawlers-tier{1,2,3}.zip`: the fixture in the release
+- `sensepitch-known-crawlers-tier{1,2,3}.zip` and
+  `sensepitch-known-crawlers-complete.zip`: the fixture in the release
   format (see the main README). `meta.json` has a fixed `git-sha` and
-  `last-modified` of `2026-01-01T00:00:00Z`.
+  `last-modified` of `2026-01-01T00:00:00Z`. `LICENSE` is the repository's
+  `LICENSE-DATA`.
 - `expectations.json`: test addresses with every feed they match, sorted by
   tier, vendor and list name. An empty `matches` means no feed matches.
   Addresses are matched as given; IPv4-mapped IPv6 addresses are not covered.
+  They hold for the three tier ZIPs together and for the complete ZIP alone.
 - `registry/` and `lists/`: the source of the ZIPs, in the same layout as the
   repository root.
 
