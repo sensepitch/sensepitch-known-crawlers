@@ -454,6 +454,7 @@ and updates are welcome.
 |---|---|---|---|---|
 | Sensepitch Known Crawlers | ~50 feeds, 30 publishers | Git repo, tier and complete ZIPs; Google JSON | Every 6 hours | Apache-2.0 code, CC0 data |
 | [Verified Bots](https://verifiedbots.dev/) | 223 bots, 120 verifiable (August 2026) | Files and GitHub repo; JSON, `.ips`, RSS | Daily | MIT code, CC BY 4.0 data |
+| [Cloudflare Radar Bots Directory](https://radar.cloudflare.com/bots/directory) | Verified bots and signed agents; user agents only, no IP ranges | Web directory; Radar API (token) JSON or CSV | — | CC BY-NC 4.0 (Radar API data) |
 | [ipverse bot-ip-blocks](https://github.com/ipverse/bot-ip-blocks) | Crawlers and uptime monitors | Git repo; own normalized JSON | — | CC0-1.0 |
 | [Trusted IPs whitelist](https://github.com/sefinek/trusted-ips-whitelist) | 39 services | Git repo; TXT, CSV, JSON | Every 6 hours | MIT |
 | [GoodBots](https://github.com/AnTheMaker/GoodBots) | 27 services | Git repo; CIDR `.ips` text | Daily | — |
@@ -469,6 +470,7 @@ and updates are welcome.
 |---|---|---|---|---|
 | Sensepitch Known Crawlers | Yes | Yes | Types and policy tiers 1–3 | Per publisher feed, e.g. `google/common-crawlers`; no merged list |
 | Verified Bots | Yes | — | 10 categories; verifiability tiers 1–3 | Per bot; also `all.json`, per category and per tier |
+| Cloudflare Radar Bots Directory | — (operator submissions, verified by Cloudflare) | — | ~12 categories; verification status; direct vs intermediary access | Per bot |
 | ipverse bot-ip-blocks | Yes | — | Crawlers vs monitoring; `ip_list_authoritative` flag | Per service within two dataset files |
 | Trusted IPs whitelist | Mostly; some via RIPEstat/RADB or custom lists | — | 5 categories (crawlers, AI, monitoring, infrastructure, payments) | Per service; also merged overall and per category |
 | GoodBots | — | — | Per-service files | Per service; also merged `all.ips` |
@@ -484,6 +486,7 @@ and updates are welcome.
 |---|---|---|
 | Sensepitch Known Crawlers | Source and final URL, time, peer IP, TLS leaf certificate, headers | Rejects empty, malformed and ≥50% coverage drops; keeps last valid data |
 | Verified Bots | — | Sanity checks, diff alarm, last-known-good fallback |
+| Cloudflare Radar Bots Directory | — | — |
 | ipverse bot-ip-blocks | Source URL, last change, generation time | Failed fetches emit empty arrays |
 | Trusted IPs whitelist | — | — |
 | GoodBots | — | — |
@@ -501,6 +504,12 @@ rendered, so its row is based on the author's
 tiers describe how reliably a bot can be verified, whereas the tiers here
 describe how permissively a service should be treated. GoodBots inspired this
 project (see [Credits](#credits)).
+
+The Cloudflare Radar Bots Directory lists bots by operator, category and
+user-agent pattern but publishes no IP ranges. This project uses it only to
+discover new crawlers (see [Regular checks](#regular-checks)). Its directory
+page refused automated access, so its row is based on the Radar API
+documentation (checked 2026-12-02).
 
 ### What sets this project apart
 
