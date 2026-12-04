@@ -1,8 +1,8 @@
 {
   "source_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
   "final_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
-  "fetched_at": "2026-12-01T02:24:56Z",
-  "connected_peer_ip": "142.251.185.139",
+  "fetched_at": "2026-12-04T08:00:23Z",
+  "connected_peer_ip": "142.250.73.110",
   "proxy_used": false,
   "tls_certificate": {
     "subject": "CN=*.google.com",
@@ -16,13 +16,13 @@
       "application/json"
     ],
     "last-modified": [
-      "Mon, 30 Nov 2026 15:46:32 GMT"
+      "Thu, 03 Dec 2026 15:56:46 GMT"
     ],
     "vary": [
       "Cookie"
     ],
     "content-security-policy": [
-      "base-uri 'self'; object-src 'none'; script-src 'strict-dynamic' 'unsafe-inline' https: http: 'nonce-RSRbwYDAwgQX5qM0K2IlEcuIVXtBp3' 'unsafe-eval'; frame-ancestors 'self' https://codeassist.google.com https://code-assist-free-tier.corp.google.com https://pay.google.com https://pay-merchant-console-autopush-qual.corp.google.com https://pay-merchant-console-dev.corp.google.com https://pay-merchant-console-preprod-qual.corp.google.com; report-uri https://csp.withgoogle.com/csp/devsite/v2"
+      "base-uri 'self'; object-src 'none'; script-src 'strict-dynamic' 'unsafe-inline' https: http: 'nonce-X2IZYqLSjh8j1QEIxycDmQ+I7qpNzi' 'unsafe-eval'; frame-ancestors 'self' https://codeassist.google.com https://code-assist-free-tier.corp.google.com https://pay.google.com https://pay-merchant-console-autopush-qual.corp.google.com https://pay-merchant-console-dev.corp.google.com https://pay-merchant-console-preprod-qual.corp.google.com; report-uri https://csp.withgoogle.com/csp/devsite/v2"
     ],
     "strict-transport-security": [
       "max-age=63072000; includeSubdomains; preload"
@@ -43,16 +43,16 @@
       "no-cache"
     ],
     "x-cloud-trace-context": [
-      "6d445e8c6875e92044c2dd7167ee3329"
+      "67ca373802d2ef038ea70775f5e7f9e0"
     ],
     "date": [
-      "Tue, 01 Dec 2026 02:24:56 GMT"
+      "Fri, 04 Dec 2026 08:00:23 GMT"
     ],
     "server": [
       "Google Frontend"
     ],
     "content-length": [
-      "74418"
+      "74145"
     ],
     "alt-svc": [
       "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
@@ -61,6 +61,6 @@
       "close"
     ]
   },
-  "size_bytes": 74418,
-  "body_sha256": "fb6bdc87ba03e6a746cbb35809a4e373090e985019d67dbab9d9fbe7a2fe3f86"
+  "size_bytes": 74145,
+  "body_sha256": "3b2fc59f2a2d0924de330434e68aa994cd55df352579403a5358ca87979de692"
 }
