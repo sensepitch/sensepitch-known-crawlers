@@ -1,0 +1,90 @@
+{
+  "source_url": "https://docs.censys.com/docs/opt-out-of-data-collection",
+  "final_url": "https://docs.censys.com/docs/opt-out-of-data-collection",
+  "fetched_at": "2026-12-07T01:02:29Z",
+  "connected_peer_ip": "104.16.241.118",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=docs.censys.com",
+    "issuer": "CN=WE1,O=Google Trust Services,C=US",
+    "not_before": "2026-10-20T06:52:17Z",
+    "not_after": "2027-01-18T07:52:15Z",
+    "sha256_fingerprint": "fcb9eda679fb532e932badc277d0fea0ad4e5848d4373c821ba09df49a6eaf51"
+  },
+  "headers": {
+    "date": [
+      "Mon, 07 Dec 2026 01:02:29 GMT"
+    ],
+    "content-type": [
+      "text/html; charset=utf-8"
+    ],
+    "transfer-encoding": [
+      "chunked"
+    ],
+    "connection": [
+      "close"
+    ],
+    "cf-ray": [
+      "a65f9ae7eaae1bed-PDX"
+    ],
+    "cf-cache-status": [
+      "HIT"
+    ],
+    "cache-control": [
+      "s-maxage=1800, stale-if-error=900"
+    ],
+    "content-language": [
+      "en"
+    ],
+    "link": [
+      "<https://docs.censys.com/.well-known/api-catalog>; rel=\"api-catalog\", <https://docs.censys.com>; rel=\"service-doc\", <https://docs.censys.com/.well-known/agent-skills/index.json>; rel=\"agent-skills\", </docs/opt-out-of-data-collection.md>; rel=\"alternate\"; type=\"text/markdown\", <https://cdn.readme.io>; rel=preconnect, <https://cdn.readme.io>; rel=dns-prefetch, <https://cdn.readme.io/public/hub/web/main.f377ea08de3f853acfda.css>; rel=preload; as=style, <https://cdn.readme.io/public/hub/web/Containers-EndUserContainer.38b21cb2fc47d84db966.css>; rel=preload; as=style, <https://cdn.readme.io/public/hub/web/ui-styles.6a902c437f5a7573480f.css>; rel=preload; as=style, <https://cdn.readme.io/public/hub/web/Header.5155d6aaa6d5d3e82551.css>; rel=preload; as=style, <https://cdn.readme.io/public/hub/web/Doc.8929e48495a5dac0de19.css>; rel=preload; as=style, <https://cdn.readme.io/public/hub/web/5286.5d24e59b82b3cfcd9859.css>; rel=preload; as=style, <https://cdn.readme.io/public/hub/web/components-AIDropdown.99bc192bac06a6bceec5.css>; rel=preload; as=style, <https://cdn.readme.io/public/hub/web/Footer.769aa3e9fc194cc963d9.css>; rel=preload; as=style"
+    ],
+    "server": [
+      "cloudflare"
+    ],
+    "strict-transport-security": [
+      "max-age=31536000; includeSubDomains"
+    ],
+    "vary": [
+      "Accept, Accept-Encoding"
+    ],
+    "rndr-id": [
+      "c0c1d8ac-26cb-45db"
+    ],
+    "server-timing": [
+      "mdx-render;dur=260.9;desc=\"renderMarkdown (no cache)\""
+    ],
+    "x-content-type-options": [
+      "nosniff"
+    ],
+    "x-dns-prefetch-control": [
+      "off"
+    ],
+    "x-download-options": [
+      "noopen"
+    ],
+    "x-frame-options": [
+      "Deny"
+    ],
+    "x-ratelimit-limit": [
+      "100"
+    ],
+    "x-ratelimit-remaining": [
+      "99"
+    ],
+    "x-ratelimit-reset": [
+      "1796605193"
+    ],
+    "x-render-origin-server": [
+      "Render"
+    ],
+    "x-xss-protection": [
+      "1; mode=block"
+    ],
+    "alt-svc": [
+      "h3=\":443\"; ma=86400"
+    ]
+  },
+  "size_bytes": 292667,
+  "body_sha256": "d2e56052885f7d52ecb876496266264d546c2d4c523725c4cea28dd497aefcac"
+}
