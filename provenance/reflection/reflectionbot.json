@@ -1,0 +1,87 @@
+{
+  "source_url": "https://reflection.ai/bot/ips.json",
+  "final_url": "https://reflection.ai/bot/ips.json",
+  "fetched_at": "2026-12-07T01:02:45Z",
+  "connected_peer_ip": "104.18.2.183",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=reflection.ai",
+    "issuer": "CN=WE1,O=Google Trust Services,C=US",
+    "not_before": "2026-10-24T00:20:33Z",
+    "not_after": "2027-01-22T01:20:30Z",
+    "sha256_fingerprint": "05db17449fdd3aaa578469de68e1f7765d4ce0dff8737488fcd42293e73b64f9"
+  },
+  "headers": {
+    "date": [
+      "Mon, 07 Dec 2026 01:02:45 GMT"
+    ],
+    "content-type": [
+      "application/json; charset=utf-8"
+    ],
+    "content-length": [
+      "171"
+    ],
+    "connection": [
+      "close"
+    ],
+    "accept-ranges": [
+      "bytes"
+    ],
+    "access-control-allow-origin": [
+      "*"
+    ],
+    "age": [
+      "190986"
+    ],
+    "cache-control": [
+      "public, max-age=0, must-revalidate"
+    ],
+    "content-disposition": [
+      "inline; filename=\"ips.json\""
+    ],
+    "content-security-policy": [
+      "frame-ancestors 'self'"
+    ],
+    "etag": [
+      "\"1c6f4aaa34835dd8e19469eb3e6ebde9\""
+    ],
+    "last-modified": [
+      "Fri, 04 Dec 2026 19:59:38 GMT"
+    ],
+    "permissions-policy": [
+      "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    ],
+    "referrer-policy": [
+      "strict-origin-when-cross-origin"
+    ],
+    "server": [
+      "cloudflare"
+    ],
+    "strict-transport-security": [
+      "max-age=63072000"
+    ],
+    "x-content-type-options": [
+      "nosniff"
+    ],
+    "x-frame-options": [
+      "SAMEORIGIN"
+    ],
+    "x-matched-path": [
+      "/bot/ips.json"
+    ],
+    "x-vercel-cache": [
+      "HIT"
+    ],
+    "x-vercel-id": [
+      "pdx1::jwlql-1796605365877-7ad8e291118f"
+    ],
+    "cf-cache-status": [
+      "DYNAMIC"
+    ],
+    "cf-ray": [
+      "a65f9b50af6eefb0-PDX"
+    ]
+  },
+  "size_bytes": 171,
+  "body_sha256": "0c8bf80b0261a674556a5c05f89e13ab6c70cebab4b2d62965eed9a339cf6407"
+}
