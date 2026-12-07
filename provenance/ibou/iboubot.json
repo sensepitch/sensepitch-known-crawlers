@@ -1,0 +1,24 @@
+{
+  "source_url": "https://ibou.io/iboubot-ip-ranges.json",
+  "final_url": "https://www.ibou.com/iboubot-ip-ranges.json",
+  "fetched_at": "2026-12-07T01:02:34Z",
+  "connected_peer_ip": "195.154.107.220",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=*.ibou.com",
+    "issuer": "CN=Sectigo Public Server Authentication CA DV R36,O=Sectigo Limited,C=GB",
+    "not_before": "2026-08-24T00:00:00Z",
+    "not_after": "2027-03-10T23:59:59Z",
+    "sha256_fingerprint": "9a50db58623e35626833992ee479fc26cf2b6c035cac15abc1914df89fdaba38"
+  },
+  "headers": {
+    "cache-control": [
+      "no-cache"
+    ],
+    "content-type": [
+      "application/json"
+    ]
+  },
+  "size_bytes": 127,
+  "body_sha256": "01e9af4d8b8dcb03191ce75d3ad39ab82ed1737bdf59298f999836a326953c86"
+}
