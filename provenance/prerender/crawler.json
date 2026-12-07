@@ -1,0 +1,84 @@
+{
+  "source_url": "https://ipranges.prerender.io/ipranges-all.txt",
+  "final_url": "https://ipranges.prerender.io/ipranges-all.txt",
+  "fetched_at": "2026-12-07T01:02:44Z",
+  "connected_peer_ip": "185.199.109.153",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=ipranges.prerender.io",
+    "issuer": "CN=YR1,O=Let's Encrypt,C=US",
+    "not_before": "2026-10-29T14:05:20Z",
+    "not_after": "2027-01-27T14:05:19Z",
+    "sha256_fingerprint": "790d3c385b7dd90b1c5ae16bac6629eaa58af39d38d5260e7d2dc41f8d41be41"
+  },
+  "headers": {
+    "connection": [
+      "close"
+    ],
+    "content-length": [
+      "128"
+    ],
+    "server": [
+      "GitHub.com"
+    ],
+    "content-type": [
+      "text/plain; charset=utf-8"
+    ],
+    "last-modified": [
+      "Thu, 29 Oct 2026 09:57:21 GMT"
+    ],
+    "access-control-allow-origin": [
+      "*"
+    ],
+    "etag": [
+      "\"6ae31881-80\""
+    ],
+    "expires": [
+      "Mon, 07 Dec 2026 01:12:44 GMT"
+    ],
+    "cache-control": [
+      "max-age=600"
+    ],
+    "x-proxy-cache": [
+      "MISS"
+    ],
+    "x-github-request-id": [
+      "32C2:F654C:BA257:141260:6B1605B4"
+    ],
+    "x-github-edge-region": [
+      "westus2"
+    ],
+    "accept-ranges": [
+      "bytes"
+    ],
+    "age": [
+      "0"
+    ],
+    "date": [
+      "Mon, 07 Dec 2026 01:02:44 GMT"
+    ],
+    "via": [
+      "1.1 varnish"
+    ],
+    "x-served-by": [
+      "cache-bfi-kbfi7400084-BFI"
+    ],
+    "x-cache": [
+      "MISS"
+    ],
+    "x-cache-hits": [
+      "0"
+    ],
+    "x-timer": [
+      "S1796605365.581330,VS0,VE93"
+    ],
+    "vary": [
+      "Accept-Encoding"
+    ],
+    "x-fastly-request-id": [
+      "f4ee5587780c02af4d27bf0824b4f8e973172ddb"
+    ]
+  },
+  "size_bytes": 128,
+  "body_sha256": "684863e65c377ded76c3e790caf6aa7081cd7fa9cf70e5bb485852b0dcd547de"
+}
