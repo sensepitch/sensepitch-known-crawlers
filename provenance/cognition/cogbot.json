@@ -1,0 +1,72 @@
+{
+  "source_url": "https://cognition.com/cogbot.json",
+  "final_url": "https://cognition.com/cogbot.json",
+  "fetched_at": "2026-12-07T01:02:29Z",
+  "connected_peer_ip": "64.239.109.1",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=cognition.com",
+    "issuer": "CN=YR2,O=Let's Encrypt,C=US",
+    "not_before": "2026-10-21T17:42:08Z",
+    "not_after": "2027-01-19T17:42:07Z",
+    "sha256_fingerprint": "790bc617d6ecb473ecc83b7ad1b815f827718768d391ca161b942682fabd7c9e"
+  },
+  "headers": {
+    "accept-ranges": [
+      "bytes"
+    ],
+    "access-control-allow-origin": [
+      "*"
+    ],
+    "age": [
+      "81347"
+    ],
+    "cache-control": [
+      "public, max-age=0, must-revalidate"
+    ],
+    "content-disposition": [
+      "inline; filename=\"cogbot.json\""
+    ],
+    "content-length": [
+      "120"
+    ],
+    "content-type": [
+      "application/json; charset=utf-8"
+    ],
+    "date": [
+      "Mon, 07 Dec 2026 01:02:29 GMT"
+    ],
+    "etag": [
+      "\"662c0f7d3d638eb517e5d0628269711f\""
+    ],
+    "last-modified": [
+      "Sun, 06 Dec 2026 02:26:42 GMT"
+    ],
+    "server": [
+      "Vercel"
+    ],
+    "strict-transport-security": [
+      "max-age=63072000"
+    ],
+    "x-content-type-options": [
+      "nosniff"
+    ],
+    "x-frame-options": [
+      "DENY"
+    ],
+    "x-matched-path": [
+      "/cogbot.json"
+    ],
+    "x-vercel-cache": [
+      "HIT"
+    ],
+    "x-vercel-id": [
+      "pdx1::p5fkn-1796605349583-967e3cf9cd08"
+    ],
+    "connection": [
+      "close"
+    ]
+  },
+  "size_bytes": 120,
+  "body_sha256": "3687a8e954d066a9860fe9214b76cac216758453eac331b251f23c8ab9be6226"
+}
