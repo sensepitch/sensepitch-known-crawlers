@@ -1,0 +1,73 @@
+{
+  "source_url": "https://www.qualified.com/legal/bot-ip-addresses",
+  "final_url": "https://www.qualified.com/legal/bot-ip-addresses",
+  "fetched_at": "2026-12-07T01:02:45Z",
+  "connected_peer_ip": "104.18.17.5",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=qualified.com",
+    "issuer": "CN=WE1,O=Google Trust Services,C=US",
+    "not_before": "2026-10-12T14:15:19Z",
+    "not_after": "2027-01-10T15:15:12Z",
+    "sha256_fingerprint": "b71133cf5728fcd74eff6eaad9c913f68d21a05c4fd9affb3676414f33e2c4be"
+  },
+  "headers": {
+    "date": [
+      "Mon, 07 Dec 2026 01:02:45 GMT"
+    ],
+    "content-type": [
+      "text/html; charset=utf-8"
+    ],
+    "transfer-encoding": [
+      "chunked"
+    ],
+    "connection": [
+      "close"
+    ],
+    "age": [
+      "120387"
+    ],
+    "cf-cache-status": [
+      "DYNAMIC"
+    ],
+    "x-wf-region": [
+      "us-east-1"
+    ],
+    "last-modified": [
+      "Sat, 05 Dec 2026 15:36:17 GMT"
+    ],
+    "link": [
+      "<https://cdn.prod.website-files.com>; rel=preconnect; crossorigin",
+      "<https://cdn.prod.website-files.com/5bf5b410e2ba0f030f3e22cd/css/qualified.webflow.shared.537c721d3.min.css>; rel=preload; as=style; crossorigin; integrity=\"sha384-U3xyHT0oJjyaGJvt0z1EuLNUNBOQ1OXN6nHYaa/5cPhdNPEz9eR+5C1w6lsLy7cH\"",
+      "<https://fonts.googleapis.com>; rel=preconnect",
+      "<https://fonts.gstatic.com>; rel=preconnect; crossorigin",
+      "<https://messenger-assets.qualified.com>; rel=preconnect; crossorigin"
+    ],
+    "server": [
+      "cloudflare"
+    ],
+    "surrogate-control": [
+      "max-age=432000"
+    ],
+    "surrogate-key": [
+      "main-prod-e35e30.qualified-website.com 5bf5b410e2ba0f030f3e22cd pageId:6466799bf13b4725d6117dcc 6466799bf13b4725d6117ca8 sp:03510821b970c962fcdb9c01090798be"
+    ],
+    "vary": [
+      "accept-encoding"
+    ],
+    "x-content-type-options": [
+      "nosniff"
+    ],
+    "x-envoy-upstream-service-time": [
+      "33"
+    ],
+    "x-lambda-id": [
+      "18900f9a-83e8-4d3d-8f4c-5f9a8816540b"
+    ],
+    "cf-ray": [
+      "a65f9b4a39691d57-PDX"
+    ]
+  },
+  "size_bytes": 221190,
+  "body_sha256": "b93ba8954765daadee5d7c2d74d1cd4adf7f4afade7d014b9d6ce343f70fe463"
+}
