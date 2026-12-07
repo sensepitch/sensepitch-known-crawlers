@@ -1,0 +1,84 @@
+{
+  "source_url": "https://help.qwant.com/wp-content/uploads/sites/latest/qwantbot.json",
+  "final_url": "https://help.qwant.com/hc/article_attachments/51147492481937",
+  "fetched_at": "2026-12-07T01:02:45Z",
+  "connected_peer_ip": "216.198.54.11",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=support.shadow.tech",
+    "issuer": "CN=YR1,O=Let's Encrypt,C=US",
+    "not_before": "2026-11-21T23:43:15Z",
+    "not_after": "2027-02-19T23:43:14Z",
+    "sha256_fingerprint": "057abecaf14010e4125dad016c92c95cfe7728020a6ce1234b1ef3ed99a69182"
+  },
+  "headers": {
+    "date": [
+      "Mon, 07 Dec 2026 01:02:45 GMT"
+    ],
+    "content-type": [
+      "application/json"
+    ],
+    "content-length": [
+      "137"
+    ],
+    "connection": [
+      "close"
+    ],
+    "server": [
+      "cloudflare"
+    ],
+    "nel": [
+      "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}"
+    ],
+    "cache-control": [
+      "max-age=300, public"
+    ],
+    "content-disposition": [
+      "attachment; filename=\"qwantbot.json\""
+    ],
+    "accept-ranges": [
+      "bytes"
+    ],
+    "last-modified": [
+      "Tue, 22 Sep 2026 12:53:33 GMT"
+    ],
+    "etag": [
+      "\"98ef9d21245eb0357d8bec098bc39d9c\""
+    ],
+    "x-amz-version-id": [
+      "llrdorPMTkmuPJDpBBKDmWJwCy_q1H4A"
+    ],
+    "x-amz-server-side-encryption": [
+      "AES256"
+    ],
+    "x-amz-replication-status": [
+      "COMPLETED"
+    ],
+    "x-zendesk-zorg": [
+      "yes"
+    ],
+    "x-request-id": [
+      "a523356ec99a07f2-DUB"
+    ],
+    "access-control-allow-origin": [
+      "*"
+    ],
+    "x-robots-tag": [
+      "none, noarchive"
+    ],
+    "x-content-type-options": [
+      "nosniff"
+    ],
+    "cf-cache-status": [
+      "HIT"
+    ],
+    "report-to": [
+      "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=dePNWb%2FnIO2Hez6ut9JRxl3nuRR88MiHjZSc2FKJuBLlJzQkI1B1DUReN6xcWLdPTZs%2BbaE6%2FQdAlsmN7Ddt7hL%2B%2FwwzmUHG6GtxJY9mW3LPgRVnfSaUi4SJWIaTNBjl\"}]}"
+    ],
+    "cf-ray": [
+      "a65f9b4f5b6e1889-SEA"
+    ]
+  },
+  "size_bytes": 137,
+  "body_sha256": "9c8c93bac944b5e1b138aec89207147f38915b18138f8e359184a4e3b414e492"
+}
