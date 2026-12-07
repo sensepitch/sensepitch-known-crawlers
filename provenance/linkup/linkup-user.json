@@ -1,0 +1,69 @@
+{
+  "source_url": "https://www.linkup.so/linkup-user-ips.txt",
+  "final_url": "https://www.linkup.so/linkup-user-ips.txt",
+  "fetched_at": "2026-12-07T01:02:37Z",
+  "connected_peer_ip": "216.150.16.193",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=www.linkup.so",
+    "issuer": "CN=YR1,O=Let's Encrypt,C=US",
+    "not_before": "2026-11-11T00:43:34Z",
+    "not_after": "2027-02-09T00:43:33Z",
+    "sha256_fingerprint": "86e6bbe42fa08d12edac710d8ac91481e22fec31375608c5bd68be8b03b35409"
+  },
+  "headers": {
+    "accept-ranges": [
+      "bytes"
+    ],
+    "access-control-allow-origin": [
+      "*"
+    ],
+    "age": [
+      "30572"
+    ],
+    "cache-control": [
+      "public, max-age=0, must-revalidate"
+    ],
+    "content-disposition": [
+      "inline; filename=\"linkup-user-ips.txt\""
+    ],
+    "content-length": [
+      "52"
+    ],
+    "content-type": [
+      "text/plain; charset=utf-8"
+    ],
+    "date": [
+      "Mon, 07 Dec 2026 01:02:37 GMT"
+    ],
+    "etag": [
+      "\"0a67aa0d06f6bc5384cf03601c687dc1\""
+    ],
+    "last-modified": [
+      "Sun, 06 Dec 2026 16:33:04 GMT"
+    ],
+    "link": [
+      "</llms.txt>; rel=\"describedby\""
+    ],
+    "server": [
+      "Vercel"
+    ],
+    "strict-transport-security": [
+      "max-age=63072000"
+    ],
+    "x-matched-path": [
+      "/linkup-user-ips.txt"
+    ],
+    "x-vercel-cache": [
+      "HIT"
+    ],
+    "x-vercel-id": [
+      "pdx1::vkfm4-1796605357363-d749783383f0"
+    ],
+    "connection": [
+      "close"
+    ]
+  },
+  "size_bytes": 52,
+  "body_sha256": "668289e607ac70d28489d6bbab4fc0ef176109da1f1a0ad6f916410c67d8d6e3"
+}
