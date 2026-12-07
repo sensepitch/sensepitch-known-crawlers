@@ -18,6 +18,8 @@ OPTIONAL_FIELDS = {"volatile_raw"}
 FORMATS = {
     "json", "json-sanitised", "text", "json-array", "fastly", "ahrefs",
     "amazon-html", "marginalia-html", "semrush-html", "you-html", "sail",
+    "zutrix", "oniroco", "kagi-html", "icc-html", "qualified-html", "karla-html",
+    "siteimprove-html", "oncrawl-html", "dataforseo-html", "botify-html", "censys-html",
 }
 
 

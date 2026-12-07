@@ -1,0 +1,6 @@
+download_url: https://help.qwant.com/wp-content/uploads/sites/latest/qwantbot.json
+info_url: https://help.qwant.com/bot/
+format: json-sanitised
+types:
+  - search-engine-crawler
+tier: 2

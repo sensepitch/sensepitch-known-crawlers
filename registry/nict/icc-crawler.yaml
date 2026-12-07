@@ -1,0 +1,6 @@
+download_url: https://ucri.nict.go.jp/en/icccrawler/
+info_url: https://ucri.nict.go.jp/en/icccrawler/
+format: icc-html
+types:
+  - dataset-crawler
+tier: 3

@@ -1,0 +1,6 @@
+download_url: https://app.keenable.ai/bot/keenablebot.json
+info_url: https://docs.keenable.ai/crawlers
+format: json
+types:
+  - ai-search-crawler
+tier: 1

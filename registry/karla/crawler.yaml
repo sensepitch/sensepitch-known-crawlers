@@ -1,0 +1,6 @@
+download_url: https://getkarla.ai/en/bot
+info_url: https://getkarla.ai/en/bot
+format: karla-html
+types:
+  - ai-search-crawler
+tier: 2

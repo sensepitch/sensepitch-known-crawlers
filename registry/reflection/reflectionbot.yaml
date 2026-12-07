@@ -1,0 +1,6 @@
+download_url: https://reflection.ai/bot/ips.json
+info_url: https://reflection.ai/legal/reflectionbot
+format: json
+types:
+  - ai-training-crawler
+tier: 3

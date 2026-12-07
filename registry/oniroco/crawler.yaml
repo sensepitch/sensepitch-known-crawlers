@@ -1,0 +1,6 @@
+download_url: https://chathive.app/ipranges/crawler.json
+info_url: https://developers.chathive.app/crawler/overview
+format: oniroco
+types:
+  - ai-search-crawler
+tier: 2

@@ -1,0 +1,6 @@
+download_url: https://www.qualified.com/legal/bot-ip-addresses
+info_url: https://www.qualified.com/legal/qualified-crawler-user-agent
+format: qualified-html
+types:
+  - ai-search-crawler
+tier: 2

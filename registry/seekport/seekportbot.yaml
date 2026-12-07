@@ -1,0 +1,6 @@
+download_url: https://bot.seekport.com/seekportbot_ips.txt
+info_url: https://bot.seekport.com/
+format: text
+types:
+  - search-engine-crawler
+tier: 2

@@ -1,0 +1,6 @@
+download_url: https://www.linkup.so/linkup-user-ips.txt
+info_url: https://www.linkup.so/bot
+format: text
+types:
+  - user-triggered-fetcher
+tier: 1

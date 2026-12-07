@@ -1,0 +1,6 @@
+download_url: https://app.keenable.ai/bot/keenable-user.json
+info_url: https://docs.keenable.ai/crawlers
+format: json
+types:
+  - user-triggered-fetcher
+tier: 1

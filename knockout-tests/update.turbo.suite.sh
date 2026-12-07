@@ -758,6 +758,55 @@ t_amazon_html_format() {
   expect_invalid amazon-html input output -
 }
 
+t_zutrix_format() {
+  echo '# Zutrix ip_ranges are converted'
+  setup_case
+  printf '%s\n' '{"ip_ranges":["192.0.2.1","198.51.100.0/24"],"updated_at":"2001-01-01T00:00:00Z"}' > input
+  validate zutrix input output -
+  jq -e '.prefixes == [{"ipv4Prefix":"192.0.2.1/32"},{"ipv4Prefix":"198.51.100.0/24"}]' output >/dev/null
+  printf '%s\n' '{"ip_ranges":"192.0.2.1"}' > input
+  expect_invalid zutrix input output -
+}
+
+t_oniroco_format() {
+  echo '# Oniroco IP items are converted'
+  setup_case
+  printf '%s\n' '{"type":"IP","name":"crawler","items":[{"value":"192.0.2.1"}]}' > input
+  validate oniroco input output -
+  jq -e '.prefixes == [{"ipv4Prefix":"192.0.2.1/32"}]' output >/dev/null
+  printf '%s\n' '{"type":"DOMAIN","items":[{"value":"192.0.2.1"}]}' > input
+  expect_invalid oniroco input output -
+}
+
+t_html_section_formats() {
+  echo '# page sections are read between their anchors only'
+  setup_case
+  cat > input <<'HTML'
+<h3>Content suite IP addresses</h3><script>var x = "203.0.113.9";</script>
+<p>United&nbsp;States</p><p>192.0.2.1</p><p>2001:db8::1/64</p>
+<h2>Siteimprove Sign-In: Updated Static IPs</h2><p>198.51.100.1</p>
+HTML
+  validate siteimprove-html input output -
+  jq -e '.prefixes == [{"ipv4Prefix":"192.0.2.1/32"},{"ipv6Prefix":"2001:db8::/64"}]' output >/dev/null \
+    || fail 'incorrect Siteimprove section'
+  printf '%s\n' '<p>The requests will originate from the following IPs:</p><p>192.0.2.7 amd.example.test</p><p>Standard directives in robots.txt</p>' > input
+  validate kagi-html input output -
+  jq -e '.prefixes == [{"ipv4Prefix":"192.0.2.7/32"}]' output >/dev/null || fail 'incorrect Kagi list'
+  printf '%s\n' '<p>Botify Crawler IP Addresses</p><p>192.0.2.0/24</p><p>Refer to <a href="#">SpeedWorkers</a></p>' > input
+  validate botify-html input output -
+  jq -e '.prefixes == [{"ipv4Prefix":"192.0.2.0/24"}]' output >/dev/null || fail 'incorrect Botify list'
+  printf '%s\n' '<p>You can also use this list to permit traffic from Censys scanners.</p><pre>192.0.2.0/24
+2001:db8:1::/80
+AS64500
+198.51.100.0/24</pre>' > input
+  validate censys-html input output -
+  jq -e '[.prefixes[] | .[]] == ["192.0.2.0/24","2001:db8:1::/80"]' output >/dev/null || fail 'incorrect Censys list'
+  printf '%s\n' '<p>Our crawler uses 192.0.2.10.</p>' > input
+  expect_invalid qualified-html input output -
+  printf '%s\n' '<p>Crawler IP addresses</p><p>none</p><p>Contact information</p>' > input
+  expect_invalid icc-html input output -
+}
+
 t_sail_format() {
   echo '# SAIL uses only the prefix sets referenced by Claude-Agent'
   setup_case

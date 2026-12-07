@@ -1,0 +1,8 @@
+download_url: https://cognition.com/cogbot.json
+info_url: https://cognition.com/legal/bot-policy
+format: json
+types:
+  - ai-training-crawler
+  - user-triggered-fetcher
+  - mixed-pool
+tier: 3

@@ -1,0 +1,6 @@
+download_url: https://ibou.io/iboubot-ip-ranges.json
+info_url: https://ibou.io/iboubot.html
+format: json
+types:
+  - search-engine-crawler
+tier: 2

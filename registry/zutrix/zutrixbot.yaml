@@ -1,0 +1,7 @@
+download_url: https://zutrix.com/api/zutrixbot/ip-ranges
+info_url: https://docs.zutrix.com/en/articles/10377085-what-is-zutrixbot
+format: zutrix
+types:
+  - seo-tool
+tier: 2
+volatile_raw: true

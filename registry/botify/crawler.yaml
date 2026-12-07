@@ -1,0 +1,8 @@
+download_url: https://support.botify.com/en/articles/9108634-allowing-botify-ip-addresses
+info_url: https://support.botify.com/en/articles/9108634-allowing-botify-ip-addresses
+format: botify-html
+types:
+  - seo-tool
+  - mixed-pool
+tier: 2
+volatile_raw: true

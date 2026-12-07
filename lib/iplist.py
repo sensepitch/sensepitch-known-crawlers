@@ -31,6 +31,32 @@ def read_amazon(data):
     return entries
 
 
+IPV4 = r'(?:\d{1,3}\.){3}\d{1,3}(?:/\d{1,2})?'
+IPV6 = r'[0-9A-Fa-f]{0,4}(?::[0-9A-Fa-f]{0,4}){2,7}(?:/\d{1,3})?'
+# Pages that publish addresses in their text: the start and end anchors (regular
+# expressions) of the one section holding the list, in the page's visible text.
+HTML_SECTIONS = {
+    'kagi-html': (r'The requests will originate from the following IPs:', r'Standard directives in robots\.txt'),
+    'icc-html': (r'Crawler IP addresses', r'Contact information'),
+    'qualified-html': (r'Source IP Addresses:', r'Add the above IP'),
+    'karla-html': (r'IP Addresses:', r'How to control the bot'),
+    'siteimprove-html': (r'Content suite IP addresses', r'Siteimprove Sign-In'),
+    'oncrawl-html': (r'We use the following IP addresses', r'By default, crawls use only'),
+    'dataforseo-html': (r'What subnets does DataForSEO Link Bot use', r'What is the Reverse DNS mask'),
+    'botify-html': (r'Botify Crawler IP Addresses', r'Refer to SpeedWorkers'),
+    'censys-html': (r'You can also use this list to permit traffic from Censys scanners\.', r'\bAS\d+'),
+}
+
+
+def read_html_section(data, start, end):
+    """Return the addresses between two anchors in a page's visible text."""
+    text = re.sub(r'<(script|style)\b.*?</\1\s*>', ' ', data, flags=re.DOTALL | re.IGNORECASE)
+    text = ' '.join(html.unescape(re.sub(r'<[^>]*>', ' ', text)).split())
+    section = match_once(f'{start}(.*?){end}', text)
+    return [token for token in section.split()
+            if re.fullmatch(IPV4, token) or (re.fullmatch(IPV6, token) and re.search(r'[0-9A-Fa-f]', token))]
+
+
 def read_sail(data):
     document = tomllib.loads(data)
     if document['schema'] != 'draft-kelley-webbotauth-sail-00':
@@ -82,6 +108,19 @@ def read(data, kind):
     elif kind == 'you-html':
         entries = [match_once(r'Legitimate YouBot requests originate from\s*<strong\b[^>]*>\s*([\d.]+/\d+)\s*</strong>',
                               data)]
+    elif kind == 'zutrix':
+        entries = json.loads(data)['ip_ranges']
+        if not isinstance(entries, list) or any(not isinstance(entry, str) for entry in entries):
+            raise ValueError('expected an array of IP addresses')
+    elif kind == 'oniroco':
+        obj = json.loads(data)
+        if obj['type'] != 'IP':
+            raise ValueError('expected an IP item list')
+        entries = [item['value'] for item in obj['items']]
+        if any(not isinstance(entry, str) for entry in entries):
+            raise ValueError('expected IP address values')
+    elif kind in HTML_SECTIONS:
+        entries = read_html_section(data, *HTML_SECTIONS[kind])
     elif kind == 'sail':
         entries = read_sail(data)
     elif kind == 'text':

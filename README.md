@@ -2,7 +2,7 @@
 
 IP ranges of well-known crawlers, AI agents and fetchers, monitoring services,
 webhook senders and CDNs, collected directly from the companies that operate
-them. The repository currently tracks about 50 feeds from 30 publishers,
+them. The repository currently tracks about 70 feeds from 50 publishers,
 including Google, Microsoft (Bing), Apple, OpenAI, Anthropic, Perplexity,
 Mistral, DuckDuckGo, Ahrefs, Semrush, Cloudflare, Fastly, Stripe and
 UptimeRobot.
@@ -274,7 +274,11 @@ to verify a feed's scope and check for publisher changes.
 - `json` publishes Google-compatible downloads verbatim.
 - `json-sanitised` consolidates Google-compatible prefixes and emits LF JSON.
 - Custom formats use the named parsers `text`, `json-array`, `fastly`, `ahrefs`,
-  `amazon-html`, `marginalia-html`, `semrush-html`, `you-html`, and `sail`.
+  `amazon-html`, `marginalia-html`, `semrush-html`, `you-html`, `sail`, `zutrix`,
+  `oniroco`, and the page-section parsers `kagi-html`, `icc-html`,
+  `qualified-html`, `karla-html`, `siteimprove-html`, `oncrawl-html`,
+  `dataforseo-html`, `botify-html` and `censys-html`, which read only the
+  addresses between two fixed anchors in the page text.
 
 ### Types
 
@@ -452,7 +456,7 @@ and updates are welcome.
 
 | Project | Coverage (as stated) | Access and formats | Updates | License |
 |---|---|---|---|---|
-| Sensepitch Known Crawlers | ~50 feeds, 30 publishers | Git repo, tier and complete ZIPs; Google JSON | Every 6 hours | Apache-2.0 code, CC0 data |
+| Sensepitch Known Crawlers | ~70 feeds, 50 publishers | Git repo, tier and complete ZIPs; Google JSON | Every 6 hours | Apache-2.0 code, CC0 data |
 | [Verified Bots](https://verifiedbots.dev/) | 223 bots, 120 verifiable (August 2026) | Files and GitHub repo; JSON, `.ips`, RSS | Daily | MIT code, CC BY 4.0 data |
 | [Cloudflare Radar Bots Directory](https://radar.cloudflare.com/bots/directory) | Verified bots and signed agents; user agents only, no IP ranges | Web directory; Radar API (token) JSON or CSV | — | CC BY-NC 4.0 (Radar API data) |
 | [ipverse bot-ip-blocks](https://github.com/ipverse/bot-ip-blocks) | Crawlers and uptime monitors | Git repo; own normalized JSON | — | CC0-1.0 |

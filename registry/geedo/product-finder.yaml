@@ -1,0 +1,6 @@
+download_url: https://geedo.com/product-finder/ips.json
+info_url: https://geedo.com/product-finder/
+format: json
+types:
+  - search-engine-crawler
+tier: 2

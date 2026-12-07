@@ -1,0 +1,7 @@
+download_url: https://dataforseo.com/dataforseo-bot
+info_url: https://dataforseo.com/dataforseo-bot
+format: dataforseo-html
+types:
+  - seo-tool
+tier: 2
+volatile_raw: true

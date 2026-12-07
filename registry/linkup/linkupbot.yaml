@@ -1,0 +1,6 @@
+download_url: https://www.linkup.so/linkupbot-ips.txt
+info_url: https://www.linkup.so/bot
+format: text
+types:
+  - ai-search-crawler
+tier: 1

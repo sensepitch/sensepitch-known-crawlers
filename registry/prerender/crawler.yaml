@@ -1,0 +1,6 @@
+download_url: https://ipranges.prerender.io/ipranges-all.txt
+info_url: https://docs.prerender.io/docs/33-overview-of-prerender-crawlers
+format: text
+types:
+  - origin-fetcher
+tier: 3

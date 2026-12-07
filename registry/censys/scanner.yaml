@@ -1,0 +1,7 @@
+download_url: https://docs.censys.com/docs/opt-out-of-data-collection
+info_url: https://docs.censys.com/docs/opt-out-of-data-collection
+format: censys-html
+types:
+  - security-crawler
+tier: 3
+volatile_raw: true
