@@ -29,6 +29,40 @@ The IP ranges describe the service a publisher has declared. They do not
 alone prove the identity of a request; combine them with the user agent and,
 where a publisher documents it, reverse DNS verification.
 
+## How it works
+
+Each source is configured once in `registry/`. Every update fetches the
+publisher's list, rejects invalid changes, keeps the original bytes and their
+provenance, and publishes the validated list.
+
+```mermaid
+flowchart LR
+    A["Registry entry"] --> B["Fetch from publisher"]
+    B --> C{"Validate"}
+    C -->|Valid| D["Store results"]
+    C -->|Invalid| E["Keep last valid data"]
+
+    D --> F["Raw publisher data"]
+    D --> G["Download provenance"]
+    D --> H["Normalized IP list"]
+
+    F & G & H --> I["Commit per source"]
+    I --> J["Tier and complete ZIPs"]
+    J --> K["GitHub release and stable URLs"]
+
+    classDef source fill:#e8f1ff,stroke:#2563eb,color:#172554
+    classDef check fill:#fff7ed,stroke:#ea580c,color:#431407
+    classDef data fill:#ecfdf5,stroke:#059669,color:#052e16
+    classDef release fill:#f5f3ff,stroke:#7c3aed,color:#2e1065
+
+    class A,B source
+    class C,E check
+    class D,F,G,H data
+    class I,J,K release
+```
+
+See [Updates](#updates) and [Release format](#release-format) for details.
+
 ## Features
 
 - **Direct from the publisher.** Every list is downloaded from the
@@ -300,9 +334,26 @@ kept until the parsed list changes or `--force-update-provenance` is used.
 saved one only in `creationTime`, which Google updates without changing the
 prefixes.
 
+### Inclusion criteria
+
+A crawler is added when:
+
+- the operator documents its purpose,
+- the operator publishes its IP addresses on its own website,
+- the addresses are specific to the crawler or the documented service, or the
+  feed is typed `mixed-pool`,
+- the list is complete as published, and
+- the updater can fetch the source directly and automatically, without a
+  browser challenge or login.
+
+A crawler is not added when its operator offers only reverse DNS
+verification, Web Bot Auth or signed requests, Cloudflare-only verification,
+a user agent name, third-party IP information, or an incomplete or unclear
+list.
+
 ### Not covered
 
-Some crawlers with published IP information are excluded:
+Excluded under these criteria:
 
 - **Ubersuggest Site Audit, Lumar and SERankingBacklinksBot.** Sources must be
   directly fetchable from the publisher so that the list can be updated
@@ -314,6 +365,49 @@ Some crawlers with published IP information are excluded:
   US range on its own.
 - **NavuBot.** Its page lists conflicting `/24` and `/25` ranges, so the
   complete range is unclear.
+- **Crawlers without a published IP list**, such as YandexBot, Baiduspider
+  and Yahoo Slurp (reverse DNS), ChatGPT agent (Web Bot Auth), and Meta, Brave
+  and SemrushBot (user agent only).
+
+## Adding a source
+
+A pull request for a new source contains only its registry entry, plus a
+parser and its test if no existing format fits. Test the source locally, but
+leave the generated data out of the pull request: after the merge, the
+scheduled workflow fetches the source from a GitHub runner and commits its
+`raw-data/`, `lists/` and `provenance/` files. All published data and
+provenance therefore come from the workflow's own direct retrieval.
+
+```mermaid
+flowchart LR
+    A["Check inclusion criteria"] --> B["Add registry entry<br/>and parser if needed"]
+    B --> C["Test locally<br/><code>scripts/update.sh</code>, <code>knockout.sh</code>"]
+    C --> D["Pull request with<br/>registry and code only"]
+    D --> E["Merge"]
+    E --> F["Scheduled workflow<br/>retrieves and commits data"]
+
+    classDef setup fill:#e8f1ff,stroke:#2563eb,color:#172554
+    classDef verify fill:#fff7ed,stroke:#ea580c,color:#431407
+    classDef finish fill:#f5f3ff,stroke:#7c3aed,color:#2e1065
+
+    class A,B setup
+    class C verify
+    class D,E,F finish
+```
+
+1. Check the [inclusion criteria](#inclusion-criteria).
+2. Add `registry/<vendor>/<specialisation>.yaml`. Use an existing format if
+   one fits. Otherwise add a parser in `lib/iplist.py`, its name in `FORMATS`
+   in `lib/registry.py`, and a format test in `knockout-tests/`.
+3. Run `bash scripts/update.sh`, or set `REGISTRY_DIR` to a directory holding
+   only `types.yaml` and the new entry. Check the reported IP count against
+   the publisher's page. A second run must report `no change`; if the page
+   changes on every request without changing its addresses, set
+   `volatile_raw: true`.
+4. Run `knockout.sh`.
+5. Discard the generated files below `raw-data/`, `lists/` and `provenance/`,
+   for example with `git restore` and `git clean` on those paths, and open the
+   pull request with the `registry/`, `lib/` and `knockout-tests/` changes.
 
 ## Updates
 
@@ -565,7 +659,5 @@ to their terms.
 
 ## Credits
 
-Inspired by: https://github.com/AnTheMaker/GoodBots
-
-Unlike GoodBots, this project is intended to fetch lists directly from their
-publishers, retain each original download, and record its provenance.
+- Bayu, [@bakhrululum19](https://github.com/bakhrululum19), Additional crawler review, inclusion criteria and diagrams
+- Inspired by: https://github.com/AnTheMaker/GoodBots
