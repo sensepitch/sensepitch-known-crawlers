@@ -1,0 +1,88 @@
+{
+  "source_url": "https://support.botify.com/en/articles/9108634-allowing-botify-ip-addresses",
+  "final_url": "https://support.botify.com/en/articles/9108634-allowing-botify-ip-addresses",
+  "fetched_at": "2026-12-07T01:02:28Z",
+  "connected_peer_ip": "3.169.173.13",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=support.botify.com",
+    "issuer": "CN=Amazon RSA 2048 S25,O=Amazon,C=US",
+    "not_before": "2026-11-10T09:30:04Z",
+    "not_after": "2027-05-27T10:30:04Z",
+    "sha256_fingerprint": "ff75e6e55c24a6ee72c3fc7600af8ecdbcb18d5c0b5ce0fb14b166e266d37676"
+  },
+  "headers": {
+    "content-type": [
+      "text/html; charset=utf-8"
+    ],
+    "content-length": [
+      "77855"
+    ],
+    "connection": [
+      "close"
+    ],
+    "date": [
+      "Mon, 07 Dec 2026 01:02:28 GMT"
+    ],
+    "x-ami-version": [
+      "ami-08749984a268d6ab1"
+    ],
+    "vary": [
+      "Accept-Encoding",
+      "Sec-Fetch-Site"
+    ],
+    "x-request-queueing": [
+      "0"
+    ],
+    "etag": [
+      "W/\"9f1a16a1f295d9d4a4dda6adb0958ed2\""
+    ],
+    "cache-control": [
+      "max-age=0, private, must-revalidate"
+    ],
+    "x-request-id": [
+      "001ko89kq4fu2gaiuskg"
+    ],
+    "x-runtime": [
+      "0.187140"
+    ],
+    "x-intercom-version": [
+      "acd3b0b7a82c156b3fe0e5ea6aa45b977987dbf9"
+    ],
+    "x-frame-options": [
+      "DENY"
+    ],
+    "x-content-type-options": [
+      "nosniff"
+    ],
+    "x-xss-protection": [
+      "1; mode=block"
+    ],
+    "referrer-policy": [
+      "strict-origin-when-cross-origin"
+    ],
+    "content-security-policy": [
+      "default-src 'self'; base-uri 'self'; connect-src 'self' wss://*.intercom.io https://*.intercom.io https://*.intercom.com https://*.fin.ai https://*.intercom-messenger.com wss://*.intercom-messenger.com https://*.intercom-chat.com wss://*.intercom-chat.com https://uploads.intercomcdn.com https://uploads.intercomcdn.eu https://uploads.au.intercomcdn.com https://uploads.intercomusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://stats.g.doubleclick.net https://cdn.cookielaw.org https://*.onetrust.com; font-src data: https:; frame-ancestors 'self' https://intercomrades.support https://intercom.skilljar.com https://academy.fin.ai https://academy.intercom.com https://academy.guests.intercom.com https://app.intercom.com https://app.eu.intercom.com https://app.au.intercom.com https://intercomrades.intercom.com https://intercomrades.eu.intercom.com https://intercomrades.au.intercom.com https://fin.ai https://app.fin.ai https://app.eu.fin.ai https://app.au.fin.ai; frame-src 'self' https://platform.twitter.com https://staticxx.facebook.com https://fast.wistia.net https://fast.wistia.com https://www.useloom.com https://www.loom.com https://play.vidyard.com https://player.vimeo.com https://web.microsoftstream.com https://share.synthesia.io https://embed.app.guidde.com https://embed.eu.guidde.com https://share.descript.com https://app.guideflow.com https://app.supademo.com https://supercut.ai https://demo.arcade.software https://arcade.software https://www.arcade.software https://watchclueso.com https://www.tella.tv https://www.tella.com https://help.trainn.co https://*.portal.trainn.co https://app.storylane.io https://js.storylane.io https://app.storylane.com https://js.storylane.com https://capture.navattic.com https://share.zight.com https://guideless.ai https://scribehow.com https://scribe.com https://zoom.us https://*.zoom.us https://player.mux.com https://www.facebook.com https://www.youtube.com https://www.youtube-nocookie.com https://content.jwplatform.com https://cdn.jwplayer.com https://players.brightcove.net https://intercom-sheets.com https://www.intercom-reporting.com https://*.sharepoint.com https://www.googletagmanager.com; img-src data: blob: https: http:; manifest-src 'self'; media-src data: blob: https:; object-src 'self' https://static.intercomassets.com; script-src 'self' https://connect.facebook.net https://platform.twitter.com https://static.intercomassets.com https://googleadservices.com https://googletagmanager.com https://google-analytics.com https://widget.intercom.io https://js.intercomcdn.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://intercom.help https://intercom-help.eu https://au.intercom.help https://cdn.cookielaw.org 'nonce-d8Kx37diQ77SlANmkEPqMaSksr-a_OSYSTt45l66ofU'; style-src 'self' 'unsafe-inline' https://fonts.intercomcdn.com https://static.intercomassets.com https://static.intercomcdn.com https://marketing.intercomassets.com https://marketing.intercomcdn.com https://intercom.help https://intercom-help.eu https://au.intercom.help https://static.intercomassets.eu https://static.au.intercomassets.com"
+    ],
+    "server": [
+      "nginx"
+    ],
+    "x-cache": [
+      "Miss from cloudfront"
+    ],
+    "via": [
+      "1.1 6a31d7747628574e9fa26dd40efa100a.cloudfront.net (CloudFront)"
+    ],
+    "x-amz-cf-pop": [
+      "HIO52-P4"
+    ],
+    "alt-svc": [
+      "h3=\":443\"; ma=86400"
+    ],
+    "x-amz-cf-id": [
+      "xAFWOSxum9JJA5I7j3ycT548ITmVKjqAhM3DSFkVnksdxQS7mmNaiQ=="
+    ]
+  },
+  "size_bytes": 77855,
+  "body_sha256": "9f1a16a1f295d9d4a4dda6adb0958ed2f2037ef03bb5cdf56747a16caf614041"
+}
