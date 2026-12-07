@@ -1,0 +1,45 @@
+{
+  "source_url": "https://kagi.com/bot",
+  "final_url": "https://kagi.com/bot",
+  "fetched_at": "2026-12-07T01:02:36Z",
+  "connected_peer_ip": "34.111.242.115",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=kagi.com",
+    "issuer": "CN=WR3,O=Google Trust Services,C=US",
+    "not_before": "2026-10-13T23:24:20Z",
+    "not_after": "2027-01-12T00:20:14Z",
+    "sha256_fingerprint": "e7cc803b37a25f1cf467147c4fc4b0bcbc1d6e25f3113df62580851e4cabd4c3"
+  },
+  "headers": {
+    "x-kagi-trace": [
+      "814a8e76b7f293374a1935ece7e9de4b"
+    ],
+    "content-type": [
+      "text/html"
+    ],
+    "via": [
+      "1.1 google"
+    ],
+    "date": [
+      "Mon, 07 Dec 2026 01:02:35 GMT"
+    ],
+    "x-frame-options": [
+      "SAMEORIGIN"
+    ],
+    "strict-transport-security": [
+      "max-age=31536000; includeSubDomains; preload"
+    ],
+    "alt-svc": [
+      "h3=\":443\"; ma=2592000"
+    ],
+    "connection": [
+      "close"
+    ],
+    "transfer-encoding": [
+      "chunked"
+    ]
+  },
+  "size_bytes": 44634,
+  "body_sha256": "662cf08e84252ad19f21813940edb729d73e383d769d245f6d2987818df9925f"
+}
