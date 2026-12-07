@@ -1,0 +1,72 @@
+{
+  "source_url": "https://getkarla.ai/en/bot",
+  "final_url": "https://getkarla.ai/en/bot",
+  "fetched_at": "2026-12-07T01:02:36Z",
+  "connected_peer_ip": "198.202.211.1",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=getkarla.ai",
+    "issuer": "CN=WE1,O=Google Trust Services,C=US",
+    "not_before": "2026-11-30T13:48:03Z",
+    "not_after": "2027-02-28T14:47:54Z",
+    "sha256_fingerprint": "3bba9f591467ffb41612307fef94c94334d79c541940d58e38d7dd0bda295199"
+  },
+  "headers": {
+    "date": [
+      "Mon, 07 Dec 2026 01:02:36 GMT"
+    ],
+    "content-type": [
+      "text/html; charset=utf-8"
+    ],
+    "transfer-encoding": [
+      "chunked"
+    ],
+    "connection": [
+      "close"
+    ],
+    "cf-ray": [
+      "a65f9b170a6ff01b-SEA"
+    ],
+    "cf-cache-status": [
+      "HIT"
+    ],
+    "age": [
+      "1772710"
+    ],
+    "last-modified": [
+      "Mon, 07 Dec 2026 01:02:36 GMT"
+    ],
+    "link": [
+      "<https://cdn.prod.website-files.com>; rel=preconnect; crossorigin, <https://cdn.prod.website-files.com/6919df40ada11f240da329b5/css/getkarla-ai.webflow.shared.04604cd68.min.css>; rel=preload; as=style; crossorigin; integrity=\"sha384-BGBM1oirHWV0w2L04MmnjafuCgSRylwKYU8tTJRtL9Kog4VZzZvsCDa6gc45bbV7\", <https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin"
+    ],
+    "server": [
+      "cloudflare"
+    ],
+    "strict-transport-security": [
+      "max-age=31536000"
+    ],
+    "vary": [
+      "accept-encoding"
+    ],
+    "x-content-type-options": [
+      "nosniff"
+    ],
+    "surrogate-control": [
+      "max-age=2147483647"
+    ],
+    "surrogate-key": [
+      "getkarla.ai 6919df40ada11f240da329b5 pageId:69f3204af7e4abdcc1244aea sp:f00c74d0bb05d90ba9f4e1f809fcdfbe"
+    ],
+    "x-lambda-id": [
+      "aef25718-4d4f-41db-a3db-5fc648b44e31"
+    ],
+    "x-wf-region": [
+      "us-east-1"
+    ],
+    "alt-svc": [
+      "h3=\":443\"; ma=86400"
+    ]
+  },
+  "size_bytes": 24099,
+  "body_sha256": "80ac7fe37e879d698be70e76fa6ce17f03a0ef35b1d111cbf79827b5af8921d9"
+}
