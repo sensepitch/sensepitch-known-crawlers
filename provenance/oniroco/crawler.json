@@ -1,0 +1,94 @@
+{
+  "source_url": "https://chathive.app/ipranges/crawler.json",
+  "final_url": "https://oniroco.app/ipranges/crawler.json",
+  "fetched_at": "2026-12-07T01:02:42Z",
+  "connected_peer_ip": "172.67.71.116",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=oniroco.app",
+    "issuer": "CN=WE1,O=Google Trust Services,C=US",
+    "not_before": "2026-11-20T12:14:34Z",
+    "not_after": "2027-02-18T13:14:25Z",
+    "sha256_fingerprint": "b71b523ab1fbe654b84da90d8761500a783b00942ccbac140907680b6acefafd"
+  },
+  "headers": {
+    "date": [
+      "Mon, 07 Dec 2026 01:02:42 GMT"
+    ],
+    "content-type": [
+      "application/json"
+    ],
+    "content-length": [
+      "166"
+    ],
+    "connection": [
+      "close"
+    ],
+    "x-guploader-uploadid": [
+      "AEM5jnGiDSAb3zI_cYIB-ZQ4t_BAbci-qAP3RkaRYdrUY8wEgksUSJX8rb-iQSViGhMiIF7X"
+    ],
+    "expires": [
+      "Mon, 07 Dec 2026 02:02:42 GMT"
+    ],
+    "cache-control": [
+      "public, max-age=3600"
+    ],
+    "last-modified": [
+      "Sun, 06 Dec 2026 11:24:50 GMT"
+    ],
+    "etag": [
+      "\"95836dce7e20921f85b65dbf41386253\""
+    ],
+    "x-goog-generation": [
+      "1796556290413516"
+    ],
+    "x-goog-metageneration": [
+      "1"
+    ],
+    "x-goog-stored-content-encoding": [
+      "identity"
+    ],
+    "x-goog-stored-content-length": [
+      "166"
+    ],
+    "x-goog-meta-goog-reserved-file-mtime": [
+      "1796555542"
+    ],
+    "x-goog-hash": [
+      "crc32c=Bpo+VA==",
+      "md5=lYNtzn4gkh+Ftl2/QThiUw=="
+    ],
+    "x-goog-storage-class": [
+      "STANDARD"
+    ],
+    "accept-ranges": [
+      "bytes"
+    ],
+    "server": [
+      "cloudflare"
+    ],
+    "cf-cache-status": [
+      "DYNAMIC"
+    ],
+    "strict-transport-security": [
+      "max-age=63072000; includeSubDomains; preload"
+    ],
+    "x-content-type-options": [
+      "nosniff"
+    ],
+    "report-to": [
+      "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=nrgq9yfs0YC03KUM9ST%2Fi8vGhqANJjR6AFXihqxGAzQnR2G6LhwyHFuVS%2B0qXGgT9ptt6e6MLfr5NoN1ARnROI4lPVsQY%2FZ9p7biAbybSeOEC7Db9BVoeSfRN%2BeD\"}]}"
+    ],
+    "nel": [
+      "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+    ],
+    "content-security-policy-report-only": [
+      "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://use.typekit.net https://www.googletagmanager.com https://www.google-analytics.com https://ssl.google-analytics.com https://connect.facebook.net https://assets.customer.io https://cdn.lr-ingest.com https://www.clarity.ms https://browser.sentry-cdn.com https://dev.visualwebsiteoptimizer.com https://cdn.leadinfo.net; style-src 'self' 'unsafe-inline' https://use.typekit.net https://fonts.googleapis.com; font-src 'self' data: https://use.typekit.net https://p.typekit.net https://fonts.gstatic.com; img-src 'self' data: https://storage.googleapis.com https://p.typekit.net https://www.facebook.com https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' wss://api.oniroco.app https://*.oniroco.eu https://*.oniroco.app https://performance.typekit.net https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://r.lr-ingest.com https://e.clarity.ms https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://dev.visualwebsiteoptimizer.com https://api.leadinfo.com https://collector.leadinfo.net https://collector4.leadinfo.net; worker-src 'self' blob:; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;"
+    ],
+    "cf-ray": [
+      "a65f9b3d1a3cc654-PDX"
+    ]
+  },
+  "size_bytes": 166,
+  "body_sha256": "93c201f073cee4bc0e38ecc0a385f96b147aff6027b727b3c739b0338ee22c7f"
+}

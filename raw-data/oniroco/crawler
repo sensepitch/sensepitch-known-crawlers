@@ -1,0 +1,6 @@
+{
+	"type": "IP",
+	"name": "Oniroco crawler IP",
+	"description": "List of all approved IP address the Oniroco crawler uses",
+	"items": [{"value": "35.187.126.0"}]
+  }
