@@ -1,0 +1,13 @@
+# Toutiao's page documents these ranges for Toutiao Search only. ByteDance's
+# Bytespider is widely observed collecting content for AI model training, and
+# it is unclear whether these ranges serve one purpose or both. The feed is
+# therefore typed as a mixed pool with AI training and placed in tier 3, the
+# tier for training crawlers, instead of tier 2 for specialist search.
+download_url: https://zhanzhang.toutiao.com/docs/intro/26899
+info_url: https://zhanzhang.toutiao.com/docs/intro/26899
+format: toutiao-html
+types:
+  - ai-training-crawler
+  - search-engine-crawler
+  - mixed-pool
+tier: 3

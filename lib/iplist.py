@@ -57,6 +57,24 @@ def read_html_section(data, start, end):
             if re.fullmatch(IPV4, token) or (re.fullmatch(IPV6, token) and re.search(r'[0-9A-Fa-f]', token))]
 
 
+def read_toutiao(data):
+    """Return Bytespider's ranges from the page data Toutiao embeds as JSON.
+
+    The page states how many ranges it lists and embeds its content more than
+    once; every copy must agree and hold exactly the stated number of ranges.
+    """
+    lists = []
+    for match in re.finditer(r'头条搜索的ip字段总共涉及(\d+)个ip(.*?)"heading"', data, re.DOTALL):
+        values = [json.loads(f'"{value}"') for value in re.findall(r'"insert":"((?:[^"\\]|\\.)*)"', match[2])]
+        entries = [value for value in values if re.fullmatch(IPV4, value)]
+        if len(entries) != int(match[1]):
+            raise ValueError('Toutiao range count differs from the stated count')
+        lists.append(entries)
+    if not lists or any(entries != lists[0] for entries in lists):
+        raise ValueError('expected matching Toutiao range lists')
+    return lists[0]
+
+
 def read_sail(data):
     document = tomllib.loads(data)
     if document['schema'] != 'draft-kelley-webbotauth-sail-00':
@@ -119,6 +137,8 @@ def read(data, kind):
         entries = [item['value'] for item in obj['items']]
         if any(not isinstance(entry, str) for entry in entries):
             raise ValueError('expected IP address values')
+    elif kind == 'toutiao-html':
+        entries = read_toutiao(data)
     elif kind in HTML_SECTIONS:
         entries = read_html_section(data, *HTML_SECTIONS[kind])
     elif kind == 'sail':

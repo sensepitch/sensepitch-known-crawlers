@@ -20,6 +20,7 @@ FORMATS = {
     "amazon-html", "marginalia-html", "semrush-html", "you-html", "sail",
     "zutrix", "oniroco", "kagi-html", "icc-html", "qualified-html", "karla-html",
     "siteimprove-html", "oncrawl-html", "dataforseo-html", "botify-html", "censys-html",
+    "toutiao-html",
 }
 
 

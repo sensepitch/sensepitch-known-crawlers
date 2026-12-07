@@ -275,10 +275,12 @@ to verify a feed's scope and check for publisher changes.
 - `json-sanitised` consolidates Google-compatible prefixes and emits LF JSON.
 - Custom formats use the named parsers `text`, `json-array`, `fastly`, `ahrefs`,
   `amazon-html`, `marginalia-html`, `semrush-html`, `you-html`, `sail`, `zutrix`,
-  `oniroco`, and the page-section parsers `kagi-html`, `icc-html`,
-  `qualified-html`, `karla-html`, `siteimprove-html`, `oncrawl-html`,
-  `dataforseo-html`, `botify-html` and `censys-html`, which read only the
-  addresses between two fixed anchors in the page text.
+  `oniroco`, `toutiao-html` (the range list embedded as JSON in Toutiao's
+  Bytespider page, checked against its stated count), and the page-section
+  parsers `kagi-html`, `icc-html`, `qualified-html`, `karla-html`,
+  `siteimprove-html`, `oncrawl-html`, `dataforseo-html`, `botify-html` and
+  `censys-html`, which read only the addresses between two fixed anchors in
+  the page text.
 
 ### Types
 
@@ -297,6 +299,21 @@ kept until the parsed list changes or `--force-update-provenance` is used.
 `json` sources are treated the same way when the download differs from the
 saved one only in `creationTime`, which Google updates without changing the
 prefixes.
+
+### Not covered
+
+Some crawlers with published IP information are excluded:
+
+- **Ubersuggest Site Audit, Lumar and SERankingBacklinksBot.** Sources must be
+  directly fetchable from the publisher so that the list can be updated
+  automatically. These publishers list their addresses on help pages that
+  answer automated requests with a Cloudflare challenge.
+- **Pinterestbot.** Pinterest publishes only its US range and says that
+  crawling from outside the US has no fixed range. It promotes reverse DNS
+  verification instead of IP range checks, so there is no need to include the
+  US range on its own.
+- **NavuBot.** Its page lists conflicting `/24` and `/25` ranges, so the
+  complete range is unclear.
 
 ## Updates
 

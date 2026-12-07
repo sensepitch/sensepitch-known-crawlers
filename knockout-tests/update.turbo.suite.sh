@@ -807,6 +807,22 @@ AS64500
   expect_invalid icc-html input output -
 }
 
+t_toutiao_html_format() {
+  echo '# Toutiao embedded ranges must agree in every copy and match the stated count'
+  setup_case
+  local blob='"insert":"头条搜索的ip字段总共涉及2个ip，具体字段如下：\n"},{"insert":"*"},{"insert":"192.0.2.0/24"},{"insert":"198.51.100.0/24"},{"attributes":{"heading":"h2"}'
+  printf '<script>%s</script><script>%s</script>\n' "$blob" "$blob" > input
+  validate toutiao-html input output -
+  jq -e '.prefixes == [{"ipv4Prefix":"192.0.2.0/24"},{"ipv4Prefix":"198.51.100.0/24"}]' output >/dev/null \
+    || fail 'incorrect Toutiao list'
+  printf '<script>%s</script>\n' "${blob/2个ip/3个ip}" > input
+  expect_invalid toutiao-html input output -
+  printf '<script>%s</script><script>%s</script>\n' "$blob" "${blob/198.51.100.0/203.0.113.0}" > input
+  expect_invalid toutiao-html input output -
+  printf '<script>%s</script>\n' "${blob/头条搜索/搜索}" > input
+  expect_invalid toutiao-html input output -
+}
+
 t_sail_format() {
   echo '# SAIL uses only the prefix sets referenced by Claude-Agent'
   setup_case
