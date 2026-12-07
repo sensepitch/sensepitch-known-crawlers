@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<meta name="description" content="Realiziing universal communication for mutual undersranding.">
+<meta name="keywords" content="The Universal Communication Research Institute (UCRI),AI simultaneous interpretation,Multilingual communication technology,Data-driven intelligent communication technology,Smart data analytics technology">
+<title>ICC-Crawler | Universal Communication Research Institute | NICT</title>
+<link rel="stylesheet" href="https://ucri.nict.go.jp/assets/common/css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/es6-promise/3.3.1/es6-promise.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="https://ucri.nict.go.jp/assets/common/js/include-html.js"></script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-N88WZL7');</script>
+<!-- End Google Tag Manager -->
+</head>
+
+<body class="lang-en" data-multilingual="1">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N88WZL7"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="jump-to-content"><a href="#Content-body">Skip to main content</a></div>
+<div id="Loader-IconMap">
+<script>
+include_html('#Loader-IconMap','../../icons.html',{part_id: 'IconMap'});
+</script>
+</div>
+<div class="mask-cnt" id="Mask-cnt"></div>
+<div class="wrapper">
+<div id="Loader-UCRI-header">
+<script>
+include_html('#Loader-UCRI-header','../common-header--en.html',{part_id: 'UCRI-header'});
+</script>
+</div>
+
+<main class="content">
+<div class="wrap-site-header low-profile">
+<header class="site-header">
+<div class="site-header--inner">
+<div class="site-header--title with-logo"><i class="logo"><img src="https://ucri.nict.go.jp/assets/common/img/logo-ucri.png" alt="UCRI" /></i><span class="upper en">Universal Communication Research Institute</span></div>
+<div class="site-header--right">
+<nav class="site-header--navigation" id="Site-header--navigation">
+<ul>
+<li><a href="../">Home</a></li>
+<li><a href="../overview/">Overview</a></li>
+<li><a href="../greetings/">Greetings</a></li>
+<li><a href="../news/">News</a></li>
+<li><a href="../teams/">Collaboration</a></li>
+</ul>
+<div class="site-header--uti-sml">
+<div class="access"><a href="https://ucri.nict.go.jp/en/contact/"><i><img src="https://ucri.nict.go.jp/assets/common/img/i-access-blue.svg" alt="" /></i><span>Access &amp; Contact</span></a></div>
+<div class="language"><a href="https://ucri.nict.go.jp/"><i><img src="https://ucri.nict.go.jp/assets/common/img/i-lang-blue.svg" alt="" /></i><span>日本語</span></a></div>
+</div>
+</nav>
+<div class="site-header--trig" id="Site-header--trigger"><span class="site-header--trig--wrap"><div class="bar--nav"><span class="top"></span><span class="mid"></span><span class="btm"></span></div><div class="bar--close"><span class="ver"></span><span class="hori"></span></div></span><span class="ti"><span>MENU</span><span>CLOSE</span></span></div>
+<div class="site-header--uti">
+<div class="access"><a href="https://ucri.nict.go.jp/en/contact/"><i><img src="https://ucri.nict.go.jp/assets/common/img/i-access.svg" alt="" /></i><span class="dline">Access &amp;<br>Contact</span></a></div>
+<div class="language"><a href="https://ucri.nict.go.jp/"><i><img src="https://ucri.nict.go.jp/assets/common/img/i-lang.svg" alt="" /></i><span>日本語</span></a></div>
+</div>
+</div>
+</div>
+</header>
+<div class="breadcrumb">
+<ul>
+<li><a href="../">Home</a><i><svg class="icon-stroke"><use xlink:href="#icon-arrow-breadcrumb"></use></svg></i></li>
+<li><span>ICC-Crawler</span></li>
+</ul>
+</div><!-- / breadcrumb -->
+</div><!-- / siteheader -->
+
+<div id="Content-body" class="content-body">
+<div class="page-header">
+    <h1><span>ICC-Crawler</span></h1>
+</div>
+<section class="scn-norm dbl-sp-btm">
+    <div class="inner-wrap--narrow">
+<p>
+Information collected on and after July 11, 2024 will be used in accordance with the purpose of collection stated below. Click <a href="../icccrawler-archive.html">here</a> for details on how information collected prior to this time will be handled.
+</P>
+	  <h3>About ICC-Crawler</h3>
+	<p>ICC-Crawler is a program called a "crawler" that automatically crawls the Internet and collects web pages. ICC-Crawler is operated by the Universal Communication Research Institute at the National Institute of Information and Communications Technology (NICT).</p>
+	<p>We take great care to ensure that ICC-Crawler does not cause problems for target hosts during collection. In the unlikely event that ICC-Crawler does cause a problem, please contact us using the contact information below. We will immediately stop collecting from the target host.</p>
+
+<div  id="Collection_policy"></div>
+	<h3>Collection policy</h3>
+	<ul>
+		<li>We do not place an excessive load on target hosts during collection.<br>
+		To reduce the load on target hosts, we monitor the number of connections per unit of time during collection, in order to avoid making excessive connections. We adjust connection schedules to the extent possible so as not to place an excessive load on target hosts during collection, even if a single target host uses multiple IP addresses or hostnames.
+		</li>
+		<li>We comply with any instructions given in robots.txt files.<br>
+		ICC-Crawler scans the robots.txt file published by the target host, and complies with access restrictions set on the target host.<br><br>
+		If Crawl-Delay has been set in the robots.txt file, we will access the host using either the set access interval time or the minimum access interval time set for the crawler, whichever is larger.
+		</li>
+		<li>If we receive a request not to access a host, we will no longer access that host.<br>
+		If we receive a request not to access a host or IP address, we will ensure it is not accessed.
+		</li>
+		<li>We comply with our purpose of use.<br>
+		Any information collected will be used within the scope of the purpose of use NICT has defined.
+		</li>
+	</ul>
+
+<h3>Purpose of page collection</h3>
+	<p>
+	NICT uses the information it collects for research and development of advanced information processing technologies including multilingual translation, information analysis, and artificial intelligence technologies. NICT also uses this information for other related activities.
+	</p>
+	<p>
+	NICT may also provide collected information and/or the products of its research or joint research conducted using collected information to third parties (including private companies and public institutions; the same hereafter), to the extent permitted by law, for joint research with third parties, research and development by third parties, or the use of its research products by third parties. Third parties who are provided with information or research products will use these for their own project purposes.
+	</p>
+
+<h3>Refusing collection</h3>
+      <dl>
+      	<dt class="fntBold">1. Use robots.txt</dt>
+
+<dd>ICC-Crawler supports the REP (Robots Exclusion Protocol). For further information on the REP, please refer <a href="https://www.rfc-editor.org/rfc/rfc9309.html" target="_blank">here (RFC9309)</a>.</dd>
+<dd>Adding the following rule to robots.txt could disable collection from all pages.</a>
+	<dd class="func-msg fntS">
+		User-agent: ICC-Crawler<br>
+		Disallow: /
+	</dd>
+<dd>Moreover, adding the following rule to robots.txt could disable collection from the designated path and below, as well as from certain types of files within the specified path.</dd>
+	<dd class="func-msg fntS">
+		User-agent: ICC-Crawler<br>
+		Disallow: /contact/<br>
+		Disallow: /*.jpg
+	</dd>
+<dd>Furthermore, upon adding the following rule to robots.txt to disable collection from all pages, collection could be enabled from the designated path and below, as well as from certain types of files within the specified path.</dd>
+	<dd class="func-msg fntS">
+		User-agent: ICC-Crawler<br>
+		Disallow: /<br>
+		Allow: /product/<br>
+		Allow: /service/*.html
+	</dd>
+
+      	<dt class="fntBold">2.  If access continues even after adding the setting described in 1</dt>
+      	<dd><a href="#contact">Please contact us</a> if access by ICC-Crawler continues even after adding the setting described in 1. We will take measures to stop collecting from the host.</dd>
+      </dl>
+
+      <h3>Crawler IP addresses</h3>
+      <p>202.180.34.186<br>
+      61.86.246.72</p>
+      
+      <h3 id="contact">Contact information</h3>
+      <p>Common Infrastructure Group, General Planning Office,<br>
+      Universal Communication Research Institute, National Institute of Information and Communications Technology<br>
+      Phone: +81-774-98-6300, FAX: +81-774-98-6955<br>
+      <img src="../assets/img/icccrawler/mailiamgeall.png" alt=""></p>
+
+    </div>
+</section>
+</div><!-- / content-body -->
+</main><!-- / main -->
+
+<div id="Loader-UCRI-footer-navigation">
+<script>
+include_html('#Loader-UCRI-footer-navigation','../common-footer-navigation--en.html',{part_id: 'UCRI-footer-navigation'});
+</script>
+</div>
+<div id="Loader-UCRI-footer">
+<script>
+include_html('#Loader-UCRI-footer','../common-footer--en.html',{part_id: 'UCRI-footer'});
+</script>
+</div>
+
+</div><!-- / wrapper -->
+</body>
+<script src="https://ucri.nict.go.jp/assets/common/js/functions.js"></script>
+</html>

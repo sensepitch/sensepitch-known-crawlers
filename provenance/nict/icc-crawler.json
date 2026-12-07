@@ -1,0 +1,51 @@
+{
+  "source_url": "https://ucri.nict.go.jp/en/icccrawler/",
+  "final_url": "https://ucri.nict.go.jp/en/icccrawler/",
+  "fetched_at": "2026-12-07T01:02:41Z",
+  "connected_peer_ip": "133.243.3.26",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=*.nict.go.jp",
+    "issuer": "CN=RapidSSL TLS RSA CA G1,OU=www.digicert.com,O=DigiCert Inc,C=US",
+    "not_before": "2026-07-30T00:00:00Z",
+    "not_after": "2027-02-13T23:59:59Z",
+    "sha256_fingerprint": "318630aa3c9d21b032aaf2ae9a978b2c3927e92f0b3b579cf4a71fae13983afa"
+  },
+  "headers": {
+    "date": [
+      "Mon, 07 Dec 2026 01:02:41 GMT"
+    ],
+    "server": [
+      "Apache"
+    ],
+    "last-modified": [
+      "Tue, 24 Feb 2026 10:18:38 GMT"
+    ],
+    "accept-ranges": [
+      "bytes"
+    ],
+    "content-length": [
+      "9895"
+    ],
+    "x-frame-options": [
+      "SAMEORIGIN"
+    ],
+    "x-xss-protection": [
+      "1; mode=block"
+    ],
+    "x-content-type-options": [
+      "nosniff"
+    ],
+    "connection": [
+      "close"
+    ],
+    "content-type": [
+      "text/html"
+    ],
+    "strict-transport-security": [
+      "max-age=15768000"
+    ]
+  },
+  "size_bytes": 9895,
+  "body_sha256": "4944368df8683933a8ea7b7a384c7768bd38aa0a08635ed3b70e41c9805771e0"
+}
