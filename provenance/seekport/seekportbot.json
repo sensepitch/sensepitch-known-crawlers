@@ -1,0 +1,45 @@
+{
+  "source_url": "https://bot.seekport.com/seekportbot_ips.txt",
+  "final_url": "https://bot.seekport.com/seekportbot_ips.txt",
+  "fetched_at": "2026-12-07T01:02:46Z",
+  "connected_peer_ip": "68.183.223.185",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=bot.seekport.com",
+    "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+    "not_before": "2026-12-03T06:56:03Z",
+    "not_after": "2027-03-03T06:56:02Z",
+    "sha256_fingerprint": "6cce00b513a7fab8e379cd41814e2698362b2909f4bc47fafd3ae6978c0db923"
+  },
+  "headers": {
+    "date": [
+      "Mon, 07 Dec 2026 01:02:46 GMT"
+    ],
+    "server": [
+      "Apache/2.4.71 (Debian)"
+    ],
+    "last-modified": [
+      "Mon, 07 Dec 2026 00:00:02 GMT"
+    ],
+    "etag": [
+      "\"1bc9-661ffe85348cc\""
+    ],
+    "accept-ranges": [
+      "bytes"
+    ],
+    "content-length": [
+      "7113"
+    ],
+    "vary": [
+      "Accept-Encoding"
+    ],
+    "connection": [
+      "close"
+    ],
+    "content-type": [
+      "text/plain"
+    ]
+  },
+  "size_bytes": 7113,
+  "body_sha256": "60203a3a156c74e5e291fe7664073c5cb777e9b9d0ec07d12cdfcad02a8eaaf0"
+}
