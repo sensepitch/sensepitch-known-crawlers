@@ -1,0 +1,83 @@
+{
+  "source_url": "https://dataforseo.com/dataforseo-bot",
+  "final_url": "https://dataforseo.com/dataforseo-bot",
+  "fetched_at": "2026-12-07T01:02:30Z",
+  "connected_peer_ip": "104.26.7.202",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=dataforseo.com",
+    "issuer": "CN=WE1,O=Google Trust Services,C=US",
+    "not_before": "2026-11-16T13:57:17Z",
+    "not_after": "2027-02-14T14:57:02Z",
+    "sha256_fingerprint": "cccfc398e3291ec75363ecb3e088246ffacff5a107c9a11d01884cdcae7659af"
+  },
+  "headers": {
+    "date": [
+      "Mon, 07 Dec 2026 01:02:30 GMT"
+    ],
+    "content-type": [
+      "text/html; charset=UTF-8"
+    ],
+    "transfer-encoding": [
+      "chunked"
+    ],
+    "connection": [
+      "close"
+    ],
+    "server": [
+      "cloudflare"
+    ],
+    "vary": [
+      "Accept-Encoding"
+    ],
+    "cf-edge-cache": [
+      "cache,platform=wordpress"
+    ],
+    "link": [
+      "<https://dataforseo.com/wp-json/>; rel=\"https://api.w.org/\"",
+      "<https://dataforseo.com/wp-json/wp/v2/pages/16355>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\"",
+      "<https://dataforseo.com/?p=16355>; rel=shortlink"
+    ],
+    "x-fastcgi-cache": [
+      "HIT"
+    ],
+    "cache-control": [
+      "public, max-age=14400, stale-while-revalidate=60, stale-if-error=86400"
+    ],
+    "x-frame-options": [
+      "SAMEORIGIN"
+    ],
+    "x-content-type-options": [
+      "nosniff"
+    ],
+    "referrer-policy": [
+      "strict-origin-when-cross-origin"
+    ],
+    "strict-transport-security": [
+      "max-age=31536000; includeSubDomains"
+    ],
+    "permissions-policy": [
+      "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    ],
+    "nel": [
+      "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+    ],
+    "cf-apo-via": [
+      "origin,miss"
+    ],
+    "last-modified": [
+      "Mon, 07 Dec 2026 01:02:30 GMT"
+    ],
+    "cf-cache-status": [
+      "EXPIRED"
+    ],
+    "report-to": [
+      "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=4bvFkpKTpmmZWuteqvtzjybZKRkyW9LJLvqIO2TjhLwfRwBoU1NS28zD6ouWsmdLED1%2FLBaSMcTJfLUkE4Ow8ARzpJt19cmnR%2FC5Tha5RaSkP0r%2Bg2JDXmut%2BwP6ZmjI\"}]}"
+    ],
+    "cf-ray": [
+      "a65f9aedbe555ef1-PDX"
+    ]
+  },
+  "size_bytes": 528420,
+  "body_sha256": "bc80e01e4a0eb0053357812e1af730d616cf680d631b2c520ed7aacb120ab8ef"
+}
