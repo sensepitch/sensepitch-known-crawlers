@@ -1,0 +1,81 @@
+{
+  "source_url": "https://help.oncrawl.com/en/articles/2288662-what-ips-does-oncrawl-use-to-crawl-a-website",
+  "final_url": "https://help.oncrawl.com/en/articles/2288662-what-ips-does-oncrawl-use-to-crawl-a-website",
+  "fetched_at": "2026-12-07T01:02:42Z",
+  "connected_peer_ip": "34.120.177.3",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=help.oncrawl.com",
+    "issuer": "CN=WR3,O=Google Trust Services,C=US",
+    "not_before": "2026-11-27T13:55:19Z",
+    "not_after": "2027-02-25T14:48:12Z",
+    "sha256_fingerprint": "ff44aa37cd3c14b21ffb54f22b06c7387007fb5ea5bf915cbf5d24842e5e9b2b"
+  },
+  "headers": {
+    "date": [
+      "Mon, 07 Dec 2026 01:02:42 GMT"
+    ],
+    "content-type": [
+      "text/html; charset=utf-8"
+    ],
+    "content-length": [
+      "84048"
+    ],
+    "vary": [
+      "Accept-Encoding,Sec-Fetch-Site"
+    ],
+    "x-request-queueing": [
+      "0"
+    ],
+    "etag": [
+      "W/\"2af3185edd2af10afa71b2efe624e7c9\""
+    ],
+    "cache-control": [
+      "max-age=0, private, must-revalidate"
+    ],
+    "x-request-id": [
+      "001km0a6qifvkjtsq13g"
+    ],
+    "x-runtime": [
+      "0.168326"
+    ],
+    "x-intercom-version": [
+      "acd3b0b7a82c156b3fe0e5ea6aa45b977987dbf9"
+    ],
+    "x-frame-options": [
+      "DENY"
+    ],
+    "x-content-type-options": [
+      "nosniff"
+    ],
+    "x-xss-protection": [
+      "1; mode=block"
+    ],
+    "referrer-policy": [
+      "strict-origin-when-cross-origin"
+    ],
+    "content-security-policy": [
+      "default-src 'self'; base-uri 'self'; connect-src 'self' wss://*.intercom.io https://*.intercom.io https://*.intercom.com https://*.fin.ai https://*.intercom-messenger.com wss://*.intercom-messenger.com https://*.intercom-chat.com wss://*.intercom-chat.com https://uploads.intercomcdn.com https://uploads.intercomcdn.eu https://uploads.au.intercomcdn.com https://uploads.intercomusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://stats.g.doubleclick.net https://cdn.cookielaw.org https://*.onetrust.com; font-src data: https:; frame-ancestors 'self' https://intercomrades.support https://intercom.skilljar.com https://academy.fin.ai https://academy.intercom.com https://academy.guests.intercom.com https://app.intercom.com https://app.eu.intercom.com https://app.au.intercom.com https://intercomrades.intercom.com https://intercomrades.eu.intercom.com https://intercomrades.au.intercom.com https://fin.ai https://app.fin.ai https://app.eu.fin.ai https://app.au.fin.ai; frame-src 'self' https://platform.twitter.com https://staticxx.facebook.com https://fast.wistia.net https://fast.wistia.com https://www.useloom.com https://www.loom.com https://play.vidyard.com https://player.vimeo.com https://web.microsoftstream.com https://share.synthesia.io https://embed.app.guidde.com https://embed.eu.guidde.com https://share.descript.com https://app.guideflow.com https://app.supademo.com https://supercut.ai https://demo.arcade.software https://arcade.software https://www.arcade.software https://watchclueso.com https://www.tella.tv https://www.tella.com https://help.trainn.co https://*.portal.trainn.co https://app.storylane.io https://js.storylane.io https://app.storylane.com https://js.storylane.com https://capture.navattic.com https://share.zight.com https://guideless.ai https://scribehow.com https://scribe.com https://zoom.us https://*.zoom.us https://player.mux.com https://www.facebook.com https://www.youtube.com https://www.youtube-nocookie.com https://content.jwplatform.com https://cdn.jwplayer.com https://players.brightcove.net https://intercom-sheets.com https://www.intercom-reporting.com https://*.sharepoint.com https://www.googletagmanager.com; img-src data: blob: https: http:; manifest-src 'self'; media-src data: blob: https:; object-src 'self' https://static.intercomassets.com; script-src 'self' https://connect.facebook.net https://platform.twitter.com https://static.intercomassets.com https://googleadservices.com https://googletagmanager.com https://google-analytics.com https://widget.intercom.io https://js.intercomcdn.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://intercom.help https://intercom-help.eu https://au.intercom.help https://cdn.cookielaw.org 'nonce-_4ECrdIePEmA5JDHXHy4RGfvu1A7hVBBnAhLNGe07v4'; style-src 'self' 'unsafe-inline' https://fonts.intercomcdn.com https://static.intercomassets.com https://static.intercomcdn.com https://marketing.intercomassets.com https://marketing.intercomcdn.com https://intercom.help https://intercom-help.eu https://au.intercom.help https://static.intercomassets.eu https://static.au.intercomassets.com"
+    ],
+    "server": [
+      "nginx"
+    ],
+    "x-ami-version": [
+      "ami-08749984a268d6ab1"
+    ],
+    "via": [
+      "1.1 google"
+    ],
+    "strict-transport-security": [
+      "max-age=31536000; includeSubDomains"
+    ],
+    "alt-svc": [
+      "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+    ],
+    "connection": [
+      "close"
+    ]
+  },
+  "size_bytes": 84048,
+  "body_sha256": "2af3185edd2af10afa71b2efe624e7c92bdf42cfdb8c5a54e5e3815d40ed2752"
+}
