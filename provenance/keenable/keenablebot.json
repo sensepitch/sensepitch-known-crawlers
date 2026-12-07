@@ -1,0 +1,78 @@
+{
+  "source_url": "https://app.keenable.ai/bot/keenablebot.json",
+  "final_url": "https://app.keenable.ai/bot/keenablebot.json",
+  "fetched_at": "2026-12-07T01:02:37Z",
+  "connected_peer_ip": "3.169.173.93",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=app.keenable.ai",
+    "issuer": "CN=Amazon RSA 2048 M04,O=Amazon,C=US",
+    "not_before": "2026-08-31T00:00:00Z",
+    "not_after": "2027-03-16T23:59:59Z",
+    "sha256_fingerprint": "79439b7ef4d1c1eeca591d110f20571b56eb426502bcebe1fc5cff43369ad55d"
+  },
+  "headers": {
+    "content-type": [
+      "application/json"
+    ],
+    "content-length": [
+      "1632"
+    ],
+    "connection": [
+      "close"
+    ],
+    "date": [
+      "Mon, 07 Dec 2026 01:02:37 GMT"
+    ],
+    "accept-ranges": [
+      "bytes"
+    ],
+    "last-modified": [
+      "Sat, 05 Dec 2026 15:06:05 GMT"
+    ],
+    "vary": [
+      "Accept-Encoding"
+    ],
+    "etag": [
+      "\"6b14285d-660\""
+    ],
+    "expires": [
+      "Mon, 07 Dec 2026 01:02:36 GMT"
+    ],
+    "cache-control": [
+      "no-cache"
+    ],
+    "x-frame-options": [
+      "SAMEORIGIN"
+    ],
+    "x-content-type-options": [
+      "nosniff"
+    ],
+    "x-xss-protection": [
+      "1; mode=block"
+    ],
+    "referrer-policy": [
+      "strict-origin-when-cross-origin"
+    ],
+    "strict-transport-security": [
+      "max-age=31536000; includeSubDomains"
+    ],
+    "x-cache": [
+      "Miss from cloudfront"
+    ],
+    "via": [
+      "1.1 e3d057b3e6efdd15e49b433f7704a6c8.cloudfront.net (CloudFront)"
+    ],
+    "x-amz-cf-pop": [
+      "HIO52-P4"
+    ],
+    "alt-svc": [
+      "h3=\":443\"; ma=86400"
+    ],
+    "x-amz-cf-id": [
+      "U7Jp9heFGf31e3YeFS5x42Sq5Xs41HRdIOMO1sYLmpm6FJqw6cl-fw=="
+    ]
+  },
+  "size_bytes": 1632,
+  "body_sha256": "ea1a5411e32a0dbc5db40918205dae38e3896e2fab96be8c00caad8e173d3176"
+}
