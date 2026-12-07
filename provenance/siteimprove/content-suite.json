@@ -1,0 +1,91 @@
+{
+  "source_url": "https://help.siteimprove.com/support/solutions/articles/80000448553-what-ip-addresses-and-user-agents-are-used-by-siteimprove-",
+  "final_url": "https://help.siteimprove.com/support/solutions/articles/80000448553-what-ip-addresses-and-user-agents-are-used-by-siteimprove-",
+  "fetched_at": "2026-12-07T01:02:47Z",
+  "connected_peer_ip": "172.66.0.145",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=help.siteimprove.com",
+    "issuer": "CN=WE1,O=Google Trust Services,C=US",
+    "not_before": "2026-11-11T19:41:38Z",
+    "not_after": "2027-02-09T20:41:36Z",
+    "sha256_fingerprint": "9602065716e72b5aeedc85bf5a39806c895609afb19e926cad405acdf0ea49b1"
+  },
+  "headers": {
+    "date": [
+      "Mon, 07 Dec 2026 01:02:47 GMT"
+    ],
+    "content-type": [
+      "text/html; charset=utf-8"
+    ],
+    "transfer-encoding": [
+      "chunked"
+    ],
+    "connection": [
+      "close"
+    ],
+    "status": [
+      "200 OK"
+    ],
+    "x-ratelimit-limit": [
+      "300"
+    ],
+    "x-ratelimit-reset": [
+      "071226010347"
+    ],
+    "strict-transport-security": [
+      "max-age=31536000; includeSubDomains; preload"
+    ],
+    "x-ratelimit-remaining": [
+      "299",
+      "199.0"
+    ],
+    "x-xss-protection": [
+      "1; mode=block"
+    ],
+    "x-request-id": [
+      "358a049b-0015-928d-8530-f0d1274a8d19"
+    ],
+    "x-content-type-options": [
+      "nosniff"
+    ],
+    "x-envoy-upstream-service-time": [
+      "39"
+    ],
+    "x-trace-id": [
+      "00-4d6b67de68e0038b6628f365d2ae5705-664ff96ee5c67b16-01"
+    ],
+    "nel": [
+      "{ \"report_to\": \"nel-endpoint-freshdesk\", \"max_age\": 2592000, \"include_subdomains\": true}"
+    ],
+    "report-to": [
+      "{ \"group\": \"nel-endpoint-freshdesk\", \"max_age\": 2592000, \"include_subdomains\": true, \"endpoints\": [{\"url\": \"https://nel.eu-central-1.freshedge.net/nelreports/freshdesk\"}]}"
+    ],
+    "x-server-processing-time-ms": [
+      "42"
+    ],
+    "x-fw-ratelimiting-managed": [
+      "true"
+    ],
+    "x-ratelimit-total": [
+      "200.0"
+    ],
+    "x-ratelimit-used-currentrequest": [
+      "1"
+    ],
+    "server": [
+      "cloudflare"
+    ],
+    "vary": [
+      "accept-encoding"
+    ],
+    "cf-cache-status": [
+      "DYNAMIC"
+    ],
+    "cf-ray": [
+      "a65f9b598b5d148b-PDX"
+    ]
+  },
+  "size_bytes": 56545,
+  "body_sha256": "59ebec19ea7787fb510bce3a32f8e5a64addb2c99857d658f70e09642b7761ad"
+}
