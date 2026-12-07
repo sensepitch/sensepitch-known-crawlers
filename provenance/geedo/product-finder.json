@@ -1,0 +1,72 @@
+{
+  "source_url": "https://geedo.com/product-finder/ips.json",
+  "final_url": "https://geedo.com/product-finder/ips.json",
+  "fetched_at": "2026-12-07T01:02:31Z",
+  "connected_peer_ip": "172.67.222.162",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=geedo.com",
+    "issuer": "CN=WE1,O=Google Trust Services,C=US",
+    "not_before": "2026-10-10T02:08:29Z",
+    "not_after": "2027-01-08T03:06:06Z",
+    "sha256_fingerprint": "01a855dbd1334f25716230f3f525ac0bbaa118f75a08e6757f07069705a3f5c6"
+  },
+  "headers": {
+    "date": [
+      "Mon, 07 Dec 2026 01:02:31 GMT"
+    ],
+    "content-type": [
+      "application/json"
+    ],
+    "content-length": [
+      "114"
+    ],
+    "connection": [
+      "close"
+    ],
+    "server": [
+      "cloudflare"
+    ],
+    "last-modified": [
+      "Mon, 23 Nov 2026 12:13:12 GMT"
+    ],
+    "etag": [
+      "\"6b042dd8-72\""
+    ],
+    "x-frame-options": [
+      "SAMEORIGIN"
+    ],
+    "x-content-type-options": [
+      "nosniff"
+    ],
+    "referrer-policy": [
+      "no-referrer-when-downgrade"
+    ],
+    "permissions-policy": [
+      "camera=(), microphone=()"
+    ],
+    "content-security-policy": [
+      "frame-ancestors 'none'"
+    ],
+    "accept-ranges": [
+      "bytes"
+    ],
+    "cf-cache-status": [
+      "DYNAMIC"
+    ],
+    "report-to": [
+      "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=fNXUinNb6x0tXF9Hl%2B7S38J6Dbyieu9t2YuHFizyJ4Aq09UXW1lgyphK3aYHL3lXG%2F0SaTkekdKaPZrai2YLcsBFstTZp65LSlny%2FTs3pl9NLk%2B5aJz6LoennNs%3D\"}]}"
+    ],
+    "nel": [
+      "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+    ],
+    "cf-ray": [
+      "a65f9af3db1158d9-PDX"
+    ],
+    "alt-svc": [
+      "h3=\":443\"; ma=86400"
+    ]
+  },
+  "size_bytes": 114,
+  "body_sha256": "d58bd566e05c938a58fbb74e476d0d749ac7657f246867242bb8fd4e837b144e"
+}
