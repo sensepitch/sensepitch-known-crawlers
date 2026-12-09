@@ -1,0 +1,70 @@
+{
+  "source_url": "https://s.yimg.com/bo/crawling/ipranges/common-crawlers.json",
+  "final_url": "https://s.yimg.com/bo/crawling/ipranges/common-crawlers.json",
+  "fetched_at": "2026-12-09T01:54:36Z",
+  "connected_peer_ip": "69.147.92.12",
+  "proxy_used": false,
+  "tls_certificate": {
+    "subject": "CN=*.www.yahoo.com,O=Yahoo Holdings Inc.,L=New York,ST=New York,C=US",
+    "issuer": "CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1,O=DigiCert Inc,C=US",
+    "not_before": "2026-11-02T00:00:00Z",
+    "not_after": "2026-12-23T23:59:59Z",
+    "sha256_fingerprint": "a1aa866cda2c6b20fcfb353c01a8ef325627886b0a2a2d6612b52e302af9161c"
+  },
+  "headers": {
+    "x-amz-request-id": [
+      "5QRM4YYBBE1S2DJR"
+    ],
+    "x-amz-id-2": [
+      "x7GKqUvF5jxW11wqG0f7IndH4IGoDJJyfwHLvbUbhSPRlEVVNePtVQqBan72OUNzfJNKHQ6ogx9KP15wXMePc/6k8zkqzddB"
+    ],
+    "content-length": [
+      "374"
+    ],
+    "accept-ranges": [
+      "bytes"
+    ],
+    "date": [
+      "Wed, 09 Dec 2026 01:03:37 GMT"
+    ],
+    "server": [
+      "ATS"
+    ],
+    "last-modified": [
+      "Thu, 26 Nov 2026 01:29:37 GMT"
+    ],
+    "etag": [
+      "\"977df6da98ab4e35f0ce272cac4be328\""
+    ],
+    "content-type": [
+      "application/json"
+    ],
+    "access-control-allow-origin": [
+      "*"
+    ],
+    "referrer-policy": [
+      "no-referrer-when-downgrade"
+    ],
+    "x-content-type-options": [
+      "nosniff"
+    ],
+    "strict-transport-security": [
+      "max-age=31536000"
+    ],
+    "ats-carp-promotion": [
+      "1",
+      "1"
+    ],
+    "age": [
+      "3059"
+    ],
+    "connection": [
+      "close"
+    ],
+    "vary": [
+      "Origin"
+    ]
+  },
+  "size_bytes": 374,
+  "body_sha256": "e0a98cbb8a77af881e7402058e9c192e6031543f1ee1844dd10e418caa6aab23"
+}
