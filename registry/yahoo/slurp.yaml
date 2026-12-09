@@ -1,0 +1,6 @@
+download_url: https://s.yimg.com/bo/crawling/ipranges/common-crawlers.json
+info_url: https://help.yahoo.com/kb/search-for-desktop/SLN22600.html
+format: json
+types:
+  - search-engine-crawler
+tier: 1

@@ -1,0 +1,11 @@
+# Konji, formerly Kongi, is a shopping app. The same addresses make scheduled
+# catalog reads and order checks triggered by a shopper, so the feed is a mixed
+# pool. Like Geedo's product finder, it is placed in tier 2.
+download_url: https://konji.co/bot/ips.json
+info_url: https://konji.co/bot
+format: json
+types:
+  - search-engine-crawler
+  - user-triggered-fetcher
+  - mixed-pool
+tier: 2
