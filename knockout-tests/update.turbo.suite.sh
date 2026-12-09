@@ -52,7 +52,7 @@ if [[ -n $validator && $validator == "$MOCK_304_FOR" ]] || [[ ${MOCK_UNSOLICITED
 fi
 if [[ $status == 200 ]]; then
   case $url in
-  */fail) exit 7;;
+  */fail) echo 'curl: (7) Failed to connect to example.test port 443' >&2; exit 7;;
   */empty) : > "$out";;
   */json) printf '%s\n' '{"prefixes":[{"ipv4Prefix":"192.0.2.0/24"}]}' > "$out";;
   */crlf) printf '{\r\n  "creationTime": "2024-01-01",\r\n  "prefixes": [{"ipv4Prefix":"192.0.2.0/24"}]\r\n}\r\n' > "$out";;
@@ -398,6 +398,27 @@ t_http_provenance_backfill() {
   jq -e '.headers.etag == ["\"v2\""] and .headers["x-cdn-sha256"] == ["new digest"]' provenance/one/good.json >/dev/null
 }
 
+t_volatile_raw_url_change() {
+  echo '# a volatile page moved to a new URL refreshes raw data and provenance'
+  setup_case
+  registry 'text one/good https://example.test/good'
+  printf 'volatile_raw: true\n' >> registry/one/good.yaml
+  export MOCK_BODY=$'# token 1\n192.0.2.0/24'
+  run_update
+  cp lists/one/good.json "$CASE_DIR/list"
+  registry 'text one/good https://example.test/moved'
+  printf 'volatile_raw: true\n' >> registry/one/good.yaml
+  export MOCK_BODY=$'# token 2\n192.0.2.0/24'
+  run_update
+  grep -Fq 'one/good: updated (raw): ' "$CASE_DIR/stdout" || fail "unexpected output: $(cat "$CASE_DIR/stdout")"
+  assert_eq "$MOCK_BODY" "$(cat raw-data/one/good)"
+  cmp "$CASE_DIR/list" lists/one/good.json || fail 'list changed'
+  assert_eq 'https://example.test/moved https://example.test/moved/redirected' \
+    "$(jq -r '"\(.source_url) \(.final_url)"' provenance/one/good.json)"
+  run_update
+  assert_eq 'one/good: no change' "$(cat "$CASE_DIR/stdout")"
+}
+
 t_volatile_raw() {
   echo '# volatile raw pages keep saved bytes and provenance until the list changes'
   setup_case
@@ -579,6 +600,9 @@ t_new_retrieval_failure() {
   assert_file provenance/one/fail.failure
   [[ $(cat provenance/one/fail.failure) =~ ^[0-9]+$ ]] || fail 'invalid failure time'
   assert_file lists/two/good.json
+  grep -Eq '^one/fail: warning: retrieval failed \(failing since [0-9T:-]+Z\): curl: \(7\) Failed to connect to example.test port 443 \(https://example.test/fail\)$' \
+    "$CASE_DIR/stderr" || fail 'missing retrieval warning'
+  if grep -q ': error: ' "$CASE_DIR/stderr"; then fail 'unexpected error line'; fi
 }
 
 t_persistent_failure() {
@@ -590,6 +614,8 @@ t_persistent_failure() {
   expect_failure
   assert_eq 0 "$(cat provenance/one/fail.failure)"
   assert_file lists/two/good.json
+  grep -Fxq 'one/fail: error: retrieval failing for over 24 hours (since 1970-01-01T00:00:00Z): curl: (7) Failed to connect to example.test port 443 (https://example.test/fail)' \
+    "$CASE_DIR/stderr" || fail 'missing retrieval error'
 }
 
 t_recovery() {
@@ -648,6 +674,8 @@ t_invalid_source() {
   for name in bad malformed duplicate wrong-tier wrong-volatile; do
     grep -Fq "registry/one/$name.yaml:" "$CASE_DIR/stderr" || fail "missing diagnostic for $name"
   done
+  grep -Eq '^registry: error: invalid registry: .*registry/one/bad\.yaml:' "$CASE_DIR/stderr" \
+    || fail 'missing registry error line'
   assert_file lists/two/good.json
 }
 
@@ -667,6 +695,18 @@ t_validation_preserves_data() {
   cmp "$CASE_DIR/meta" provenance/one/good.json || fail 'provenance changed'
   assert_eq 0 "$(cat provenance/one/good.failure)"
   assert_file lists/two/good.json
+  grep -Fxq 'one/good: error: validation failed (text from https://example.test/empty/redirected): invalid list: empty list' \
+    "$CASE_DIR/stderr" || fail 'missing validation error line'
+}
+
+t_unreported_failure() {
+  echo '# a source failing without a specific diagnostic is still named as an error'
+  setup_case
+  registry 'text one/good https://example.test/good'
+  mkdir -p raw-data; touch raw-data/one
+  expect_failure
+  grep -Fxq 'one/good: error: update failed unexpectedly; see the log above' "$CASE_DIR/stderr" \
+    || fail 'missing fallback error line'
 }
 
 t_unique_coverage() {
@@ -805,6 +845,22 @@ AS64500
   expect_invalid qualified-html input output -
   printf '%s\n' '<p>Crawler IP addresses</p><p>none</p><p>Contact information</p>' > input
   expect_invalid icc-html input output -
+}
+
+t_semrush_html_format() {
+  echo '# Semrush pages may repeat the address and use <b> or <strong>'
+  setup_case
+  printf '%s\n' "<p>The bot&#39;s IP addresses are: <b>192.0.2.0/25 </b>(Site Audit)</p><p>The bot's IP addresses are: <strong>192.0.2.0/25</strong></p>" > input
+  validate semrush-html input output -
+  jq -e '.prefixes == [{"ipv4Prefix":"192.0.2.0/25"}]' output >/dev/null || fail 'incorrect Semrush list'
+  printf '%s\n' "<p>The bot's IP addresses are: <b>192.0.2.0/25</b></p><p>The bot's IP addresses are: <b>198.51.100.0/25</b></p>" > input
+  expect_invalid semrush-html input output -
+  grep -Fxq 'invalid list: expected exactly one distinct publisher list, found 2: 192.0.2.0/25, 198.51.100.0/25' \
+    "$CASE_DIR/validation-err" || fail 'missing conflicting-list detail'
+  printf '%s\n' "<p>The bot's IP addresses are listed elsewhere.</p>" > input
+  expect_invalid semrush-html input output -
+  grep -Fxq 'invalid list: expected exactly one distinct publisher list, found 0' "$CASE_DIR/validation-err" \
+    || fail 'missing match count'
 }
 
 t_toutiao_html_format() {
@@ -1098,6 +1154,31 @@ t_release_notes() {
   assert_eq "- **two/good**: [1 new, 1 removed, 0 unmodified prefixes]($url/$second)" "$(grep two/good "$CASE_DIR/notes")"
   assert_eq "Compare: https://github.com/o/r/compare/$previous...$third" "$(tail -n 1 "$CASE_DIR/notes")"
   grep -Fq '1 new, 0 removed, 0 unmodified prefixes' <(bash scripts/release-notes.sh o/r "$previous") || fail 'first release should list all prefixes as new'
+}
+
+
+t_report_failures() {
+  echo '# source failure lines become a summary table and workflow annotations'
+  setup_case
+  cat > "$CASE_DIR/err" <<'ERR'
+invalid list: expected exactly one publisher list, found 0 matches
+semrush/siteauditbot: error: validation failed (semrush-html from https://example.test/a|b): invalid list: found 0 matches
+curl: (7) Failed to connect
+one/fail: warning: retrieval failed (failing since 2026-12-09T00:00:00Z): 100% down, see https://example.test
+ERR
+  bash "$ROOT/scripts/report-failures.sh" summary "$CASE_DIR/err" 1 > "$CASE_DIR/summary"
+  grep -Fxq '| `semrush/siteauditbot` | error | validation failed (semrush-html from https://example.test/a\|b): invalid list: found 0 matches |' \
+    "$CASE_DIR/summary" || fail 'missing error row'
+  grep -Fq '| `one/fail` | warning | retrieval failed' "$CASE_DIR/summary" || fail 'missing warning row'
+  grep -Fq '1 error(s), 1 warning(s)' "$CASE_DIR/summary" || fail 'missing counts'
+  bash "$ROOT/scripts/report-failures.sh" annotations "$CASE_DIR/err" 1 > "$CASE_DIR/annotations"
+  assert_eq '::error title=semrush/siteauditbot::validation failed (semrush-html from https://example.test/a|b): invalid list: found 0 matches
+::warning title=one/fail::retrieval failed (failing since 2026-12-09T00:00:00Z): 100%25 down, see https://example.test' \
+    "$(cat "$CASE_DIR/annotations")"
+  : > "$CASE_DIR/empty"
+  bash "$ROOT/scripts/report-failures.sh" summary "$CASE_DIR/empty" 0 | grep -Fxq 'No failures.' || fail 'missing no-failure note'
+  assert_eq '::error title=update.sh::update.sh exited with status 1 without naming a source; see the Update sources log' \
+    "$(bash "$ROOT/scripts/report-failures.sh" annotations "$CASE_DIR/empty" 1)"
 }
 
 testsuite_main "$@"

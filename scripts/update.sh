@@ -25,20 +25,35 @@
 #   (backfill). Header-only changes, such as rotating ETags or per-server
 #   Last-Modified values for identical bytes, do not trigger a refresh, which
 #   keeps runs byte-idempotent. `volatile_raw` sources keep their raw bytes and
-#   provenance until the parsed list changes. `json` sources do the same when
+#   provenance until the parsed list or the source or final URL changes. `json` sources do the same when
 #   only `creationTime` changed, which Google bumps without changing the list.
 # - Download failures written by older versions to `.state/` (or `STATE_DIR`)
 #   are moved to `provenance/` on the next update of that source.
 # - `update_main` runs in a subshell, so sourcing this file and calling it
 #   leaves the caller's directory and shell options untouched.
+# - Every source problem is reported on stderr as one line
+#   `<name>: error: <detail>` (fails the run) or `<name>: warning: <detail>`.
+#   The workflow collects these lines into the job summary and annotations.
+
+# Report a problem with a source; returns 1 for errors and 0 for warnings.
+source_failure() {
+  local level=$1 name=$2 detail=$3
+  printf '%s: %s: %s\n' "$name" "$level" "$detail" >&2
+  SOURCE_FAILURE_REPORTED=1
+  [[ $level != error ]]
+}
 
 record_download_failure() {
-  local name=$1 failure=$2 now=$3 first
+  local name=$1 failure=$2 now=$3 reason=$4 first since
   [[ -f $failure ]] || printf '%s\n' "$now" > "$failure"
   read -r first < "$failure"
-  [[ $first =~ ^[0-9]+$ ]] || { echo "Invalid failure timestamp: $failure" >&2; return 1; }
-  echo "Download failed: $name (since $first)" >&2
-  (( now - first < 86400 ))
+  [[ $first =~ ^[0-9]+$ ]] || { source_failure error "$name" "invalid failure timestamp in $failure"; return; }
+  since=$(date -u -d "@$first" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null) || since=$first
+  if (( now - first < 86400 )); then
+    source_failure warning "$name" "retrieval failed (failing since $since): $reason"
+  else
+    source_failure error "$name" "retrieval failing for over 24 hours (since $since): $reason"
+  fi
 }
 
 write_provenance() {
@@ -101,22 +116,41 @@ saved_validator() {
     ' "$2" 2>/dev/null
 }
 
+# Print a file's lines joined by spaces, without trailing whitespace.
+one_line() {
+  tr -s '\r\n' '  ' < "$1" | sed 's/[[:space:]]*$//'
+}
+
+# Record why a download failed, for the source's failure line.
+download_error() {
+  printf '%s\n' "$2" > "$1/download.err"
+  return 1
+}
+
 download_source() {
   local url=$1 tmp=$2 deadline=$3 cached_url=$4 validator=$5
-  local status redirect remaining redirects=0
+  local status redirect remaining redirects=0 curl_error
   local -a conditional
+  : > "$tmp/download.err" || return 1
   # Follow each hop separately so validators reach only the resource they describe.
   while (( redirects <= 50 )); do
     remaining=$((deadline - SECONDS))
-    (( remaining > 0 )) || return 1
+    (( remaining > 0 )) || download_error "$tmp" "timed out before fetching $url" || return 1
     conditional=()
     if [[ $url == "$cached_url" && -n $validator ]]; then conditional=(--header "$validator"); fi
     : > "$tmp/body" || return 1
-    curl -q --noproxy '*' --http1.1 --header 'Connection: close' --no-sessionid \
+    if ! curl -q --noproxy '*' --http1.1 --header 'Connection: close' --no-sessionid \
       --proto '=http,https' --globoff --fail --silent --show-error --max-time "$remaining" \
       --output "$tmp/body" --write-out '{"transfer":%{json},"headers":%{header_json}}' \
-      "${conditional[@]}" -- "$url" > "$tmp/curl.json" || return 1
-    status=$(jq -er '.transfer.response_code | numbers' "$tmp/curl.json") || return 1
+      "${conditional[@]}" -- "$url" > "$tmp/curl.json" 2> "$tmp/curl.err"; then
+      cat "$tmp/curl.err" >&2
+      curl_error=$(one_line "$tmp/curl.err")
+      download_error "$tmp" "${curl_error:-curl failed} ($url)"
+      return 1
+    fi
+    cat "$tmp/curl.err" >&2
+    status=$(jq -er '.transfer.response_code | numbers' "$tmp/curl.json") ||
+      download_error "$tmp" "no HTTP status from $url" || return 1
     case $status in
       200) printf '%s\n' "$status"; return 0 ;;
       304)
@@ -125,15 +159,16 @@ download_source() {
           printf '%s\n' "$status"
           return 0
         fi
-        return 1 ;;
+        download_error "$tmp" "unexpected HTTP 304 from $url"; return ;;
       300|301|302|303|307|308)
-        redirect=$(jq -er '.transfer.redirect_url | strings | select(length > 0)' "$tmp/curl.json") || return 1
+        redirect=$(jq -er '.transfer.redirect_url | strings | select(length > 0)' "$tmp/curl.json") ||
+          download_error "$tmp" "HTTP $status without a usable Location from $url" || return 1
         url=$redirect
         redirects=$((redirects + 1)) ;;
-      *) return 1 ;;
+      *) download_error "$tmp" "unexpected HTTP $status from $url"; return ;;
     esac
   done
-  return 1
+  download_error "$tmp" "more than 50 redirects, last at $url"
 }
 
 file_metadata_matches() {
@@ -146,10 +181,16 @@ file_metadata_matches() {
   ' "$1" "$2" >/dev/null 2>&1
 }
 
+# True when two provenance records name the same source and final URLs.
+urls_match() {
+  jq -se 'length == 2 and ((.[0] | {source_url, final_url}) == (.[1] | {source_url, final_url}))' \
+    "$1" "$2" >/dev/null 2>&1
+}
+
 update_source() {
   local format=$1 name=$2 url=$3 volatile_raw=$4 tmp=$5 legacy_state=$6 force_provenance=$7
   local raw meta dest failure legacy_failure now raw_changed=0 list_changed=0 coverage old_ips new_ips old_size=0 new_size provenance changes delta ignored=
-  local validator= cached_url= cached_sha= status deadline body observed refresh=0 digest
+  local validator= cached_url= cached_sha= status deadline body observed refresh=0 digest detail
   raw="raw-data/$name"; meta="provenance/$name.json"
   dest="lists/$name.json"
   failure="provenance/$name.failure"
@@ -167,8 +208,8 @@ update_source() {
     cached_url=$(jq -er '.final_url | strings' "$meta" 2>/dev/null) || cached_url=
   fi
   if ! status=$(download_source "$url" "$tmp" "$deadline" "$cached_url" "$validator"); then
-    record_download_failure "$name" "$failure" "$now"
-    return $?
+    record_download_failure "$name" "$failure" "$now" "$(< "$tmp/download.err")"
+    return
   fi
   body="$tmp/body"
   if [[ $status == 304 ]]; then
@@ -176,27 +217,34 @@ update_source() {
       digest=$(body_sha256 "$tmp/cached-body") && [[ $digest == "$cached_sha" ]]; then
       body="$tmp/cached-body"
     elif ! status=$(download_source "$url" "$tmp" "$deadline" '' ''); then
-      record_download_failure "$name" "$failure" "$now"
-      return $?
+      record_download_failure "$name" "$failure" "$now" "$(< "$tmp/download.err")"
+      return
     fi
   fi
-  if ! write_provenance "$url" "$tmp/curl.json" "$tmp/meta"; then
-    echo "Invalid connection metadata: $name" >&2
-    return 1
+  if ! write_provenance "$url" "$tmp/curl.json" "$tmp/meta" 2> "$tmp/provenance.err"; then
+    cat "$tmp/provenance.err" >&2
+    detail=$(tail -n 1 "$tmp/provenance.err")
+    source_failure error "$name" "invalid connection metadata: ${detail:-proxy used or peer address missing}"
+    return
   fi
-  if ! coverage=$(python3 lib/iplist.py "$format" "$body" "$tmp/result" "$dest"); then
-    echo "Validation failed: $name" >&2
-    return 1
+  cat "$tmp/provenance.err" >&2
+  if ! coverage=$(python3 lib/iplist.py "$format" "$body" "$tmp/result" "$dest" 2> "$tmp/validate.err"); then
+    cat "$tmp/validate.err" >&2
+    source_failure error "$name" "validation failed ($format from $(jq -r .final_url "$tmp/meta")): $(one_line "$tmp/validate.err")"
+    return
   fi
+  cat "$tmp/validate.err" >&2
   read -r old_ips new_ips <<< "$coverage"
   cmp -s "$tmp/result" "$dest" || list_changed=1
   observed=$meta
   if [[ $status == 200 ]]; then
     cmp -s "$body" "$raw" || raw_changed=1
     # Pages with per-request tokens, and JSON feeds whose only change is
-    # creationTime, keep the saved bytes and provenance while the list is unchanged.
+    # creationTime, keep the saved bytes and provenance while the list is unchanged,
+    # unless the source or final URL changed, which the provenance must record.
     if [[ $format == json ]]; then volatile_raw=1; fi
-    if (( volatile_raw && raw_changed && ! list_changed && ! force_provenance )) && [[ -f $raw && -f $meta ]]; then
+    if (( volatile_raw && raw_changed && ! list_changed && ! force_provenance )) && [[ -f $raw && -f $meta ]] &&
+      urls_match "$meta" "$tmp/meta"; then
       raw_changed=0
       if [[ $format == json ]]; then
         ignored=' (download ignored: only creationTime changed)'
@@ -251,9 +299,17 @@ update_main() (
   fi
   tmp=$(mktemp -d) || return 1
   trap 'rm -rf "$tmp"' EXIT
-  python3 lib/registry.py "$registry" > "$tmp/sources" || status=1
+  if ! python3 lib/registry.py "$registry" > "$tmp/sources" 2> "$tmp/registry.err"; then
+    cat "$tmp/registry.err" >&2
+    source_failure error "$registry" "invalid registry: $(one_line "$tmp/registry.err")" || status=1
+  fi
   while IFS=$'\t' read -r format name url volatile_raw; do
-    update_source "$format" "$name" "$url" "$volatile_raw" "$tmp" "$legacy_state" "$force_provenance" || status=1
+    SOURCE_FAILURE_REPORTED=0
+    if ! update_source "$format" "$name" "$url" "$volatile_raw" "$tmp" "$legacy_state" "$force_provenance"; then
+      status=1
+      # Cover the bare `|| return 1` paths, so every failing source is named.
+      (( SOURCE_FAILURE_REPORTED )) || source_failure error "$name" "update failed unexpectedly; see the log above"
+    fi
   done < "$tmp/sources" || return 1
   return "$status"
 )

@@ -13,7 +13,16 @@ import tomllib
 def match_once(pattern, data):
     matches = re.findall(pattern, data, re.DOTALL)
     if len(matches) != 1:
-        raise ValueError('expected exactly one publisher list')
+        raise ValueError(f'expected exactly one publisher list, found {len(matches)} matches')
+    return matches[0]
+
+
+def match_unique(pattern, data):
+    """Return the one distinct match of a list that a page may repeat."""
+    matches = sorted(set(re.findall(pattern, data, re.DOTALL)))
+    if len(matches) != 1:
+        raise ValueError(f'expected exactly one distinct publisher list, found {len(matches)}'
+                         + (f': {", ".join(matches)}' if matches else ''))
     return matches[0]
 
 
@@ -121,8 +130,10 @@ def read(data, kind):
         entries = [str(network) for network in ipaddress.summarize_address_range(
             ipaddress.IPv4Address(start), ipaddress.IPv4Address(end))]
     elif kind == 'semrush-html':
-        entries = [match_once(r"The bot's IP addresses are:\s*<strong>\s*([\d.]+/\d+)\s*</strong>",
-                              html.unescape(data))]
+        # The Intercom help centre repeats the article text and uses <b>.
+        entries = [match_unique(
+            r"The bot's IP addresses are:\s*<(?:b|strong)>\s*([\d.]+/\d+)\s*</(?:b|strong)>",
+            html.unescape(data))]
     elif kind == 'you-html':
         entries = [match_once(r'Legitimate YouBot requests originate from\s*<strong\b[^>]*>\s*([\d.]+/\d+)\s*</strong>',
                               data)]
@@ -249,5 +260,7 @@ try:
         pathlib.Path(output).write_text(json.dumps(result, indent=2) + '\n')
     print(sum(old_coverage.values()), sum(current_coverage.values()))
 except (ValueError, KeyError, TypeError, OSError, json.JSONDecodeError) as exc:
-    print(f'invalid list: {exc}', file=sys.stderr)
+    # str(KeyError('x')) is just "'x'", so name the type where the message alone is unclear.
+    detail = str(exc) if isinstance(exc, (ValueError, OSError)) else f'{type(exc).__name__}: {exc}'
+    print(f'invalid list: {detail}', file=sys.stderr)
     sys.exit(1)

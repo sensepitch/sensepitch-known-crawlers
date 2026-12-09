@@ -329,7 +329,8 @@ definitions in [Tier levels](#tier-levels).
 
 Set `volatile_raw: true` on a source whose page embeds per-request values such
 as CSRF tokens or trace IDs. Its saved raw download and provenance are then
-kept until the parsed list changes or `--force-update-provenance` is used.
+kept until the parsed list changes, the source or final URL changes (for
+example a moved page), or `--force-update-provenance` is used.
 `json` sources are treated the same way when the download differs from the
 saved one only in `creationTime`, which Google updates without changing the
 prefixes.
@@ -502,6 +503,13 @@ or `<name>: retrieval recovered` when the data is unchanged. The workflow
 commits and pushes before it reports the update's exit status, so validation
 errors and failures persisting for 24 hours fail the run with their records
 already committed.
+
+`scripts/update.sh` reports every source problem on stderr as one line,
+`<name>: error: <detail>` or `<name>: warning: <detail>`. The detail names the
+cause, for example the parser's reason and the final URL, or curl's error or the
+HTTP status. Errors fail the run. Warnings are retrieval failures younger than
+24 hours. The workflow turns these lines into a failures table at the top of
+the job summary and into annotations on the run (`scripts/report-failures.sh`).
 
 To commit a local run the same way, use
 `bash scripts/update.sh > update.log; bash scripts/commit-updates.sh update.log`.

@@ -57,10 +57,13 @@ jobs:
           set -e
           echo "status=$status" >> "$GITHUB_OUTPUT"
           {
-            echo '### update.sh (exit status '"$status"')'
+            bash scripts/report-failures.sh summary "$RUNNER_TEMP/update.err" "$status"
+            echo '<details><summary>update.sh output (exit status '"$status"')</summary>'
+            echo
             echo '```'
             cat "$RUNNER_TEMP/update.out" "$RUNNER_TEMP/update.err"
             echo '```'
+            echo '</details>'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit changes
@@ -78,5 +81,10 @@ jobs:
           exit 1
 
       # Fail the run only after committing; see the "Update sources" step.
+      # Each source error or warning becomes an annotation on the run.
       - name: Report update status
-        run: exit ${{ steps.update.outputs.status }}
+        env:
+          STATUS: ${{ steps.update.outputs.status }}
+        run: |
+          bash scripts/report-failures.sh annotations "$RUNNER_TEMP/update.err" "${STATUS:-1}"
+          exit "${STATUS:-1}"
