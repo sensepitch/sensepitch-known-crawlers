@@ -1,19 +1,19 @@
 {
   "source_url": "https://www.qualified.com/legal/bot-ip-addresses",
   "final_url": "https://www.qualified.com/legal/bot-ip-addresses",
-  "fetched_at": "2026-12-07T01:02:45Z",
+  "fetched_at": "2026-12-10T22:58:12Z",
   "connected_peer_ip": "104.18.17.5",
   "proxy_used": false,
   "tls_certificate": {
     "subject": "CN=qualified.com",
     "issuer": "CN=WE1,O=Google Trust Services,C=US",
-    "not_before": "2026-10-12T14:15:19Z",
-    "not_after": "2027-01-10T15:15:12Z",
-    "sha256_fingerprint": "b71133cf5728fcd74eff6eaad9c913f68d21a05c4fd9affb3676414f33e2c4be"
+    "not_before": "2026-12-10T19:44:04Z",
+    "not_after": "2027-02-08T18:43:46Z",
+    "sha256_fingerprint": "253837804d21584ca80e703269a0291b228c615e41001007c1ecea598fba292e"
   },
   "headers": {
     "date": [
-      "Mon, 07 Dec 2026 01:02:45 GMT"
+      "Thu, 10 Dec 2026 22:58:12 GMT"
     ],
     "content-type": [
       "text/html; charset=utf-8"
@@ -25,7 +25,7 @@
       "close"
     ],
     "age": [
-      "120387"
+      "16524"
     ],
     "cf-cache-status": [
       "DYNAMIC"
@@ -34,11 +34,11 @@
       "us-east-1"
     ],
     "last-modified": [
-      "Sat, 05 Dec 2026 15:36:17 GMT"
+      "Thu, 10 Dec 2026 18:22:48 GMT"
     ],
     "link": [
       "<https://cdn.prod.website-files.com>; rel=preconnect; crossorigin",
-      "<https://cdn.prod.website-files.com/5bf5b410e2ba0f030f3e22cd/css/qualified.webflow.shared.537c721d3.min.css>; rel=preload; as=style; crossorigin; integrity=\"sha384-U3xyHT0oJjyaGJvt0z1EuLNUNBOQ1OXN6nHYaa/5cPhdNPEz9eR+5C1w6lsLy7cH\"",
+      "<https://cdn.prod.website-files.com/5bf5b410e2ba0f030f3e22cd/css/qualified.webflow.shared.14325eb92.min.css>; rel=preload; as=style; crossorigin; integrity=\"sha384-FDJeuSydP/o0JHyYY6srrc6X7cmIy1K6ELa4GC8ZFrj2EhNUUD0R/5pOG6ywftC7\"",
       "<https://fonts.googleapis.com>; rel=preconnect",
       "<https://fonts.gstatic.com>; rel=preconnect; crossorigin",
       "<https://messenger-assets.qualified.com>; rel=preconnect; crossorigin"
@@ -59,15 +59,15 @@
       "nosniff"
     ],
     "x-envoy-upstream-service-time": [
-      "33"
+      "48"
     ],
     "x-lambda-id": [
-      "18900f9a-83e8-4d3d-8f4c-5f9a8816540b"
+      "f303c29f-4070-4850-a06b-27957c96bfe5"
     ],
     "cf-ray": [
-      "a65f9b4a39691d57-PDX"
+      "a67fda5e5a392f19-IAD"
     ]
   },
-  "size_bytes": 221190,
-  "body_sha256": "b93ba8954765daadee5d7c2d74d1cd4adf7f4afade7d014b9d6ce343f70fe463"
+  "size_bytes": 221240,
+  "body_sha256": "fa8da1fc5a3ee69eeb3d8a8b8bd4d314b8829eea72ef2c4cb5bd9600afd5beac"
 }
