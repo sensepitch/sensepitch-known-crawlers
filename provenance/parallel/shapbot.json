@@ -1,8 +1,8 @@
 {
   "source_url": "https://docs.parallel.ai/resources/shapbot.json",
   "final_url": "https://docs.parallel.ai/resources/shapbot.json",
-  "fetched_at": "2026-11-26T10:35:08Z",
-  "connected_peer_ip": "76.76.21.61",
+  "fetched_at": "2026-12-10T22:58:11Z",
+  "connected_peer_ip": "66.33.60.194",
   "proxy_used": false,
   "tls_certificate": {
     "subject": "CN=docs.parallel.ai",
@@ -27,6 +27,9 @@
     "access-control-max-age": [
       "7200"
     ],
+    "age": [
+      "0"
+    ],
     "cache-control": [
       "public, max-age=1800, must-revalidate"
     ],
@@ -37,7 +40,7 @@
       "BYPASS"
     ],
     "cf-ray": [
-      "a6083eb10821b841-SIN"
+      "a67fda584fb1d639-IAD"
     ],
     "content-disposition": [
       "inline"
@@ -49,13 +52,13 @@
       "application/json"
     ],
     "date": [
-      "Thu, 26 Nov 2026 10:35:10 GMT"
+      "Thu, 10 Dec 2026 22:58:11 GMT"
     ],
     "etag": [
-      "W/\"kt1yRc7my-fS3Dk7\""
+      "W/\"9XujMIRV-mfXX1Dv\""
     ],
     "last-modified": [
-      "Mon, 13 Jul 2026 21:05:45 GMT"
+      "Thu, 10 Dec 2026 19:23:27 GMT"
     ],
     "server": [
       "Vercel"
@@ -67,7 +70,7 @@
       "Accept, accept-encoding"
     ],
     "x-cache-key": [
-      "parallel-6fabab31-mtje7p526we/kt1yRc7my-fS3Dk7/resources/shapbot.json?via=s"
+      "parallel-6fabab31-mtje7p526we/9XujMIRV-mfXX1Dv/resources/shapbot.json?via=s"
     ],
     "x-content-type-options": [
       "nosniff"
@@ -76,19 +79,19 @@
       "DENY"
     ],
     "x-mintlify-client-version": [
-      "0.0.4336"
+      "0.0.4519"
     ],
     "x-vercel-cache": [
       "MISS"
     ],
     "x-vercel-id": [
-      "sin1:sin1:iad1::iad1::jxhzd-1795689310863-f6c4137475ec"
+      "iad1:iad1:iad1::iad1::p4ssl-1796943491856-447fd02f0320"
     ],
     "x-vercel-project-id": [
       "prj_yXOeaGKuDidfrNqkveqTlVxPRlX9"
     ],
     "x-version": [
-      "dpl_9bQLTw9nc2h9csDGYcKwWenPcQWn"
+      "dpl_7gSnpd2CC8hVFhgqNMRAthLvhzKz"
     ],
     "connection": [
       "close"
@@ -97,6 +100,6 @@
       "chunked"
     ]
   },
-  "size_bytes": 587,
-  "body_sha256": "93ee5f1904987470c4cd7de66c7411760b89afc017a40d5e64729065645c41fb"
+  "size_bytes": 2150,
+  "body_sha256": "7495c729f5877c95d1e3448cea893ae9d0e6e9a6ca5acab73e5f33244bbd0d42"
 }
