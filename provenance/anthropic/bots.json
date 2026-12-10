@@ -1,7 +1,7 @@
 {
   "source_url": "https://claude.com/crawling/bots.json",
   "final_url": "https://claude.com/crawling/bots.json",
-  "fetched_at": "2026-11-26T10:34:49Z",
+  "fetched_at": "2026-12-10T03:14:55Z",
   "connected_peer_ip": "160.79.104.10",
   "proxy_used": false,
   "tls_certificate": {
@@ -13,13 +13,13 @@
   },
   "headers": {
     "date": [
-      "Thu, 26 Nov 2026 10:34:52 GMT"
+      "Thu, 10 Dec 2026 03:14:55 GMT"
     ],
     "content-type": [
       "application/json"
     ],
     "content-length": [
-      "653"
+      "696"
     ],
     "connection": [
       "close"
@@ -40,12 +40,12 @@
       "cloudflare"
     ],
     "cf-ray": [
-      "a6083e3c7d15a023-SIN"
+      "a679150a3e86eb8f-SEA"
     ],
     "alt-svc": [
       "h3=\":443\"; ma=86400"
     ]
   },
-  "size_bytes": 653,
-  "body_sha256": "c960bb55504c3c478d0335bc7153e9ca871c26388a69e403cbad121a5bb5c5dd"
+  "size_bytes": 696,
+  "body_sha256": "798521bc989e885f5fa7327df676f4f9fb6f3422a4a244b791991d39fda722ac"
 }
