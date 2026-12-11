@@ -1,8 +1,8 @@
 {
   "source_url": "https://openai.com/chatgpt-user.json",
   "final_url": "https://openai.com/chatgpt-user.json",
-  "fetched_at": "2026-12-04T08:00:29Z",
-  "connected_peer_ip": "172.64.154.211",
+  "fetched_at": "2026-12-11T15:18:08Z",
+  "connected_peer_ip": "104.18.33.45",
   "proxy_used": false,
   "tls_certificate": {
     "subject": "CN=openai.com",
@@ -13,31 +13,31 @@
   },
   "headers": {
     "date": [
-      "Fri, 04 Dec 2026 08:00:29 GMT"
+      "Fri, 11 Dec 2026 15:18:08 GMT"
     ],
     "content-type": [
       "application/octet-stream"
     ],
     "content-length": [
-      "13191"
+      "13119"
     ],
     "connection": [
       "close"
     ],
     "content-md5": [
-      "o7RMkl7tK9U6v7qPHUbiYQ=="
+      "QJnKi4J6U54V9aiRZK/6ug=="
     ],
     "last-modified": [
-      "Fri, 04 Dec 2026 02:04:53 GMT"
+      "Fri, 11 Dec 2026 00:04:35 GMT"
     ],
     "etag": [
-      "0x8DF51AAFCE96A69"
+      "0x8DF571A57908299"
     ],
     "server": [
       "cloudflare"
     ],
     "x-ms-request-id": [
-      "f6bc45bd-001e-00f5-42c5-8397e8000000"
+      "385cb8ad-b01e-00ce-6a82-89d5b6000000"
     ],
     "x-ms-request-priority": [
       "3"
@@ -64,18 +64,18 @@
       "nosniff"
     ],
     "report-to": [
-      "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=WJcP4bg6gjW1pGhatD05AqHZhzGGs6Emy%2F3nUM19WgmW1tVs%2BbzMZioU7yN2CUTh3SHdBBdkNVXtPeVh6qQUy3SXqlQ6Jo%2BQ6jA6i7Z5cz5LIEmmHpQ8n1LhWVGz7fWuRrqij2%2BrPtNQzdT4W8tGab9Li7GN6PuIRfwF7gU%3D\"}]}"
+      "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=8DF3L5Y3pGiOrLiUB9kp2Oyy1%2BV%2FmWgAMNjgtzeWNXazH1nTdN0NoVw2JChS3rtA1PW4n%2F77kllQtLBN0Q%2BbkRlY%2B1%2FAPbFXwtV7zWuLp1b8psAoeDsqFyBtgtHxf8YS9o4H9X3zrkvYHSae%2BnIpJLjPoxaSLrGEq%2FN5y9M%3D\"}]}"
     ],
     "nel": [
       "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}"
     ],
     "cf-ray": [
-      "a649471a0cd3dfe0-SEA"
+      "a68575ccdfacecd2-IAD"
     ],
     "alt-svc": [
       "h3=\":443\"; ma=86400"
     ]
   },
-  "size_bytes": 13191,
-  "body_sha256": "e16a9362cdb1ef78fee7cff7a84374fab885481ad31df6a5a967ebaa4e0faf50"
+  "size_bytes": 13119,
+  "body_sha256": "23916913938be2eb71f2b93043c11b33b70881a4b0d1b47ae4fc99501fbe97f6"
 }
