@@ -1,28 +1,28 @@
 {
   "source_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
   "final_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
-  "fetched_at": "2026-12-04T08:00:23Z",
-  "connected_peer_ip": "142.250.73.110",
+  "fetched_at": "2026-12-15T14:02:55Z",
+  "connected_peer_ip": "142.251.188.138",
   "proxy_used": false,
   "tls_certificate": {
     "subject": "CN=*.google.com",
-    "issuer": "CN=WE2,O=Google Trust Services,C=US",
-    "not_before": "2026-11-03T08:26:50Z",
-    "not_after": "2027-01-26T08:26:49Z",
-    "sha256_fingerprint": "2b1e9fec6eadf7a870af643f924fbb952f8cc675a93f33926c5e9b392ec574f2"
+    "issuer": "CN=WR2,O=Google Trust Services,C=US",
+    "not_before": "2026-11-30T08:34:09Z",
+    "not_after": "2027-02-22T08:34:08Z",
+    "sha256_fingerprint": "c2d6d88312a0ed3f968ab2d63ce13ee05a3b5bceab9c8c29916ab3870d14ab5d"
   },
   "headers": {
     "content-type": [
       "application/json"
     ],
     "last-modified": [
-      "Thu, 03 Dec 2026 15:56:46 GMT"
+      "Mon, 14 Dec 2026 15:56:39 GMT"
     ],
     "vary": [
       "Cookie"
     ],
     "content-security-policy": [
-      "base-uri 'self'; object-src 'none'; script-src 'strict-dynamic' 'unsafe-inline' https: http: 'nonce-X2IZYqLSjh8j1QEIxycDmQ+I7qpNzi' 'unsafe-eval'; frame-ancestors 'self' https://codeassist.google.com https://code-assist-free-tier.corp.google.com https://pay.google.com https://pay-merchant-console-autopush-qual.corp.google.com https://pay-merchant-console-dev.corp.google.com https://pay-merchant-console-preprod-qual.corp.google.com; report-uri https://csp.withgoogle.com/csp/devsite/v2"
+      "base-uri 'self'; object-src 'none'; script-src 'strict-dynamic' 'unsafe-inline' https: http: 'nonce-xHxMCfQs2Bo4VxIu+BfTPCJOSTwTv+' 'unsafe-eval'; frame-ancestors 'self' https://codeassist.google.com https://code-assist-free-tier.corp.google.com https://pay.google.com https://pay-merchant-console-autopush-qual.corp.google.com https://pay-merchant-console-dev.corp.google.com https://pay-merchant-console-preprod-qual.corp.google.com; report-uri https://csp.withgoogle.com/csp/devsite/v2"
     ],
     "strict-transport-security": [
       "max-age=63072000; includeSubdomains; preload"
@@ -43,16 +43,16 @@
       "no-cache"
     ],
     "x-cloud-trace-context": [
-      "67ca373802d2ef038ea70775f5e7f9e0"
+      "91ec72c541914dabed1110010490d24d"
     ],
     "date": [
-      "Fri, 04 Dec 2026 08:00:23 GMT"
+      "Tue, 15 Dec 2026 14:02:55 GMT"
     ],
     "server": [
       "Google Frontend"
     ],
     "content-length": [
-      "74145"
+      "74421"
     ],
     "alt-svc": [
       "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
@@ -61,6 +61,6 @@
       "close"
     ]
   },
-  "size_bytes": 74145,
-  "body_sha256": "3b2fc59f2a2d0924de330434e68aa994cd55df352579403a5358ca87979de692"
+  "size_bytes": 74421,
+  "body_sha256": "42dd2b4a08bfe3ac3908d722c5264901ddc89f4ffafc5c0bbc7c92fa9e532938"
 }
