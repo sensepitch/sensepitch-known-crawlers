@@ -1,5 +1,5 @@
 schema        = "draft-kelley-webbotauth-sail-00"
-modified      = 2026-11-14T02:20:00Z
+modified      = 2026-12-19T23:26:35Z
 expires_after = 3600  # seconds
 
 [[prefix_sets]]
@@ -18,10 +18,62 @@ ipv4_prefixes = [
   "34.60.73.195",
   "153.61.208.16",
 ]
-ipv6_prefixes = []
+ipv6_prefixes = [
+]
+
+[[prefix_sets]]
+name          = "crawling"
+# `exclusive=true` means that all traffic from these ranges will be documented in this file.
+exclusive     = false
+ipv4_prefixes = [
+  "216.73.216.0/22",
+  "34.162.230.222",
+  "34.162.244.71",
+  "34.162.191.81",
+  "34.162.86.102",
+  "136.79.143.251",
+  "136.83.20.215",
+  "34.162.111.78",
+  "34.162.90.102",
+  "34.162.27.34",
+  "34.152.124.140",
+  "34.153.21.190",
+  "34.186.252.4",
+  "34.162.153.71",
+]
+ipv6_prefixes = [
+]
+
+[[prefix_sets]]
+name          = "crawling-web-fetch"
+# `exclusive=true` means that all traffic from these ranges will be documented in this file.
+exclusive     = false
+ipv4_prefixes = [
+  "153.61.208.192/27",
+]
+ipv6_prefixes = [
+]
 
 [[services]]
 name        = "Claude-Agent"
 # `exhaustive=true` means that all egress traffic from this service will originate from the prefixes listed in this section.
 exhaustive  = true
 prefix_sets = ["agentic-browser-use"]
+
+[[services]]
+name        = "Claude-SearchBot"
+# `exhaustive=true` means that all egress traffic from this service will originate from the prefixes listed in this section.
+exhaustive  = false
+prefix_sets = ["crawling"]
+
+[[services]]
+name        = "Claude-User"
+# `exhaustive=true` means that all egress traffic from this service will originate from the prefixes listed in this section.
+exhaustive  = false
+prefix_sets = ["crawling","crawling-web-fetch"]
+
+[[services]]
+name        = "ClaudeBot"
+# `exhaustive=true` means that all egress traffic from this service will originate from the prefixes listed in this section.
+exhaustive  = false
+prefix_sets = ["crawling"]
