@@ -1,7 +1,7 @@
 {
   "source_url": "https://claude.com/.well-known/sail",
   "final_url": "https://claude.com/.well-known/sail",
-  "fetched_at": "2026-12-20T12:30:20Z",
+  "fetched_at": "2026-12-21T05:50:00Z",
   "connected_peer_ip": "160.79.104.10",
   "proxy_used": false,
   "tls_certificate": {
@@ -13,7 +13,7 @@
   },
   "headers": {
     "date": [
-      "Sun, 20 Dec 2026 12:30:20 GMT"
+      "Mon, 21 Dec 2026 05:50:00 GMT"
     ],
     "content-type": [
       "application/sail+toml"
@@ -37,12 +37,12 @@
       "cloudflare"
     ],
     "cf-ray": [
-      "a6cea864b967394f-IAD"
+      "a6d49b53dbb79c37-IAD"
     ],
     "alt-svc": [
       "h3=\":443\"; ma=86400"
     ]
   },
   "size_bytes": 3171,
-  "body_sha256": "9bed82e87ecd90ed1f5e0c53a4507d43594e1ceab8270c7ed20296cf5b0090b3"
+  "body_sha256": "5069ff9cc79480a398db8d6b048b1debf75a515c52eccec7a2eed4d5de940708"
 }
