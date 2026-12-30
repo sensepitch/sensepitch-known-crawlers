@@ -1,7 +1,7 @@
 {
   "source_url": "https://getkarla.ai/en/bot",
   "final_url": "https://getkarla.ai/en/bot",
-  "fetched_at": "2026-12-07T01:02:36Z",
+  "fetched_at": "2026-12-30T19:39:27Z",
   "connected_peer_ip": "198.202.211.1",
   "proxy_used": false,
   "tls_certificate": {
@@ -13,7 +13,7 @@
   },
   "headers": {
     "date": [
-      "Mon, 07 Dec 2026 01:02:36 GMT"
+      "Wed, 30 Dec 2026 19:39:27 GMT"
     ],
     "content-type": [
       "text/html; charset=utf-8"
@@ -25,19 +25,19 @@
       "close"
     ],
     "cf-ray": [
-      "a65f9b170a6ff01b-SEA"
+      "a72382b63bb9a5f2-IAD"
     ],
     "cf-cache-status": [
       "HIT"
     ],
     "age": [
-      "1772710"
+      "1742"
     ],
     "last-modified": [
-      "Mon, 07 Dec 2026 01:02:36 GMT"
+      "Wed, 30 Dec 2026 19:10:24 GMT"
     ],
     "link": [
-      "<https://cdn.prod.website-files.com>; rel=preconnect; crossorigin, <https://cdn.prod.website-files.com/6919df40ada11f240da329b5/css/getkarla-ai.webflow.shared.04604cd68.min.css>; rel=preload; as=style; crossorigin; integrity=\"sha384-BGBM1oirHWV0w2L04MmnjafuCgSRylwKYU8tTJRtL9Kog4VZzZvsCDa6gc45bbV7\", <https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin"
+      "<https://cdn.prod.website-files.com>; rel=preconnect; crossorigin, <https://cdn.prod.website-files.com/6919df40ada11f240da329b5/css/getkarla-ai.webflow.shared.5885c37cd.min.css>; rel=preload; as=style; crossorigin; integrity=\"sha384-WIXDfNKrxtGq/+qdqiyzsPNaaXmbOPAyhZd7bHNgEaK+Gb68EZOJ8yh7I09TiAVd\", <https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin"
     ],
     "server": [
       "cloudflare"
@@ -58,7 +58,7 @@
       "getkarla.ai 6919df40ada11f240da329b5 pageId:69f3204af7e4abdcc1244aea sp:f00c74d0bb05d90ba9f4e1f809fcdfbe"
     ],
     "x-lambda-id": [
-      "aef25718-4d4f-41db-a3db-5fc648b44e31"
+      "9e6d2d84-e05a-4ddb-846c-7b96fc70ddb3"
     ],
     "x-wf-region": [
       "us-east-1"
@@ -67,6 +67,6 @@
       "h3=\":443\"; ma=86400"
     ]
   },
-  "size_bytes": 24099,
-  "body_sha256": "80ac7fe37e879d698be70e76fa6ce17f03a0ef35b1d111cbf79827b5af8921d9"
+  "size_bytes": 24130,
+  "body_sha256": "04bd082d39c9d7bd6ecbb199a9b41c17226ac8343ff4894ca4c56fd8bd7b0249"
 }
